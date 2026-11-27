@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>РДУГ і РАС: карта відмінностей</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: sticky tab bar over one reading column; РДУГ = amber, РАС = teal, спільне = violet */
+:root{
+  --bg:#f6f4ef; --surface:#ffffff; --ink:#1d2327; --muted:#5b666d; --line:#ded9cf;
+  --adhd:#b85c00; --adhd-soft:#fbe9d3;
+  --asd:#0f7280; --asd-soft:#d8eef0;
+  --both:#5a3fb0; --both-soft:#e6e0f7;
+  --ok:#1f7a3d; --ok-soft:#dcf1e2; --warn:#8a5a00; --warn-soft:#fbefc8; --bad:#a3322b; --bad-soft:#f8dcd9;
+  --display:'Unbounded','Onest',system-ui,sans-serif; --body:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#14181b; --surface:#1d2327; --ink:#eceae4; --muted:#a2adb3; --line:#2f383d;
+    --adhd:#f0a14b; --adhd-soft:#3a2a15; --asd:#59c3d1; --asd-soft:#13363b; --both:#b9a6f5; --both-soft:#2c2547;
+    --ok:#6fd08c; --ok-soft:#173424; --warn:#efc05a; --warn-soft:#38300f; --bad:#f09088; --bad-soft:#3d1f1c;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#14181b; --surface:#1d2327; --ink:#eceae4; --muted:#a2adb3; --line:#2f383d;
+  --adhd:#f0a14b; --adhd-soft:#3a2a15; --asd:#59c3d1; --asd-soft:#13363b; --both:#b9a6f5; --both-soft:#2c2547;
+  --ok:#6fd08c; --ok-soft:#173424; --warn:#efc05a; --warn-soft:#38300f; --bad:#f09088; --bad-soft:#3d1f1c;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+h1,h2,h3{text-wrap:balance;line-height:1.2;margin:0}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,4.5vw,2.3rem);letter-spacing:-.01em}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(1.15rem,3vw,1.5rem);margin-bottom:.6rem}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:.4rem 0}
+a{color:var(--both)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 8px}
+.kicker{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:600}
+.pill.adhd{background:var(--adhd-soft);color:var(--adhd)} .pill.asd{background:var(--asd-soft);color:var(--asd)} .pill.both{background:var(--both-soft);color:var(--both)}
+.lead{max-width:65ch;color:var(--muted);margin-top:10px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:14px}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:0}
+nav button{flex:0 0 auto;border:0;background:none;color:var(--muted);font:inherit;font-weight:500;padding:10px 14px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--both)}
+nav button:hover{color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--both);outline-offset:2px;border-radius:6px}
+main{padding:24px 0 56px}
+section[hidden]{display:none}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card.adhd{border-top:5px solid var(--adhd)} .card.asd{border-top:5px solid var(--asd)} .card.both{border-top:5px solid var(--both)}
+.card ul{margin:.5rem 0 0;padding-left:1.1rem} .card li{margin:.25rem 0}
+.tag{font-size:.72rem;font-weight:600;border-radius:6px;padding:1px 7px;vertical-align:middle;margin-left:4px;white-space:nowrap}
+.tag.d{background:var(--ok-soft);color:var(--ok)} .tag.b{background:var(--warn-soft);color:var(--warn)} .tag.p{background:var(--line);color:var(--muted)}
+.tag.ta{background:var(--adhd-soft);color:var(--adhd)} .tag.ts{background:var(--asd-soft);color:var(--asd)} .tag.tb{background:var(--both-soft);color:var(--both)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.fact b{display:block;font-family:var(--display);font-size:1.6rem;font-variant-numeric:tabular-nums;color:var(--both)}
+.fact span{color:var(--muted);font-size:.88rem}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 16px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.88rem;border-radius:999px;padding:5px 13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.row>h3{padding:12px 16px;border-bottom:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.col{padding:12px 16px;font-size:.95rem;border-right:1px solid var(--line);transition:opacity .15s}
+.col:last-child{border-right:0}
+.col small{display:block;font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.col.adhd small{color:var(--adhd)} .col.asd small{color:var(--asd)} .col.both small{color:var(--both)}
+.col.adhd{background:linear-gradient(var(--adhd-soft),var(--adhd-soft)) top/100% 3px no-repeat}
+.col.asd{background:linear-gradient(var(--asd-soft),var(--asd-soft)) top/100% 3px no-repeat}
+.col.both{background:linear-gradient(var(--both-soft),var(--both-soft)) top/100% 3px no-repeat}
+.dim .col.dimmed{opacity:.28}
+.src{display:block;color:var(--muted);font-size:.78rem;margin-top:6px}
+.venn{position:relative;height:300px;margin:12px auto 20px;max-width:640px}
+.venn svg{width:100%;height:100%}
+.note{background:var(--warn-soft);border-left:5px solid var(--warn);border-radius:8px;padding:12px 16px;margin:16px 0;color:var(--ink)}
+.note.bad{background:var(--bad-soft);border-left-color:var(--bad)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.lvl{font-weight:700;border-radius:6px;padding:1px 8px;font-size:.78rem;white-space:nowrap}
+.lvl.hi{background:var(--ok-soft);color:var(--ok)} .lvl.mid{background:var(--warn-soft);color:var(--warn)} .lvl.lo{background:var(--bad-soft);color:var(--bad)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;color:var(--muted);margin:6px 0 14px}
+.tabs2{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.vid{margin:14px 0;padding:16px 18px}
+.vid h3{margin:0 0 2px;font-size:1.08rem}
+.vid .meta{color:var(--muted);font-size:.84rem;margin-bottom:10px}
+.vid h4{margin:14px 0 4px;font-size:.84rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.vid ul{margin:0;padding-left:1.1rem} .vid li{margin:3px 0}
+.vid li.ok::marker{color:var(--ok)} .vid li.no::marker{color:var(--bad)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.step{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--asd);border-radius:12px;padding:12px 14px}
+.step b{display:block;margin-bottom:2px} .step span{color:var(--muted);font-size:.9rem}
+.test{display:flex;flex-direction:column;gap:6px}
+.test .abbr{font-family:var(--display);font-weight:600;font-size:1.25rem;color:var(--asd)}
+.test .eng{font-size:.82rem;color:var(--muted)}
+.test .ukr{font-weight:600}
+.test dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.9rem}
+.test dt{color:var(--muted);font-weight:600} .test dd{margin:0}
+.t-screen{background:var(--warn-soft);color:var(--warn)} .t-diag{background:var(--asd-soft);color:var(--asd)} .t-dev{background:var(--both-soft);color:var(--both)} .t-iq{background:var(--adhd-soft);color:var(--adhd)} .t-track{background:var(--line);color:var(--muted)}
+.defs{margin:.6rem 0 0}
+.defs dt{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+.defs dd{margin:2px 0 0;font-size:.95rem}
+.card.adhd .defs dt:first-child{color:var(--adhd)} .card.asd .defs dt:first-child{color:var(--asd)} .card.both .defs dt:first-child{color:var(--both)}
+.gloss .card{padding:14px 16px} .gloss h3{margin-bottom:2px}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);font-size:.85rem}
+.themebtn{float:right;margin-top:-4px}
+@media (max-width:760px){
+  .grid2,.grid3,.facts,.cols,.steps{grid-template-columns:1fr}
+  .col{border-right:0;border-bottom:1px solid var(--line)} .col:last-child{border-bottom:0}
+  .venn{height:260px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker"><span class="pill adhd">РДУГ</span><span class="pill asd">РАС</span><span class="pill both">Спільне</span>
+      <button class="chip themebtn" id="themeBtn" type="button" aria-label="Перемкнути тему">Тема</button></div>
+    <h1>РДУГ і РАС: що спільне, що різне</h1>
+    <p class="lead">Наочний огляд для проєкту Neurovidmin: як працює увага, емоції, соціальна взаємодія й сенсорика при розладі дефіциту уваги та гіперактивності й при розладах аутистичного спектра, і як з цим спілкуватися, мотивувати та підтримувати.</p>
+  </div>
+  <nav aria-label="Розділи"><div class="wrap" role="tablist" id="tabs"></div></nav>
+</header>
+
+<main class="wrap">
+
+<section id="overview" data-title="Огляд">
+  <div class="grid2">
+    <article class="card adhd">
+      <h2>РДУГ</h2>
+      <p>Розлад розвитку, при якому відстає саморегуляція: важко зупинитися, утримати мету в голові, мотивувати себе й спрямувати поведінку на майбутнє.</p>
+      <ul>
+        <li>Неуважність, імпульсивність, у дітей часто гіперактивність; у дорослих рухливість стає внутрішньою.</li>
+        <li>Знання є, а виконання хитке: за Барклі, це розлад застосування, а не незнання.</li>
+        <li>Найсильніші докази серед методів лікування: стимулятори й атомоксетин.</li>
+      </ul>
+    </article>
+    <article class="card asd">
+      <h2>РАС (аутизм)</h2>
+      <p>Стійкі відмінності в соціальній комунікації та взаємодії, обмежені або повторювані інтереси й поведінка, особлива сенсорна чутливість.</p>
+      <ul>
+        <li>Три рівні підтримки: від мінімальної до значної; окремо виділяють глибокий аутизм.</li>
+        <li>Потреба в близькості зазвичай є, змінюються способи її виражати.</li>
+        <li>Допомагають ранні розвиткові та поведінкові втручання, логопедія, ерготерапія; ліки лише для супутніх симптомів.</li>
+      </ul>
+    </article>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>208</b><span>тверджень у консенсусі Світової федерації РДУГ (80 авторів, 27 країн)</span></div>
+    <div class="fact"><b>14 887</b><span>дорослих у метааналізі 113 РКД, Lancet Psychiatry 2025</span></div>
+    <div class="fact"><b>579</b><span>дітей у дослідженні MTA, яке тривало до дорослого віку</span></div>
+  </div>
+  <div class="note"><strong>Важливо.</strong> Це освітній огляд, не медична порада. Діагностику проводить кваліфікований фахівець: схожі прояви дають тривожність, депресія, наслідки травми та стресу.</div>
+  <div class="grid2">
+    <div class="card"><h3>Як читати позначки</h3>
+      <p><span class="tag d">докази</span> підтверджено метааналізами або великими дослідженнями.</p>
+      <p><span class="tag b">Барклі</span> модель з лекцій Рассела Барклі (укр. озвучка); авторитетна, але одна з теорій.</p>
+      <p><span class="tag p">практика</span> з посібника, інтерв’ю та досвіду спільнот; формально не перевірено.</p></div>
+    <div class="card"><h3>Звідки матеріал</h3>
+      <p>Посібник «Перші 100 днів» (РАС), 27 лекцій Барклі, інтерв’ю з нейровідмінною психологинею, сайт adhd.org.ua, п’ять міжнародних досліджень і дописи з Facebook. Три відео з папки розібрані окремо в розділі «Відео з папки»: під кожним є повний авторський текст. Недоступним залишився лише допис у закритій групі «Спитай аутиста».</p></div>
+  </div>
+</section>
+
+<section id="terms" data-title="Що це таке" hidden>
+  <h2>Що таке РДУГ, РАС і аутизм</h2>
+  <p class="lead" style="margin-top:0">Три терміни, які часто плутають. РАС і аутизм означають одне й те саме, а РДУГ є окремим розладом, хоча вони можуть бути в одній людини.</p>
+  <div class="note"><strong>Про написання.</strong> «РДУС» у матеріалах проєкту не трапляється, тому тут пояснено РДУГ. Якщо йшлося про інший термін, напишіть, і я додам його.</div>
+  <div class="grid3">
+    <article class="card adhd">
+      <h3>РДУГ</h3>
+      <dl class="defs">
+        <dt>Повна назва</dt><dd>Розлад дефіциту уваги та гіперактивності. Англійською ADHD, російською СДВГ; у частині українських джерел ще «гіперкінетичний розлад».</dd>
+        <dt>Що це</dt><dd>Нейророзвитковий розлад: затримується саморегуляція, тобто здатність зупинитися, утримати мету, керувати емоціями й діяти з огляду на майбутнє.</dd>
+        <dt>Як проявляється</dt><dd>Неуважність, імпульсивність, у дітей часто гіперактивність. У дорослих рухливість стає внутрішнім неспокоєм, а ключовими лишаються труднощі з організацією й часом.</dd>
+        <dt>Що це не є</dt><dd>Не наслідок поганого виховання й не лінощі. Знання в людини є, але вона не завжди може їх застосувати.</dd>
+        <dt>Чи минає</dt><dd>У дослідженні MTA симптоми зберігалися й у ~25 років. Барклі порівнює РДУГ із хронічним станом на кшталт діабету: його тримають під контролем.</dd>
+      </dl>
+    </article>
+    <article class="card asd">
+      <h3>РАС</h3>
+      <dl class="defs">
+        <dt>Повна назва</dt><dd>Розлади аутистичного спектра. Англійською ASD.</dd>
+        <dt>Що це</dt><dd>Нейророзвитковий стан із двома основними групами ознак: відмінності в соціальній комунікації та взаємодії, а також обмежені чи повторювані інтереси й поведінка. Сенсорна гіпер- чи гіпочутливість теж входить у критерії.</dd>
+        <dt>Спектр</dt><dd>Прояви дуже різні. DSM-5 виділяє три рівні підтримки: від мінімальної до значної. Окремо говорять про глибокий аутизм: людина може не говорити й потребує постійного догляду.</dd>
+        <dt>Що це не є</dt><dd>Не наслідок холодності батьків: ця стара ідея Каннера й Беттельгейма спростована. Не «модний діагноз»: людей не побільшало, їх краще діагностують.</dd>
+        <dt>Чи минає</dt><dd>Посібник вважає аутизм невиліковним, але раннє втручання допомагає всім дітям. Невелика частина дітей з часом втрачає діагноз, при цьому залишаються тривожність чи гіперактивність.</dd>
+      </dl>
+    </article>
+    <article class="card both">
+      <h3>Аутизм</h3>
+      <dl class="defs">
+        <dt>Це те саме, що РАС?</dt><dd>Так. «Аутизм» — розмовна й історична назва, РАС — сучасний діагностичний термін. Посібник «Перші 100 днів» прямо називає їх загальними термінами для однієї групи станів.</dd>
+        <dt>Звідки різні назви</dt><dd>Раніше існували окремі діагнози: дитячий аутизм, синдром Аспергера та інші. Сучасні класифікатори (DSM-5, МКХ-11) об'єднали їх в одну категорію РАС із рівнями підтримки.</dd>
+        <dt>Аутизм і РДУГ — одне й те саме?</dt><dd>Ні. Вони відрізняються ядром розладу, але мають спільні риси й нерідко трапляються разом. Сполучення в одній людині називають АуРДУГ (англ. AuDHD).</dd>
+        <dt>Чому важливо розрізняти</dt><dd>Підтримка різна: при РДУГ найсильніші докази мають стимулятори й атомоксетин, при РАС ліки лише для супутніх симптомів, а основа — розвиткові й поведінкові втручання.</dd>
+      </dl>
+    </article>
+  </div>
+
+  <h2 style="margin-top:28px">Слова, які ви зустрінете</h2>
+  <div class="grid2 gloss" id="glossary"></div>
+  <p class="src" style="margin-top:12px">Джерела: посібник «Перші 100 днів», лекції Барклі, інтерв'ю з нейровідмінною психологинею, консенсус WFADHD. Це освітній виклад, діагноз ставить лише фахівець.</p>
+</section>
+
+<section id="tests" data-title="Тести на аутизм" hidden>
+  <h2>Що означають ADOS-2, ADI-R, M-CHAT, SCQ та інші назви</h2>
+  <p class="lead" style="margin-top:0">Ці абревіатури з посібника «Перші 100 днів» і з розмов про діагностику РАС. Одні тести лише підказують, що потрібна детальна оцінка, інші використовують для самого діагнозу, треті допомагають планувати навчання й підтримку.</p>
+  <div class="steps" aria-label="Етапи оцінки">
+    <div class="step"><b>1. Скринінг</b><span>Коротка анкета для батьків: чи є ознаки, що потребують перевірки. Це ще не діагноз.</span></div>
+    <div class="step"><b>2. Поглиблена оцінка</b><span>Фахівець спостерігає, розпитує родину й використовує діагностичні інструменти.</span></div>
+    <div class="step"><b>3. Висновок і план</b><span>Діагноз ставить клінічна команда з урахуванням усього, а допоміжні тести потрібні для індивідуального плану.</span></div>
+  </div>
+  <div class="controls" id="testChips" role="group" aria-label="Тип тесту"></div>
+  <div class="grid2" id="testCards"></div>
+  <div class="note"><strong>Важливо.</strong> Жоден тест не ставить діагноз сам: дитині не ставлять діагноз лише за анкетою, і навіть золоті стандарти потребують досвідченого фахівця, який їх інтерпретує. Для дорослих діагностика складніша через маскінг. Для РДУГ немає прямого аналога ADOS-2: оцінка клінічна.</div>
+  <div class="note bad"><strong>Про «ATEK» і «РЕР-3».</strong> У посібнику так написано. «ATEK», імовірно, означає ATEC; це моє припущення. «РЕР-3» надруковано кириличними літерами, ідеться про PEP-3.</div>
+</section>
+
+<section id="compare" data-title="Порівняння" hidden>
+  <h2>Порівняння за сферами</h2>
+  <div class="controls" id="domainChips" role="group" aria-label="Сфера"></div>
+  <div class="controls" role="group" aria-label="Підсвітити">
+    <span style="color:var(--muted);font-size:.88rem">Підсвітити:</span>
+    <button class="chip" type="button" data-hl="all" aria-pressed="true">Усе</button>
+    <button class="chip" type="button" data-hl="adhd" aria-pressed="false">РДУГ</button>
+    <button class="chip" type="button" data-hl="asd" aria-pressed="false">РАС</button>
+    <button class="chip" type="button" data-hl="both" aria-pressed="false">Спільне</button>
+  </div>
+  <div id="rows"></div>
+</section>
+
+<section id="overlap" data-title="Перетин" hidden>
+  <h2>Перетин: коли РДУГ і РАС в одній людині</h2>
+  <p>Кожен розлад окремо, але вони часто поєднуються. Прояви накладаються й можуть маскувати одне одного, тому важлива діагностика, яка бачить обидва.</p>
+  <div class="venn" aria-label="Діаграма перетину РДУГ і РАС">
+    <svg viewBox="0 0 640 300" role="img" aria-labelledby="vt">
+      <title id="vt">Діаграма Венна: РДУГ, РАС і спільні риси</title>
+      <circle cx="240" cy="150" r="125" fill="var(--adhd-soft)" stroke="var(--adhd)" stroke-width="2"/>
+      <circle cx="400" cy="150" r="125" fill="var(--asd-soft)" stroke="var(--asd)" stroke-width="2" fill-opacity=".85"/>
+      <g font-family="Onest,system-ui,sans-serif" font-size="14" text-anchor="middle" fill="var(--ink)">
+        <text x="150" y="48" font-weight="700" fill="var(--adhd)">РДУГ</text>
+        <text x="490" y="48" font-weight="700" fill="var(--asd)">РАС</text>
+        <text x="150" y="108">час «зараз»</text><text x="150" y="130">імпульсивність</text><text x="150" y="152">гіперактивність</text><text x="150" y="174">інтереси змінюються</text><text x="150" y="196">часта втрата мети</text>
+        <text x="490" y="108">стабільні спецінтереси</text><text x="490" y="130">ритуали, рутина</text><text x="490" y="152">соціальні сигнали</text><text x="490" y="174">буквальне мислення</text><text x="490" y="196">потреба в передбачуваності</text>
+        <text x="320" y="92" font-weight="700" fill="var(--both)">спільне</text>
+        <text x="320" y="120">сенсорне перевантаження</text><text x="320" y="142">емоційна дизрегуляція</text><text x="320" y="164">виконавчі функції</text><text x="320" y="186">маскінг, вигорання</text><text x="320" y="208">пізня діагностика</text>
+      </g>
+    </svg>
+  </div>
+  <div class="grid3">
+    <div class="card both"><h3>Скільки людей поєднують</h3><p>Оцінки відрізняються: посібник 2019 року називає кожну п’яту дитину з РАС, у розмові з психологинею звучить близько третини, а пізніші метааналізи називають РДУГ однією з найчастіших супутніх станів. Точну цифру тут не підтверджено.</p></div>
+    <div class="card both"><h3>Чому важко розпізнати</h3><p>За словами нейровідмінної психологині, до третини симптомів у опитувальниках збігаються, і стандартна діагностика може «забирати» все на РДУГ. Колись вважали, що ці два діагнози не бувають разом.</p><span class="tag p">практика</span></div>
+    <div class="card both"><h3>Що робити</h3><p>Попросити оцінку обох напрямів, не відкидати РАС через гіперактивність і навпаки, оцінити супутню тривожність і депресію.</p><span class="tag p">практика</span></div>
+  </div>
+  <div class="note"><strong>Спірний момент.</strong> Барклі розглядає РДУГ як кількісну затримку нормальних функцій, а аутизм відносить до станів іншого типу. Класифікатори DSM-5 і МКХ-11 об’єднують РАС із нейророзвитковими розладами. Це різні погляди, а не помилка джерел.</div>
+</section>
+
+<section id="practice" data-title="Що робити" hidden>
+  <h2>Спілкування, мотивація, інтеграція</h2>
+  <div class="tabs2" id="goalTabs" role="group" aria-label="Мета"></div>
+  <div class="legend"><span><span class="tag d">докази</span> перевірено дослідженнями</span><span><span class="tag b">Барклі</span> модель з лекцій</span><span><span class="tag p">практика</span> досвід і посібники</span></div>
+  <div class="grid2" id="practiceCards"></div>
+</section>
+
+<section id="trust" data-title="Довіра до джерел" hidden>
+  <h2>Наскільки можна довіряти матеріалам</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Матеріал</th><th>Рівень</th><th>Що враховувати</th></tr></thead>
+      <tbody id="trustBody"></tbody>
+    </table>
+  </div>
+  <h2 style="margin-top:28px">П’ять провідних досліджень</h2>
+  <div class="grid2" id="studies"></div>
+  <div class="note bad"><strong>Обмеження.</strong> Повний текст консенсусу 2021 року не відкрився; використано анотацію й метод. Приблизно 22 тис. знаків інтерв’ю та 21 лекція Барклі ще не прочитані.</div>
+</section>
+
+<section id="videos" data-title="Відео з папки" hidden>
+  <h2>Три відео з папки: що в них сказано і що підтвердилося</h2>
+  <p class="lead" style="margin-top:0">Це три дописи з Facebook-сторінки Сергія Пархоменка, вказані в папці проєкту. Під кожним відео автор публікує повний текст, тому зміст узято звідти, а не з озвучки. Нижче окремо: твердження автора й результат перевірки по дослідженнях.</p>
+  <div id="videoCards"></div>
+  <div class="note bad"><strong>Чому це розібрано так докладно.</strong> Усі три тексти звучать науково: «дослідження показують», назви структур мозку, точні вікові межі. Частина тверджень справді підтверджується, частина не має підтвердження, а частина суперечить наявним даним. Такий текст легко переказати як факт, тому кожне відео розібране окремо.</div>
+</section>
+
+<section id="sources" data-title="Джерела" hidden>
+  <h2>Джерела</h2>
+  <ul id="srcList" style="padding-left:1.1rem"></ul>
+</section>
+
+</main>
+<footer><div class="wrap">Проєкт Neurovidmin. Лише освітня інформація; не замінює консультацію лікаря чи психолога.</div></footer>
+
+<script>
+(function(){
+var DOMAINS=[
+ {id:'core',t:'Ядро розладу',
+  a:'Неуважність, імпульсивність, гіперактивність. За моделлю Барклі: затримка саморегуляції та п’яти виконавчих функцій.',as:'Барклі',
+  s:'Стійкі відмінності соціальної комунікації та взаємодії, обмежені або повторювані інтереси й поведінка.',ss:'практика',
+  b:'Нейророзвиткові, починаються в дитинстві, мають сильну біологічну основу, не залежать від якості виховання.',bs:'Барклі'},
+ {id:'attention',t:'Увага',
+  a:'Важко підтримувати зусилля до віддаленої мети, легко відволікається на подразники, втрачає нитку через слабку оперативну пам’ять.',as:'Барклі',
+  s:'Глибока зосередженість на спецінтересах; важко переключатися, поки «не закрилося коло».',ss:'практика',
+  b:'Гіперфокус трапляється в обох; при РДУГ інтереси змінюються частіше, при РАС тримаються роками.',bs:'практика'},
+ {id:'social',t:'Соціальна взаємодія',
+  a:'Складнощі через імпульсивність і емоційні спалахи; однолітки частіше відштовхують за гнів, ніж за забудькуватість.',as:'Барклі',
+  s:'Складно зчитувати соціальний контекст і невербальні сигнали; потреба в близьких стосунках зберігається.',ss:'практика',
+  b:'Маскінг, відчуття «я не такий», самотність без діагнозу.',bs:'практика'},
+ {id:'sensory',t:'Сенсорика',
+  a:'Часто реагує на кожен сторонній подразник; сенсорні відмінності не входять у критерії.',as:'Барклі',
+  s:'Гіпер- або гіпочутливість: звук, світло, дотик. Входить у критерії; перевантаження веде до мелдаунів і шатдаунів.',ss:'практика',
+  b:'Сенсорне перевантаження виснажує нервову систему; при втомі чутливість зростає.',bs:'практика'},
+ {id:'emotion',t:'Емоції',
+  a:'Швидкий гнів, низька стійкість до фрустрації. Барклі вважає емоційну імпульсивність ключовою ознакою.',as:'Барклі',
+  s:'Емоції зливаються з перевантаженням: вибух зовні або вимкнення. Може бути дуже емпатична й раптом «відрубатися».',ss:'практика',
+  b:'Емоційна дизрегуляція, супутня тривожність і депресія.',bs:'практика'},
+ {id:'routine',t:'Рутини та час',
+  a:'«Часова сліпота»: усе відкладається до останньої хвилини; проблеми з планами й ієрархією дій.',as:'Барклі',
+  s:'Потреба в передбачуваності, ритуалах, структурі; допомагають візуальні розклади (TEACCH).',ss:'посібник',
+  b:'Обом допомагають зовнішні підказки: таймери, чек-листи, розклад. Ритуали відрізняють за станом: тривога чи задоволення.',bs:'практика'},
+ {id:'diag',t:'Діагностика',
+  a:'Клінічна оцінка, опитувальники; зазвичай не раніше шкільного віку, дорослі діагностуються пізно.',as:'практика',
+  s:'Скринінг (M-CHAT, SCQ), діагностичні інструменти (ADOS-2, ADI-R) і допоміжні тести; розшифровка в розділі «Тести на аутизм». Для дорослих складніше через маскінг.',ss:'посібник',
+  b:'Піти до фахівця варто, якщо симптоми заважають жити: сон, харчування, стосунки, навчання, робота.',bs:'практика'},
+ {id:'help',t:'Підтримка та лікування',
+  a:'Стимулятори й атомоксетин мають найсильніші докази для ключових симптомів; психосоціальні втручання допомагають функціонуванню.',as:'докази',
+  s:'Ранні розвиткові та поведінкові втручання, логопедія, ерготерапія; ліки лише для супутніх симптомів. Дієта без глютену й казеїну: мало доказів.',ss:'докази',
+  b:'Адаптація середовища, підтримка родини, спільноти.',bs:'практика'}
+];
+var PRACTICE={
+ comm:{t:'Спілкування',items:[
+  {x:'Говорити коротко, конкретно, по одному кроку; дублювати письмово або картинкою.',w:'both',e:'p'},
+  {x:'Не вимагати «візьми себе в руки»: проблема у виконанні, а не в знанні.',w:'adhd',e:'b'},
+  {x:'Говорити прямо й буквально, без натяків і метафор.',w:'asd',e:'p'},
+  {x:'Враховувати сенсорні межі: тиша, світло, дотик, місце для паузи.',w:'asd',e:'p'},
+  {x:'Критикувати поведінку, а не людину; давати відгук одразу, не через тиждень.',w:'adhd',e:'b'},
+  {x:'Домовлятися заздалегідь про сигнал «мені забагато» і про те, що тоді робити.',w:'both',e:'p'},
+  {x:'Пропонувати вибір із кількох варіантів замість наказу: «піди, зроби» тригерить сильніше, ніж «що з цього обереш?». Так само працюють ніжні заохочення «гайда зробимо» — їх теж варто прибрати.',w:'both',e:'p'},
+  {x:'Щоразу наголошувати на можливості відмовитися або зупинитися: відчуття контролю знижує спротив сильніше за будь-яку аргументацію.',w:'both',e:'p'},
+ ]},
+ motiv:{t:'Мотивація',items:[
+  {x:'Негайні зовнішні наслідки: жетони, наліпки, картки. За Барклі, це протез, а не навчання, тому його не прибирають.',w:'adhd',e:'b'},
+  {x:'Ділити майбутнє на малі кроки, щоб подія, дія й результат були поруч у часі.',w:'adhd',e:'b'},
+  {x:'Використовувати таймери та зовнішній календар замість внутрішнього відчуття часу.',w:'adhd',e:'b'},
+  {x:'Спиратися на спецінтереси як ресурс і спосіб відновлення.',w:'asd',e:'p'},
+  {x:'Передбачуваний візуальний розклад дня й попередження про зміни.',w:'asd',e:'p'},
+  {x:'Обговорити з лікарем медикаменти: найсильніші докази для ключових симптомів РДУГ.',w:'adhd',e:'d'}]},
+ integ:{t:'Інтеграція',items:[
+  {x:'Змінювати місце проблеми (стіл, клас, робота), а не лише навчати навичок на окремих курсах.',w:'adhd',e:'b'},
+  {x:'Для дитини з РАС в Україні: ІРЦ та індивідуальний план розвитку; для РДУГ уточнювати у центрі.',w:'asd',e:'p'},
+  {x:'Спільноти й групи підтримки зменшують відчуття «я дивний» і стигму.',w:'both',e:'p'},
+  {x:'Навчання батьків навичок виховання покращує поведінку й родинні результати.',w:'adhd',e:'d'},
+  {x:'Плекати відновлення: прогулянки, рух, заземлення; вигорання глибше за звичайну втому, відновлюватися довше.',w:'both',e:'p'},
+  {x:'Діагноз у дорослому віці часто приносить полегшення: «я просто інший».',w:'both',e:'p'}]}
+};
+var TRUST=[
+ ['Посібник «Перші 100 днів» (як джерело про РАС)','hi','Рецензований НДІ психіатрії; проте це про аутизм, не про РДУГ. Статистика застаріла; ABA подано без критики.'],
+ ['П’ять досліджень (консенсус, метааналізи, MTA)','hi','Найвищий рівень доказів. Бракує довгострокових даних про ліки.'],
+ ['Лекції Барклі (27 відео, укр. озвучка)','mid','Авторитетний автор; субтитри авторські. Це одна модель, не рецензована, деякі твердження спірні (наприклад про природу аутизму).'],
+ ['Інтерв’ю з Мариною Бессоновою','mid','Цінний особистий досвід нейровідмінної людини; автосубтитри; цифри з розмови не підтверджені.'],
+ ['adhd.org.ua','mid','Корисно для живого досвіду й практичних порад; не є доказовою базою.'],
+ ['Три відео Сергія Пархоменка (PDA, РДУГ проти РАС, «кортизоловий двигун»)','lo','Повний текст є під кожним відео, тому зміст відомий. Звучить науково, але посилань автор не дає: частина тверджень підтверджується, частина суперечить даним. Розбір у розділі «Відео з папки».'],
+ ['Допис Анни Дерюги про патологічне уникання вимог','mid','Докладний розбір із власного досвіду. Авторка прямо попереджає, що формулювання авторські й не в усьому збігаються з загальноприйнятими. Цінно як практика, не як доказова база.'],
+ ['Сторінка «PDA Україна»','mid','Сама себе описує як незалежний інформаційний проєкт, не офіційну організацію й не медичну службу.'],
+ ['Допис у групі «Спитай аутиста»','lo','Групу закрито, сам допис недоступний навіть після входу. Видно лише правила спільноти: вони спираються на нейрорізноманіття й подвійну проблему емпатії.']
+];
+var LV={hi:['hi','Висока'],mid:['mid','Середня'],lo:['lo','Низька']};
+var STUDIES=[
+ ['Консенсус WFADHD','Faraone et al., 2021','208 тверджень, схвалених 80 авторами з 27 країн; мета: спростувати хибні уявлення про РДУГ.'],
+ ['Мережевий метааналіз ліків','Cortese et al., 2018','Діти: амфетаміни SMD −1,02, метилфенідат −0,78 за оцінкою клініцистів. Потрібні довгострокові дані.'],
+ ['MTA, дорослий вік','Swanson et al., 2017','579 дітей: симптоми зберігаються у ~25 років; тривалі ліки пов’язані з меншим зростом, не з меншою тяжкістю.'],
+ ['Немедикаментозні методи','Sonuga-Barke et al., 2013','За засліпленою оцінкою значущі лише харчові барвники (0,42) та жирні кислоти (0,16).'],
+ ['Лікування дорослих','Ostinelli et al., 2025','113 РКД, 14 887 учасників: стимулятори й атомоксетин підтверджені обома оцінками; довгострокових даних мало.']
+];
+var SRC=[
+ ['Faraone SV et al. The World Federation of ADHD International Consensus Statement. Neurosci Biobehav Rev 2021','https://escholarship.org/uc/item/2rv182tf'],
+ ['Cortese S et al. Comparative efficacy and tolerability of medications for ADHD. Lancet Psychiatry 2018','https://pubmed.ncbi.nlm.nih.gov/30097390/'],
+ ['Swanson JM et al. Young adult outcomes in the follow-up of the MTA. J Child Psychol Psychiatry 2017','https://pmc.ncbi.nlm.nih.gov/articles/PMC6168061/'],
+ ['Sonuga-Barke EJS et al. Nonpharmacological interventions for ADHD. Am J Psychiatry 2013','https://psychiatryonline.org/doi/10.1176/appi.ajp.2012.12070991'],
+ ['Ostinelli EG et al. Interventions for ADHD in adults: component network meta-analysis. Lancet Psychiatry 2025','https://iris.unimo.it/retrieve/be4c8ea5-8571-4778-9ccb-43e6f90f019c/PIIS2215036624003602.pdf'],
+ ['Kildahl AN et al. Pathological demand avoidance in children and adolescents: a systematic review. Autism 2021','https://pubmed.ncbi.nlm.nih.gov/34320869/'],
+ ['Рассел Барклі, «30 ідей про РДУГ» (укр. озвучка), плейліст','https://www.youtube.com/playlist?list=PLaJ4sIS2t3KPK3aJkujF1KBXYR75vJrsm'],
+ ['Інтерв’ю «Модний діагноз чи реальність? Все про РАС, РДУГ та сенсорне перевантаження»','https://www.youtube.com/watch?v=Z5LX5WzhO_s'],
+ ['Нейровідмінні: статті про РДУГ, РАС та АуРДУГ','https://adhd.org.ua/articles'],
+ ['Cleveland Clinic: Autism test and assessment','https://my.clevelandclinic.org/health/diagnostics/autism-test-assessment'],
+ ['Child Mind Institute: What should an autism evaluation look like','https://childmind.org/article/what-should-evaluation-autism-look-like/'],
+ ['Texas Autism Network: Checklist for Autism Spectrum Disorder (CASD)','https://www.txautism.net/evaluations/checklist-for-autism-spectrum-disorder'],
+ ['Texas Autism Network: Psychoeducational Profile, Third Edition','https://www.txautism.net/evaluations/psychoeducational-profile-third-edition'],
+ ['Texas Autism Network: Leiter-3','https://txautism.net/evaluations/leiter-international-performance-scale-third-edition'],
+ ['Autism Research Institute: ATEC','https://www.autism.org/autism-treatment-evaluation-checklist/'],
+ ['Відео: «Патологическое избегание требований (PDA) при аутизме», С. Пархоменко','https://www.facebook.com/sergei.umnik/videos/1598770408657713/'],
+ ['Відео: «СДВГ винит себя, а РАС видит ошибку в окружающем мире», С. Пархоменко','https://www.facebook.com/sergei.umnik/videos/1094602169710342/'],
+ ['Відео: «Кортизоловый двигатель при СДВГ», С. Пархоменко (Reels)','https://www.facebook.com/reel/28574499608868786'],
+ ['Допис Анни Дерюги про патологічне уникання вимог','https://www.facebook.com/story.php?story_fbid=2376326006155796&id=100013352584368'],
+ ['Monash Lens: What is pathological demand avoidance (PDA не входить у DSM-5 і МКХ-11)','https://lens.monash.edu/what-is-pathological-demand-avoidance-and-how-is-it-different-to-acting-out/'],
+ ['The Transmitter: Pathological demand avoidance in autism, explained','https://www.thetransmitter.org/spectrum/pathological-demand-avoidance-in-autism-explained/'],
+ ['Christopher Gillberg про PDA/EDA, Gillberg Neuropsychiatry Centre','https://www.gu.se/en/gnc/pathologicalextreme-demand-avoidance-pdaeda'],
+ ['Northover C et al. Cortisol levels at baseline and under stress in adolescents with ADHD. Psychiatry Res 2016','https://pmc.ncbi.nlm.nih.gov/articles/PMC4986851/'],
+ ['Raz S, Leykin D. Cortisol response to stress in adults with ADHD subtypes. Int J Neuropsychopharmacol 2015','https://pmc.ncbi.nlm.nih.gov/articles/PMC4576517/'],
+ ['Butzbach M et al. Metacognition in adult ADHD. J Neural Transm 2021','https://link.springer.com/article/10.1007/s00702-020-02293-w'],
+ ['Davis R, Crompton CJ. What do new findings about social interaction in autistic adults mean for neurodevelopmental research? (подвійна проблема емпатії)','https://pmc.ncbi.nlm.nih.gov/articles/PMC8114326/'],
+ ['«Перші 100 днів», Autism Speaks, укр. адаптація 2019 (файл проєкту)','']
+];
+var TAGS={d:['d','докази'],b:['b','Барклі'],p:['p','практика']};
+var WHO={adhd:['ta','РДУГ'],asd:['ts','РАС'],both:['tb','обидва']};
+
+function $(s,r){return (r||document).querySelector(s)}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+
+/* tabs and hash routing */
+var sections=[].slice.call(document.querySelectorAll('main > section'));
+var tabsEl=$('#tabs');
+sections.forEach(function(s){
+  var b=el('button','',s.dataset.title);b.type='button';b.setAttribute('role','tab');b.dataset.id=s.id;
+  b.addEventListener('click',function(){location.hash=s.id});
+  tabsEl.appendChild(b);
+});
+function show(){
+  var id=(location.hash||'').slice(1);
+  if(!sections.some(function(s){return s.id===id}))id='overview';
+  sections.forEach(function(s){s.hidden=s.id!==id});
+  [].forEach.call(tabsEl.children,function(b){b.setAttribute('aria-selected',String(b.dataset.id===id))});
+}
+window.addEventListener('hashchange',function(){show();window.scrollTo(0,0)});
+show();
+
+/* compare */
+var activeDomain='all',hl='all';
+var chipBox=$('#domainChips');
+function chip(label,val,pressed){var b=el('button','chip',label);b.type='button';b.setAttribute('aria-pressed',String(pressed));b.dataset.v=val;return b}
+chipBox.appendChild(chip('Усі сфери','all',true));
+DOMAINS.forEach(function(d){chipBox.appendChild(chip(d.t,d.id,false))});
+chipBox.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;activeDomain=b.dataset.v;
+  [].forEach.call(chipBox.children,function(c){c.setAttribute('aria-pressed',String(c===b))});renderRows()});
+document.querySelector('[aria-label="Підсвітити"]').addEventListener('click',function(e){var b=e.target.closest('[data-hl]');if(!b)return;hl=b.dataset.hl;
+  [].forEach.call(this.querySelectorAll('[data-hl]'),function(c){c.setAttribute('aria-pressed',String(c===b))});renderRows()});
+function renderRows(){
+  var box=$('#rows');box.innerHTML='';box.className=hl==='all'?'':'dim';
+  DOMAINS.filter(function(d){return activeDomain==='all'||d.id===activeDomain}).forEach(function(d){
+    var r=el('div','row');r.appendChild(el('h3','',d.t));var c=el('div','cols');
+    [['adhd','РДУГ',d.a,d.as],['asd','РАС',d.s,d.ss],['both','Спільне',d.b,d.bs]].forEach(function(p){
+      var col=el('div','col '+p[0]+(hl!=='all'&&hl!==p[0]?' dimmed':''),'<small>'+p[1]+'</small>'+p[2]+'<span class="src">Джерело: '+p[3]+'</span>');c.appendChild(col)});
+    r.appendChild(c);box.appendChild(r)});
+}
+renderRows();
+
+/* practice */
+var goal='comm';var gt=$('#goalTabs');
+Object.keys(PRACTICE).forEach(function(k,i){gt.appendChild(chip(PRACTICE[k].t,k,i===0))});
+gt.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;goal=b.dataset.v;
+  [].forEach.call(gt.children,function(c){c.setAttribute('aria-pressed',String(c===b))});renderPractice()});
+function renderPractice(){
+  var box=$('#practiceCards');box.innerHTML='';
+  PRACTICE[goal].items.forEach(function(it){
+    var w=WHO[it.w],t=TAGS[it.e];
+    box.appendChild(el('div','card '+it.w,'<p>'+it.x+'</p><p><span class="tag '+w[0]+'">'+w[1]+'</span><span class="tag '+t[0]+'">'+t[1]+'</span></p>'));
+  });
+}
+renderPractice();
+
+/* trust, studies, sources */
+TRUST.forEach(function(r){var l=LV[r[1]];$('#trustBody').appendChild(el('tr','','<td>'+r[0]+'</td><td><span class="lvl '+l[0]+'">'+l[1]+'</span></td><td>'+r[2]+'</td>'))});
+STUDIES.forEach(function(s){$('#studies').appendChild(el('div','card','<h3>'+s[0]+'</h3><p style="color:var(--muted);font-size:.85rem">'+s[1]+'</p><p>'+s[2]+'</p>'))});
+SRC.forEach(function(s){var li=el('li','');li.style.margin='6px 0';li.innerHTML=s[1]?'<a href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+'</a>':s[0];$('#srcList').appendChild(li)});
+
+/* tests */
+var TTYPES={screen:['t-screen','Скринінг'],diag:['t-diag','Діагностика'],dev:['t-dev','Розвиток і навчання'],iq:['t-iq','Інтелект'],track:['t-track','Оцінка змін']};
+var TESTS=[
+ {a:'M-CHAT',k:'screen',en:'Modified Checklist for Autism in Toddlers (M-CHAT-R/F)',uk:'Змінений перелік ознак аутизму для малюків',who:'Батьки',age:'Малюки',
+  what:'Коротка анкета про «червоні прапорці». Навмисно закидає широку сітку, тому може позначити й дітей без аутизму. Це привід для поглибленої оцінки, а не діагноз.',src:'Child Mind Institute; Cleveland Clinic'},
+ {a:'SCQ',k:'screen',en:'Social Communication Questionnaire',uk:'Анкета соціальної комунікації',who:'Батьки',age:'Діти',
+  what:'Анкета про соціальну взаємодію та комунікацію. Допомагає вирішити, чи потрібна поглиблена оцінка. Джерела по-різному відносять її до скринінгових або оцінних інструментів.',src:'Cleveland Clinic'},
+ {a:'ADOS-2',k:'diag',en:'Autism Diagnostic Observation Schedule, Second Edition',uk:'Діагностичний протокол спостереження за аутизмом',who:'Підготовлений фахівець',age:'Різний за модулями; точний віковий діапазон я окремо не перевіряв',
+  what:'Структуроване спостереження за спілкуванням, грою й поведінкою. Разом з ADI-R вважається золотим стандартом. У метаналізі 2021 (22 дослідження, діти) ADOS-2 вийшов точнішим за ADI-R: чутливість 0,89–0,92, специфічність 0,81–0,85. Але клінічних досліджень було мало, тому в реальних клініках доказів менше, ніж у науці.',src:'Lebersfeld та ін. 2021 (J Autism Dev Disord), метаналіз; Child Mind Institute'},
+ {a:'ADI-R',k:'diag',en:'Autism Diagnostic Interview, Revised',uk:'Діагностичне інтерв’ю щодо аутизму, переглянуте',who:'Фахівець і батьки',age:'Діти й дорослі',
+  what:'Глибоке структуроване інтерв’ю з батьками чи опікунами про розвиток і поведінку. Золотий стандарт, проте в метаналізі 2021 чутливість ADI-R була 0,75, а в клінічних умовах він виявився менш точним, ніж у дослідженнях. Часто доповнює ADOS-2.',src:'Lebersfeld та ін. 2021 (J Autism Dev Disord), метаналіз'},
+ {a:'CASD',k:'diag',en:'Checklist for Autism Spectrum Disorder (Mayes, 2012)',uk:'Перелік ознак розладу аутистичного спектра',who:'Клініцист або батьки',age:'1–16 років',
+  what:'30 ознак у шести категоріях: кожна позначається як наявна (зараз чи в минулому) або відсутня. Займає близько 15 хвилин. Створений під ідею єдиного спектра, як у DSM-5. Є коротка форма з шести пунктів.',src:'Texas Autism Network; Mayes'},
+ {a:'ATEK',k:'track',en:'Імовірно ATEC: Autism Treatment Evaluation Checklist',uk:'Перелік оцінки лікування аутизму',who:'Батьки',age:'Перевірений для ~1,5–12 років; джерела розходяться (деякі кажуть «від 2 років і дорослі»)',
+  what:'77 пунктів. Створили Римленд і Едельсон, щоб оцінювати зміни під час лікування та стежити за розвитком. Не призначений як скринінг. Назву «ATEK» у посібнику я розшифрував як ATEC за збігом.',src:'Autism Research Institute; NovoPsych; Вікіпедія (суперечать за віком)'},
+ {a:'PEP-3',k:'dev',en:'Psychoeducational Profile, Third Edition',uk:'Психоосвітній профіль, 3-тє видання',who:'Фахівець',age:'Розвитковий вік від 6 міс. до 7 років',
+  what:'Оцінює навички й поведінку дітей з аутизмом та порушеннями комунікації. Не вимірює інтелект напряму. Корисний, коли дитина не може виконувати звичайні тести, і для планування індивідуального навчання.',src:'Texas Autism Network; PAR; ProEd'},
+ {a:'Leiter-3',k:'iq',en:'Leiter International Performance Scale, Third Edition',uk:'Міжнародна шкала виконання Лейтера, 3-тє видання',who:'Фахівець',age:'3–75+ років',
+  what:'Невербальний тест інтелекту, 20–45 хвилин. Оцінка слабо залежить від мовлення, тому підходить при затримці розвитку, порушеннях мовлення чи слуху.',src:'Texas Autism Network'}
+];
+var testFilter='all',tc=$('#testChips');
+tc.appendChild(chip('Усі','all',true));
+Object.keys(TTYPES).forEach(function(k){tc.appendChild(chip(TTYPES[k][1],k,false))});
+tc.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;testFilter=b.dataset.v;
+  [].forEach.call(tc.children,function(c){c.setAttribute('aria-pressed',String(c===b))});renderTests()});
+function renderTests(){
+  var box=$('#testCards');box.innerHTML='';
+  TESTS.filter(function(t){return testFilter==='all'||t.k===testFilter}).forEach(function(t){
+    var ty=TTYPES[t.k];
+    box.appendChild(el('article','card test','<div><span class="abbr">'+t.a+'</span> <span class="tag '+ty[0]+'">'+ty[1]+'</span></div>'+
+      '<div class="ukr">'+t.uk+'</div><div class="eng">'+t.en+'</div><p>'+t.what+'</p>'+
+      '<dl><dt>Хто проводить</dt><dd>'+t.who+'</dd><dt>Вік</dt><dd>'+t.age+'</dd></dl><span class="src">Джерело: '+t.src+'</span>'));
+  });
+}
+renderTests();
+
+/* videos from the project folder */
+var VIDEOS=[
+ {t:'Патологічне уникання вимог (PDA) при аутизмі',
+  meta:'Сергій Пархоменко, 10 жовтня 2026, 1 хв, ~86 тис. переглядів. Текст російською під відео.',
+  say:['PDA — не поведінковий саботаж і не впертість, а нейробіологічний збій регуляції стресу: будь-яка зовнішня інструкція вмить запускає реакцію «бий, біжи або замри».',
+       'Термін описала британська професорка Елізабет Ньюсон ще у 1980-х.',
+       'В основі PDA не дефіцит уваги, а крайня тривога через загрозу автономії: амигдала зчитує вимогу як відчуження контролю.',
+       'При РДУГ затримка старту пов’язана з дофаміновим дефіцитом, а близький дедлайн дає викид кортизолу й норадреналіну, який мобілізує. При PDA тиск не мобілізує, а паралізує.',
+       'Жорсткі межі й дисциплінарні заходи при PDA ведуть до виснаження; працює зниження базової тривоги й техніка непрямих просьб.'],
+  ok:['Авторство й час: термін справді ввела Елізабет Ньюсон у 1980-х (за одним джерелом — у 1983 році), а дітей із таким профілем вона вивчала у своїй клініці в Ноттінгемі ще з 1970-х.',
+      'Опис самого явища (уникання звичайних щоденних вимог, потреба в контролі) збігається з тим, як PDA описують у наукових оглядах.'],
+  no:['Головне, чого в тексті немає: PDA не визнано ні в DSM-5, ні в МКХ-11, і сам конструкт залишається спірним. Частина дослідників критикує науку за ним, а частина аутичної спільноти вважає саму назву шкідливою.',
+      'Тому фраза «дослідження показують» перебільшує: опитувальники для PDA (EDA-Q, DISCO) досі формально не валідовані, а усталеного методу допомоги немає.',
+      'Кріс Гіллберг, один із дослідників цієї теми, узагалі бачить тут концептуальну близькість до опозиційно-зухвалого розладу й радше рису, що часто трапляється при аутизмі, РДУГ і тикозних розладах, ніж окремий діагноз.'],
+  use:'Опис реакції «бий, біжи, замри» на вимогу та порада діяти через вибір і непрямі просьби збігаються з досвідом, який описує Анна Дерюга у своєму дописі. Це практика, а не доказова база: беріть як підхід до спроби, не як діагноз.'},
+ {t:'РДУГ винить себе, а РАС бачить помилку в навколишньому світі',
+  meta:'Сергій Пархоменко, 29 вересня 2026, 1 хв, ~24 тис. переглядів.',
+  say:['При РДУГ поведінкові збої егодистонічні: людина яскраво усвідомлює неоптимальність своїх дій, навіть якщо зовні будує захисти.',
+       'При РДУГ уражені виконавчий контроль і гальмування реакцій, але метакогніція збережена; людина щиро жалкує про зрив постфактум і бачить різницю між наміром і результатом.',
+       'При аутистичних рисах поведінка егосинтонічна: працює наївний реалізм і когнітивна жорсткість, своя логіка здається єдино правильною.',
+       'У конфлікті аутичний мозок фіксує не власну помилку, а нелогічність або ворожість середовища.',
+       'Адаптація будується через розширення репертуару правил і ускладнення соціальної карти (наприклад, що сенс обміну подарунками — у відчутті соціальної зв’язаності, а не в розподілі товарів).'],
+  ok:['Практична частина розумна: аутичній людині дійсно частіше допомагає прямо пояснений соціальний сенс і зрозуміле правило, а не заклик «розкріпачитися емоційно».',
+      'Те, що при РДУГ уражені виконавчі функції й гальмування реакції, збігається з моделлю Барклі та з консенсусом 2021 року.'],
+  no:['«Метакогніція при РДУГ збережена» — спрощення. Досліджень мало, але вони знаходять дефіцит метакогніції саме у сфері уваги, і дорослі з РДУГ схильні переоцінювати свої здібності. Неуважність передбачала гірші показники метакогніції.',
+      'Односторонність «аутист бачить помилку в світі» суперечить концепції подвійної проблеми емпатії (Деміан Мілтон, 2012): непорозуміння між аутичними й неаутичними людьми двостороннє, а не локалізоване в голові аутичної людини. Саме на цю концепцію, до речі, спирається правило №9 групи «Спитай аутиста» з тієї ж папки.',
+      'Під самим відео читачка просить посилання на твердження про РАС і пише, що таке трактування видається їй шкідливим. Тобто спільнота сприйняла цю частину неоднозначно.'],
+  use:'Різниця «я винен» проти «світ нелогічний» може бути корисною підказкою в розмові, але як гіпотеза про конкретну людину, а не як правило про всіх із РДУГ чи РАС.'},
+ {t:'«Кортизоловий двигун» при РДУГ неминуче згорає',
+  meta:'Сергій Пархоменко, Reels. Повний текст під відео.',
+  say:['У нормі запуск діяльності забезпечує дофамінова система. При РДУГ вона працює зі збоями, і мозок іде обхідним шляхом через гіпоталамо-гіпофізарно-надниркову вісь.',
+       'Замість дофамінового імпульсу тривожні думки й прокручування катастроф підштовхують викид кортизолу й адреналіну; стресовий буст штучно піднімає активацію.',
+       'У дитинстві та юності це працює, хоча кортизол пригнічує префронтальну кору; дедлайни, страх перед батьками й соціальний тиск генерують потрібну мікропаніку.',
+       'До 28–35 років настає криза: багаторічна гіперактивація знижує чутливість рецепторів, кортизол перестає працювати як сигнал запуску.',
+       'Далі — повний виконавчий параліч: ні дофаміну, ні стресового сплеску, а на виході генералізований тривожний розлад, важке виснаження й клінічна депресія.'],
+  ok:['Те, що дорослі з РДУГ повідомляють про високий рівень суб’єктивного стресу в повсякденному житті, у дослідженнях підтверджується.',
+      'Супутні тривожні розлади й депресія при РДУГ справді часті — це є і в консенсусі 2021 року.'],
+  no:['Напрямок висновку протилежний до того, що показує більшість робіт: у дітей і підлітків із РДУГ метааналізи фіксують радше нижчий базальний кортизол і притуплену реакцію на стрес, а не хронічну гіперактивацію.',
+      'Більше того, огляди пояснюють цю притупленість переважно супутнім опозиційно-зухвалим розладом, а не самим РДУГ. У дорослих із РДУГ реакція кортизолу на стандартний стрес-тест (TSST) не відрізнялася від контролю.',
+      'Дані в цій темі дуже різнорідні, а конкретного ланцюжка «кортизоловий двигун → зниження чутливості рецепторів → криза у 28–35 років» я в дослідженнях не знайшов. Це авторська гіпотеза, і вікові межі теж авторські.'],
+  use:'Описаний сюжет («тягнув на тривозі, а потім перестало працювати») може точно передавати чийсь досвід виснаження. Але подавати його як нейробіологічний механізм РДУГ не можна, і тим паче не варто чекати на «кризу в 28–35» як на закономірність.'}
+];
+(function(){
+  var box=$('#videoCards');
+  VIDEOS.forEach(function(v){
+    var h='<h3>'+v.t+'</h3><div class="meta">'+v.meta+'</div>';
+    h+='<h4>Що каже автор</h4><ul>'+v.say.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';
+    h+='<h4><span class="lvl hi">Підтверджено</span></h4><ul>'+v.ok.map(function(x){return '<li class="ok">'+x+'</li>'}).join('')+'</ul>';
+    h+='<h4><span class="lvl lo">Не підтверджено або спірно</span></h4><ul>'+v.no.map(function(x){return '<li class="no">'+x+'</li>'}).join('')+'</ul>';
+    h+='<h4>Що з цього брати</h4><p style="margin:0">'+v.use+'</p>';
+    box.appendChild(el('article','card vid',h));
+  });
+})();
+
+/* glossary */
+var GLOSS=[
+ ['Нейровідмінність','Загальна назва станів із відмінним розвитком мозку (РДУГ, РАС та інші). Протилежне слово — нейротиповий.'],
+ ['Маскінг','Приховування своїх симптомів, щоб здаватися «як усі». Допомагає вижити в соціумі, але виснажує й затягує діагностику.'],
+ ['Мелдаун','Стан перевантаження, коли людина втрачає контроль: крик, плач, агресія. Це не маніпуляція й не капризи.'],
+ ['Шатдаун','Протилежна реакція на перевантаження: людина «вимикається», замовкає, не реагує.'],
+ ['Спецінтерес','Тривале глибоке захоплення темою; при РАС зазвичай стабільне, при РДУГ частіше змінюється.'],
+ ['Гіперфокус','Надзвичайна концентрація на цікавому; приємна, але може тривати годинами й виснажувати.'],
+ ['Коморбідність','Одночасна наявність кількох станів, наприклад РДУГ із тривожністю чи депресією.'],
+ ['Виконавчі функції','За Барклі: п’ять функцій самоконтролю — зупинитися, уявити, говорити собі, керувати емоціями й мотивацією, планувати.'],
+ ['Часова сліпота','Образ Барклі: людині з РДУГ важко відчувати й планувати час, тому все відкладається до останнього.'],
+ ['АуРДУГ','Поєднання аутизму й РДУГ в одній людині; прояви можуть підсилювати або маскувати одне одного.'],
+ ['PDA','Патологічне уникання вимог: опір повсякденним вимогам. Не визнане в DSM-5 і МКХ, доказів мало.'],
+ ['Рівні підтримки','Три рівні при РАС за обсягом потрібної допомоги: від мінімального до значного.']
+];
+GLOSS.forEach(function(g){$('#glossary').appendChild(el('div','card','<h3>'+g[0]+'</h3><p>'+g[1]+'</p>'))});
+
+/* theme */
+var tb=$('#themeBtn');
+tb.addEventListener('click',function(){
+  var r=document.documentElement;var dark=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
+  r.dataset.theme=dark?'light':'dark';
+});
+})();
+</script>
+</body>
+</html>
