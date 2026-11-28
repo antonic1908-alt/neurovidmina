@@ -101,8 +101,26 @@ tr:last-child td{border-bottom:0}
 .vid h4{margin:14px 0 4px;font-size:.84rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .vid ul{margin:0;padding-left:1.1rem} .vid li{margin:3px 0}
 .vid li.ok::marker{color:var(--ok)} .vid li.no::marker{color:var(--bad)}
-.checked{margin:14px 0 0;padding:11px 14px;background:var(--ok-soft);border:1px solid var(--ok);border-radius:10px;color:var(--text);font-size:.9rem;line-height:1.5}
-.checked strong{color:var(--ok)}
+.rating{margin:16px 0 0;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.r-head{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin-bottom:10px}
+.r-head strong{font-family:var(--display);font-size:1rem}
+.r-head span{color:var(--muted);font-size:.82rem}
+.r-bar{display:flex;gap:2px;height:24px}
+.r-seg{display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;border-radius:3px;min-width:28px}
+.r-seg:first-child{border-radius:6px 3px 3px 6px} .r-seg:last-child{border-radius:3px 6px 6px 3px}
+.r-seg.ok{background:var(--ok-soft);color:var(--ok)} .r-seg.warn{background:var(--warn-soft);color:var(--warn)} .r-seg.bad{background:var(--bad-soft);color:var(--bad)}
+.r-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:.84rem}
+.r-key{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+.r-key i{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;font-size:.72rem;font-weight:700;font-style:normal}
+.r-key.ok i{background:var(--ok-soft);color:var(--ok)} .r-key.warn i{background:var(--warn-soft);color:var(--warn)} .r-key.bad i{background:var(--bad-soft);color:var(--bad)}
+.r-key b{color:var(--text)}
+.r-list{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 18px}
+.r-list li{display:flex;align-items:flex-start;gap:8px;font-size:.84rem;line-height:1.35;min-width:0}
+.r-meter{display:inline-flex;gap:2px;flex:0 0 auto;margin-top:2px}
+.r-meter i{width:7px;height:15px;border-radius:2px;background:var(--line)}
+.r-list li.ok .r-meter i.on{background:var(--ok)} .r-list li.warn .r-meter i.on{background:var(--warn)} .r-list li.bad .r-meter i.on{background:var(--bad)}
+.r-name{min-width:0}
+.r-note{margin:10px 0 0;color:var(--muted);font-size:.8rem}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
 .step{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--asd);border-radius:12px;padding:12px 14px}
 .step b{display:block;margin-bottom:2px} .step span{color:var(--muted);font-size:.9rem}
@@ -121,7 +139,7 @@ tr:last-child td{border-bottom:0}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);font-size:.85rem}
 .themebtn{float:right;margin-top:-4px}
 @media (max-width:760px){
-  .grid2,.grid3,.facts,.cols,.steps{grid-template-columns:1fr}
+  .grid2,.grid3,.facts,.cols,.steps,.r-list{grid-template-columns:1fr}
   .col{border-right:0;border-bottom:1px solid var(--line)} .col:last-child{border-bottom:0}
   .venn{height:260px}
 }
@@ -135,7 +153,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
       <button class="chip themebtn" id="themeBtn" type="button" aria-label="Перемкнути тему">Тема</button></div>
     <h1>РДУГ і РАС: що спільне, що різне</h1>
     <p class="lead">Наочний огляд для проєкту Neurovidmin: як працює увага, емоції, соціальна взаємодія й сенсорика при розладі дефіциту уваги та гіперактивності й при розладах аутистичного спектра, і як з цим спілкуватися, мотивувати та підтримувати.</p>
-    <p class="checked"><strong>Перевірка на живому сайті:</strong> заголовок на місці, всі дев’ять вкладок перемикаються, у «Тестах на аутизм» 8 карток, у «Відео з папки» 3 розбори, у «Довірі до джерел» 9 рядків, у «Джерелах» 27 посилань. Помилок у консолі немає.</p>
+    <div class="rating" id="rating" role="group" aria-label="Рейтинг довіри до джерел"></div>
   </div>
   <nav aria-label="Розділи"><div class="wrap" role="tablist" id="tabs"></div></nav>
 </header>
@@ -474,6 +492,30 @@ function renderPractice(){
   });
 }
 renderPractice();
+
+/* trust rating in the header, built from TRUST */
+(function(){
+  var box=$('#rating'); if(!box) return;
+  var META={hi:['Висока','\u2713','ok',3],mid:['Помірна','!','warn',2],lo:['Низька','\u00d7','bad',1]};
+  var order=['hi','mid','lo'], g={hi:[],mid:[],lo:[]};
+  TRUST.forEach(function(t){ if(g[t[1]]) g[t[1]].push(t[0]); });
+  var h='<div class="r-head"><strong>Рейтинг довіри до джерел</strong><span>'+TRUST.length+' матеріалів, оцінка за рівнем доказовості</span></div>';
+  h+='<div class="r-bar">'+order.map(function(k){
+    if(!g[k].length) return '';
+    return '<span class="r-seg '+META[k][2]+'" style="flex:'+g[k].length+'" title="'+META[k][0]+' довіра: '+g[k].join('; ').replace(/"/g,'')+'">'+g[k].length+'</span>';
+  }).join('')+'</div>';
+  h+='<div class="r-legend">'+order.map(function(k){
+    return '<span class="r-key '+META[k][2]+'"><i aria-hidden="true">'+META[k][1]+'</i>'+META[k][0]+' довіра: <b>'+g[k].length+'</b></span>';
+  }).join('')+'</div>';
+  var rows=[];
+  order.forEach(function(k){ g[k].forEach(function(n){
+    var m=''; for(var i=0;i<3;i++) m+='<i class="'+(META[k][3]>i?'on':'')+'"></i>';
+    rows.push('<li class="'+META[k][2]+'"><span class="r-meter" aria-hidden="true">'+m+'</span><span class="r-name">'+n+' \u2014 <span style="color:var(--muted)">'+META[k][0].toLowerCase()+'</span></span></li>');
+  })});
+  h+='<ul class="r-list">'+rows.join('')+'</ul>';
+  h+='<p class="r-note">Що саме знижує довіру до кожного матеріалу \u2014 у розділі «Довіра до джерел», а розбір тверджень із відео \u2014 у «Відео з папки».</p>';
+  box.innerHTML=h;
+})();
 
 /* trust, studies, sources */
 TRUST.forEach(function(r){var l=LV[r[1]];$('#trustBody').appendChild(el('tr','','<td>'+r[0]+'</td><td><span class="lvl '+l[0]+'">'+l[1]+'</span></td><td>'+r[2]+'</td>'))});
