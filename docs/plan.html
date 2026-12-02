@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Від ігор до програмування з ШІ — план для наставника</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: sticky tab bar over one reading column; РДУГ = amber, РАС = teal, спільне = violet */
+:root{
+  --bg:#f6f4ef; --surface:#ffffff; --ink:#1d2327; --muted:#5b666d; --line:#ded9cf;
+  --adhd:#b85c00; --adhd-soft:#fbe9d3;
+  --asd:#0f7280; --asd-soft:#d8eef0;
+  --both:#5a3fb0; --both-soft:#e6e0f7; --on-accent:#ffffff;
+  --ok:#1f7a3d; --ok-soft:#dcf1e2; --warn:#8a5a00; --warn-soft:#fbefc8; --bad:#a3322b; --bad-soft:#f8dcd9;
+  --display:'Unbounded','Onest',system-ui,sans-serif; --body:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#14181b; --surface:#1d2327; --ink:#eceae4; --muted:#a2adb3; --line:#2f383d;
+    --adhd:#f0a14b; --adhd-soft:#3a2a15; --asd:#59c3d1; --asd-soft:#13363b; --both:#b9a6f5; --both-soft:#2c2547; --on-accent:#14181b;
+    --ok:#6fd08c; --ok-soft:#173424; --warn:#efc05a; --warn-soft:#38300f; --bad:#f09088; --bad-soft:#3d1f1c;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#14181b; --surface:#1d2327; --ink:#eceae4; --muted:#a2adb3; --line:#2f383d;
+  --adhd:#f0a14b; --adhd-soft:#3a2a15; --asd:#59c3d1; --asd-soft:#13363b; --both:#b9a6f5; --both-soft:#2c2547; --on-accent:#14181b;
+  --ok:#6fd08c; --ok-soft:#173424; --warn:#efc05a; --warn-soft:#38300f; --bad:#f09088; --bad-soft:#3d1f1c;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+h1,h2,h3{text-wrap:balance;line-height:1.2;margin:0}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,4.5vw,2.3rem);letter-spacing:-.01em}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(1.15rem,3vw,1.5rem);margin-bottom:.6rem}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:.4rem 0}
+a{color:var(--both)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 0}
+.kicker{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:600}
+.pill.adhd{background:var(--adhd-soft);color:var(--adhd)} .pill.asd{background:var(--asd-soft);color:var(--asd)} .pill.both{background:var(--both-soft);color:var(--both)}
+.lead{max-width:65ch;color:var(--muted);margin-top:10px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);margin-top:18px;padding:8px 0 10px}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:0;padding-bottom:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 1px 2px rgba(0,0,0,.05);scrollbar-width:thin}
+nav button{flex:0 0 auto;border:1px solid transparent;background:none;color:var(--muted);font:inherit;font-weight:600;font-size:.95rem;padding:9px 15px;border-radius:9px;cursor:pointer;white-space:nowrap;transition:background .14s,color .14s,border-color .14s}
+nav button:hover{color:var(--ink);background:var(--bg);border-color:var(--line)}
+nav button:focus-visible{outline:2px solid var(--both);outline-offset:1px}
+nav button[aria-selected="true"]{color:var(--on-accent);background:var(--both);border-color:var(--both);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+nav button[aria-selected="true"]:hover{color:var(--on-accent);background:var(--both)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--both);outline-offset:2px;border-radius:6px}
+main{padding:24px 0 56px}
+section[hidden]{display:none}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card.adhd{border-top:5px solid var(--adhd)} .card.asd{border-top:5px solid var(--asd)} .card.both{border-top:5px solid var(--both)}
+.card ul{margin:.5rem 0 0;padding-left:1.1rem} .card li{margin:.25rem 0}
+.tag{font-size:.72rem;font-weight:600;border-radius:6px;padding:1px 7px;vertical-align:middle;margin-left:4px;white-space:nowrap}
+.tag.d{background:var(--ok-soft);color:var(--ok)} .tag.b{background:var(--warn-soft);color:var(--warn)} .tag.p{background:var(--line);color:var(--muted)}
+.tag.ta{background:var(--adhd-soft);color:var(--adhd)} .tag.ts{background:var(--asd-soft);color:var(--asd)} .tag.tb{background:var(--both-soft);color:var(--both)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.fact b{display:block;font-family:var(--display);font-size:1.6rem;font-variant-numeric:tabular-nums;color:var(--both)}
+.fact span{color:var(--muted);font-size:.88rem}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 16px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.88rem;border-radius:999px;padding:5px 13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.row>h3{padding:12px 16px;border-bottom:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.col{padding:12px 16px;font-size:.95rem;border-right:1px solid var(--line);transition:opacity .15s}
+.col:last-child{border-right:0}
+.col small{display:block;font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.col.adhd small{color:var(--adhd)} .col.asd small{color:var(--asd)} .col.both small{color:var(--both)}
+.col.adhd{background:linear-gradient(var(--adhd-soft),var(--adhd-soft)) top/100% 3px no-repeat}
+.col.asd{background:linear-gradient(var(--asd-soft),var(--asd-soft)) top/100% 3px no-repeat}
+.col.both{background:linear-gradient(var(--both-soft),var(--both-soft)) top/100% 3px no-repeat}
+.dim .col.dimmed{opacity:.28}
+.src{display:block;color:var(--muted);font-size:.78rem;margin-top:6px}
+.venn{position:relative;height:300px;margin:12px auto 20px;max-width:640px}
+.venn svg{width:100%;height:100%}
+.note{background:var(--warn-soft);border-left:5px solid var(--warn);border-radius:8px;padding:12px 16px;margin:16px 0;color:var(--ink)}
+.note.bad{background:var(--bad-soft);border-left-color:var(--bad)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.lvl{font-weight:700;border-radius:6px;padding:1px 8px;font-size:.78rem;white-space:nowrap}
+.lvl.hi{background:var(--ok-soft);color:var(--ok)} .lvl.mid{background:var(--warn-soft);color:var(--warn)} .lvl.lo{background:var(--bad-soft);color:var(--bad)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;color:var(--muted);margin:6px 0 14px}
+.tabs2{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.vid{margin:14px 0;padding:16px 18px}
+.vid h3{margin:0 0 2px;font-size:1.08rem}
+.vid .meta{color:var(--muted);font-size:.84rem;margin-bottom:10px}
+.vid h4{margin:14px 0 4px;font-size:.84rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.vid ul{margin:0;padding-left:1.1rem} .vid li{margin:3px 0}
+.vid li.ok::marker{color:var(--ok)} .vid li.no::marker{color:var(--bad)}
+.rating{margin:16px 0 0;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.r-head{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin-bottom:10px}
+.r-head strong{font-family:var(--display);font-size:1rem}
+.r-head span{color:var(--muted);font-size:.82rem}
+.r-bar{display:flex;gap:2px;height:24px}
+.r-seg{display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;border-radius:3px;min-width:28px}
+.r-seg:first-child{border-radius:6px 3px 3px 6px} .r-seg:last-child{border-radius:3px 6px 6px 3px}
+.r-seg.ok{background:var(--ok-soft);color:var(--ok)} .r-seg.warn{background:var(--warn-soft);color:var(--warn)} .r-seg.bad{background:var(--bad-soft);color:var(--bad)}
+.r-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:.84rem}
+.r-key{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+.r-key i{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;font-size:.72rem;font-weight:700;font-style:normal}
+.r-key.ok i{background:var(--ok-soft);color:var(--ok)} .r-key.warn i{background:var(--warn-soft);color:var(--warn)} .r-key.bad i{background:var(--bad-soft);color:var(--bad)}
+.r-key b{color:var(--text)}
+.r-list{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 18px}
+.r-list li{display:flex;align-items:flex-start;gap:8px;font-size:.84rem;line-height:1.35;min-width:0}
+.r-meter{display:inline-flex;gap:2px;flex:0 0 auto;margin-top:2px}
+.r-meter i{width:7px;height:15px;border-radius:2px;background:var(--line)}
+.r-list li.ok .r-meter i.on{background:var(--ok)} .r-list li.warn .r-meter i.on{background:var(--warn)} .r-list li.bad .r-meter i.on{background:var(--bad)}
+.r-name{min-width:0}
+.r-note{margin:10px 0 0;color:var(--muted);font-size:.8rem}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.step{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--asd);border-radius:12px;padding:12px 14px}
+.step b{display:block;margin-bottom:2px} .step span{color:var(--muted);font-size:.9rem}
+.test{display:flex;flex-direction:column;gap:6px}
+.test .abbr{font-family:var(--display);font-weight:600;font-size:1.25rem;color:var(--asd)}
+.test .eng{font-size:.82rem;color:var(--muted)}
+.test .ukr{font-weight:600}
+.test dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.9rem}
+.test dt{color:var(--muted);font-weight:600} .test dd{margin:0}
+.t-screen{background:var(--warn-soft);color:var(--warn)} .t-diag{background:var(--asd-soft);color:var(--asd)} .t-dev{background:var(--both-soft);color:var(--both)} .t-iq{background:var(--adhd-soft);color:var(--adhd)} .t-track{background:var(--line);color:var(--muted)}
+.defs{margin:.6rem 0 0}
+.defs dt{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+.defs dd{margin:2px 0 0;font-size:.95rem}
+.card.adhd .defs dt:first-child{color:var(--adhd)} .card.asd .defs dt:first-child{color:var(--asd)} .card.both .defs dt:first-child{color:var(--both)}
+.gloss .card{padding:14px 16px} .gloss h3{margin-bottom:2px}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);font-size:.85rem}
+.themebtn{float:right;margin-top:-4px}
+@media (max-width:760px){
+  .grid2,.grid3,.facts,.cols,.steps,.r-list{grid-template-columns:1fr}
+  .col{border-right:0;border-bottom:1px solid var(--line)} .col:last-child{border-bottom:0}
+  .venn{height:260px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+nav a{flex:0 0 auto;color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem;padding:9px 15px;border-radius:9px;border:1px solid transparent;white-space:nowrap}
+nav a:hover{color:var(--ink);background:var(--bg);border-color:var(--line)}
+nav a:focus-visible{outline:2px solid var(--both);outline-offset:1px}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none;color:var(--both);margin-bottom:14px}
+main section{scroll-margin-top:84px;margin:0 0 44px}
+.sub{color:var(--muted);margin:-4px 0 16px;max-width:70ch}
+.idea{background:var(--both-soft);border-left:6px solid var(--both);border-radius:12px;padding:18px 20px;margin:8px 0 8px}
+.idea strong{font-family:var(--display);font-weight:600;font-size:1.15rem;display:block;margin-bottom:6px;color:var(--ink)}
+.strat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.strat .why{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.lbl{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.say{display:inline-block;margin-top:10px;background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:6px 12px;font-weight:600}
+.num{font-family:var(--display);font-weight:600;color:var(--both);font-size:1.3rem;line-height:1}
+.stage{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start}
+.stage .badge{width:48px;height:48px;border-radius:12px;background:var(--both);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:600;font-size:1.3rem}
+.stage dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0 0}
+.stage dt{font-weight:600;color:var(--muted)} .stage dd{margin:0}
+.stack{display:flex;flex-direction:column;gap:14px}
+.promptbox{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.promptbox pre{margin:0;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9rem;line-height:1.6;color:var(--ink)}
+.copy{position:absolute;top:10px;right:10px}
+.srcs li{margin:6px 0}
+.tag{margin-left:0}
+@media (max-width:760px){.strat{grid-template-columns:1fr}.stage{grid-template-columns:1fr}.stage dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="back" href="./">← До карти РДУГ і РАС</a>
+    <div class="kicker"><span class="pill adhd">РДУГ</span><span class="pill asd">РАС</span><span class="pill both">План навчання</span>
+      <button class="chip themebtn" id="themeBtn" type="button" aria-label="Перемкнути тему">Тема</button></div>
+    <h1>Від ігор до програмування з ШІ</h1>
+    <p class="lead">План для батьків і наставників: як зацікавити молоду людину з РДУГ і РАС, яка любить ігри на кшталт Minecraft і Warhammer, програмуванням і ШІ. Шість стратегій з обґрунтуванням і покроковий план навчання — від першої програми до першої роботи.</p>
+  </div>
+</header>
+<nav aria-label="Розділи сторінки"><div class="wrap">
+<a href="#idea">Ідея</a><a href="#science">Дослідження</a><a href="#strategies">Стратегії</a><a href="#stages">Етапи</a><a href="#tools">Інструменти</a><a href="#prompt">Промпт</a><a href="#week">Ритм</a><a href="#avoid">Чого уникати</a><a href="#sources">Джерела</a>
+</div></nav>
+<main><div class="wrap">
+<section id="idea">
+<h2>Головна ідея</h2>
+<div class="idea"><strong>Ігри — не відволікання, а вхід у програмування.</strong>Minecraft і Warhammer уже є системами правил, чисел і логіки. Програмування дозволяє побачити ці світи зсередини й будувати власні. Тож починаємо не з підручника, а з того, що вже цікаво.</div>
+<p class="sub" style="margin-top:12px">Позначки: <span class="tag d">докази</span> — спирається на опубліковані дослідження; <span class="tag p">практика</span> — досвід і рекомендації спільнот, формально не перевірені.</p>
+<div class="grid2">
+<div class="card asd"><h3>РАС: що це означає для навчання</h3><ul><li>Увага глибоко зосереджується на кількох інтересах (монотропізм): учитися варто всередині інтересу</li><li>Передбачуваність: той самий час, місце й порядок занять</li><li>Буквальні, конкретні інструкції та чіткі критерії «готово»</li><li>Сенсорний комфорт: тиша, навушники, приємне світло</li></ul></div>
+<div class="card adhd"><h3>РДУГ: що це означає для навчання</h3><ul><li>Короткі цикли з результатом, який видно одразу</li><li>Зовнішня структура: таймер, список, нагадування</li><li>Найважче — почати, тому перший крок має бути крихітним</li><li>Рух і перерви — нормальна частина заняття</li></ul></div>
+</div>
+<p class="say">Молода доросла людина складає план разом із вами, а не отримує його готовим.</p>
+</section>
+<section id="science"><h2>Що кажуть дослідження</h2><p class="sub">Більшість досліджень проведено на підлітках, студентах або загалом на людях з РАС, а не саме на змішаному профілі РДУГ + РАС. Тому висновки — орієнтир, а не гарантія.</p><div class="grid3"><div class="card both"><h3>26 годин на тиждень</h3><p>Стільки в середньому дорослі з РАС віддають спецінтересам, з дуже добрим рівнем знань; автори бачать у цьому потенціал для роботи.</p><p class="src" style="margin-top:8px"><b>Kirchner, Dziobek, 2014</b></p></div><div class="card both"><h3>Інтерес, повага, навички</h3><p>Три ключові елементи технологічних програм для молоді з РАС за систематичним оглядом 10 досліджень.</p><p class="src" style="margin-top:8px"><b>Jones та ін., 2022</b></p></div><div class="card both"><h3>Компетентність — найсильніше</h3><p>Головний предиктор внутрішньої мотивації; далі автономія і приналежність. Метааналіз 144 досліджень, понад 79 тис. учнів.</p><p class="src" style="margin-top:8px"><b>Bureau та ін., 2022</b></p></div><div class="card both"><h3>РДУГ: краще зараз</h3><p>Перевага негайної винагороди над відкладеною при РДУГ добре задокументована. Звідси короткі цикли.</p><p class="src" style="margin-top:8px"><b>Patros та ін., 2016</b></p></div><div class="card both"><h3>ШІ-репетитор: ×2</h3><p>Медіанний приріст знань більш ніж удвічі вищий, ніж на активному занятті. Репетитор давав по одному кроку. 194 студенти.</p><p class="src" style="margin-top:8px"><b>Kestin та ін., 2025</b></p></div><div class="card both"><h3>Але ШІ може шкодити</h3><p>Новачки зі слабкою метакогніцією з ШІ ще гірше помічали, що не розуміють власний код.</p><p class="src" style="margin-top:8px"><b>Prather та ін., 2024</b></p></div></div></section>
+<section id="strategies"><h2>Шість стратегій мотивації</h2><div class="stack">
+<div class="card both"><p class="num">1</p><h3 style="margin:6px 0 10px">Будувати через інтерес, а не замість нього <span class="tag tb">Інтерес як вхід</span></h3><div class="strat"><div><p class="lbl">Що робити</p><ul><li>Перші проєкти — усередині улюблених світів: калькулятор кидків для Warhammer, власний предмет у Minecraft</li><li>Показати, як гра влаштована зсередини: скрипти, моди, дані</li><li>Дозволити глибоко занурюватися в одну тему, а не «розширювати кругозір» силоміць</li></ul><span class="say">«Хочеш подивитися, як зробити свій предмет у Minecraft?»</span></div><div class="why"><p class="lbl">Чому це працює</p><p>Спецінтересам дорослі з РАС віддають у середньому 26 годин на тиждень, з дуже добрим рівнем знань. Увага при РАС концентрується на кількох інтересах (монотропізм), і саме в них можливий глибокий потік. Інтерес — один із трьох ключових елементів успішних технологічних програм для молоді з РАС.</p><p class="src" style="margin-top:8px">Kirchner, Dziobek, 2014 · Murray, Lesser, Lawson, 2005 · Jones та ін., 2022</p><p style="margin-top:8px"><span class="tag d">докази</span></p></div></div></div>
+<div class="card both"><p class="num">2</p><h3 style="margin:6px 0 10px">Перемога кожного заняття <span class="tag tb">Компетентність</span></h3><div class="strat"><div><p class="lbl">Що робити</p><ul><li>Задача на 20–40 хвилин, після якої щось видно: у грі, на екрані, в терміналі</li><li>Журнал перемог: щодня один рядок «що вийшло»</li><li>Хвалити конкретно й одразу: «калькулятор правильно рахує кидки»</li></ul><span class="say">«Що сьогодні вийшло?»</span></div><div class="why"><p class="lbl">Чому це працює</p><p>Відчуття компетентності — найсильніший предиктор внутрішньої мотивації в метааналізі 144 досліджень. При РДУГ добре задокументована перевага негайної винагороди над відкладеною.</p><p class="src" style="margin-top:8px">Bureau та ін., 2022 · Patros та ін., 2016</p><p style="margin-top:8px"><span class="tag d">докази</span></p></div></div></div>
+<div class="card both"><p class="num">3</p><h3 style="margin:6px 0 10px">Вибір замість наказу <span class="tag tb">Автономія</span></h3><div class="strat"><div><p class="lbl">Що робити</p><ul><li>Пропонувати 2–3 варіанти: «калькулятор чи предмет у Minecraft?»</li><li>Правила й розклад домовляти разом і записувати</li><li>Лишати право сказати «не сьогодні»</li><li>Прибрати накази й навіть м’які «давай зробимо»: краще питання і варіанти</li></ul><span class="say">«З чого почнеш: А чи Б?»</span></div><div class="why"><p class="lbl">Чому це працює</p><p>Автономія — другий за силою предиктор внутрішньої мотивації; у квазіекспериментах втручання з підтримкою автономії дали великий ефект (g = 1,14). Пункт про прибирання наказів — з досвіду спільнот, які описують уникання вимог при аутизмі.</p><p class="src" style="margin-top:8px">Bureau та ін., 2022 · Wang та ін., 2024 · допис А. Дерюги</p><p style="margin-top:8px"><span class="tag d">докази</span> <span class="tag p">практика</span></p></div></div></div>
+<div class="card both"><p class="num">4</p><h3 style="margin:6px 0 10px">Передбачувана структура <span class="tag tb">Структура</span></h3><div class="strat"><div><p class="lbl">Що робити</p><ul><li>Той самий час і місце, однаковий початок заняття</li><li>План на тиждень на виду</li><li>Явні критерії «готово»: «програма рахує 10 кидків і показує середнє»</li><li>Сенсорно зручне місце: навушники, світло, тиша</li></ul><span class="say">«Сьогодні одна задача: …»</span></div><div class="why"><p class="lbl">Чому це працює</p><p>Передбачуваність і буквальні інструкції знижують навантаження при РАС; при РДУГ структура працює як зовнішня «пам’ять» і «старт» (модель Барклі). Окремих досліджень саме такого формату занять ми не наводимо.</p><p class="src" style="margin-top:8px">практика, модель Барклі</p><p style="margin-top:8px"><span class="tag p">практика</span></p></div></div></div>
+<div class="card both"><p class="num">5</p><h3 style="margin:6px 0 10px">Свої люди <span class="tag tb">Приналежність</span></h3><div class="strat"><div><p class="lbl">Що робити</p><ul><li>Спільнота за інтересом: Discord-сервери модерів, клуби програмування</li><li>Ментор, який поважає й показує навички, а не «виправляє»</li><li>Ділитися результатом: опублікувати мод, показати друзям у грі</li></ul><span class="say">«Покажеш, що вийшло?»</span></div><div class="why"><p class="lbl">Чому це працює</p><p>У клубах програмування аутичні підлітки відчували приналежність серед однодумців; батьки й ментори описували зростання впевненості, самооцінки й соціальних зв’язків. Взаємна повага — один із ключових елементів таких програм.</p><p class="src" style="margin-top:8px">Jones та ін., 2022, 2023 · Lee та ін., 2023</p><p style="margin-top:8px"><span class="tag d">докази</span> <span class="tag p">якісні дослідження</span></p></div></div></div>
+<div class="card both"><p class="num">6</p><h3 style="margin:6px 0 10px">ШІ як репетитор, а не як виконавець <span class="tag tb">ШІ</span></h3><div class="strat"><div><p class="lbl">Що робити</p><ul><li>Налаштувати ШІ: коротко, по одному кроку, без готових рішень (промпт нижче)</li><li>Спершу 10–15 хвилин власної спроби, потім питання до ШІ</li><li>Кожен рядок коду від ШІ пояснити своїми словами, перш ніж вставити</li></ul><span class="say">«Спершу твоя спроба, потім ШІ»</span></div><div class="why"><p class="lbl">Чому це працює</p><p>ШІ-репетитор, налаштований відповідати коротко й по одному кроку, дав більш ніж удвічі більший приріст знань, ніж активне заняття. Без правил новачки з ШІ гірше помічають, що не розуміють код. Студенти, які зверталися до ШІ менше або пізніше, мали вищі оцінки (кореляція).</p><p class="src" style="margin-top:8px">Kestin та ін., 2025 · Prather та ін., 2024 · ITiCSE 2024</p><p style="margin-top:8px"><span class="tag d">докази</span></p></div></div></div>
+</div></section>
+<section id="stages"><h2>П’ять етапів навчання</h2><p class="sub">Терміни орієнтовні: етап закінчується, коли виконано його критерій «готово», а не коли минули тижні.</p><div class="stack">
+<div class="card"><div class="stage"><div class="badge">0</div><div><h3>Перша іскра <span class="tag p">тиждень 1</span></h3><dl><dt>Мета</dt><dd>Побачити, що з ШІ можна за один вечір зробити щось своє.</dd><dt>Проєкт</dt><dd>Кидач кубиків для Warhammer на Python в онлайн-середовищі: кинути N кубиків і порахувати, скільки випало 4+.</dd><dt>ШІ і роль</dt><dd>Чат-асистент як пояснювач: «що робить цей рядок?». Створити акаунт на GitHub.</dd><dt>Готово, коли</dt><dd>Програма працює, і він може пояснити кожен рядок.</dd></dl></div></div></div>
+<div class="card"><div class="stage"><div class="badge">1</div><div><h3>Основи Python через математику Warhammer <span class="tag p">тижні 2–6</span></h3><dl><dt>Мета</dt><dd>Змінні, умови, цикли, функції, списки — на власному проєкті.</dd><dt>Проєкт</dt><dd>Калькулятор шансів атаки: влучання → поранення → збереження; порівняння двох загонів; симуляція 10 000 кидків.</dd><dt>ШІ і роль</dt><dd>Репетитор за промптом: не дає готових рішень, пояснює помилки, дає наступну задачу.</dd><dt>Готово, коли</dt><dd>Калькулятор рахує середню шкоду, і результат збігається з ручною перевіркою.</dd></dl></div></div></div>
+<div class="card"><div class="stage"><div class="badge">2</div><div><h3>Код усередині Minecraft <span class="tag p">тижні 7–14</span></h3><dl><dt>Шляхи</dt><dd>Шлях А (Bedrock): скрипти на JavaScript/TypeScript через офіційний Script API. Шлях Б (Java Edition): моди з Fabric — спершу 2–3 тижні Java, бо Fabric вимагає основ Java й ООП.</dd><dt>Проєкт</dt><dd>Власний предмет, подія або міні-гра.</dd><dt>ШІ і роль</dt><dd>GitHub Copilot Free у VS Code для підказок; чат — для розбору помилок і документації.</dd><dt>Готово, коли</dt><dd>Предмет чи механіка працює в грі, і він показує це комусь іншому.</dd></dl></div></div></div>
+<div class="card"><div class="stage"><div class="badge">3</div><div><h3>Свій продукт <span class="tag p">місяці 4–6</span></h3><dl><dt>Мета</dt><dd>Річ, якою користуються інші. Git і GitHub, документація, прості тести.</dd><dt>Проєкт</dt><dd>Генератор армії або трекер очок як вебзастосунок, або мод, опублікований для гравців.</dd><dt>ШІ і роль</dt><dd>Агент у редакторі (Cursor) або Claude Code для змін у кількох файлах; ШІ як рецензент коду. Кожну зміну агента прочитати й пояснити.</dd><dt>Готово, коли</dt><dd>Продуктом користується хтось, крім автора.</dd></dl></div></div></div>
+<div class="card"><div class="stage"><div class="badge">4</div><div><h3>Портфоліо і робота <span class="tag p">з 6-го місяця</span></h3><dl><dt>Що робити</dt><dd>3–4 проєкти на GitHub з описом; внесок у відкриті проєкти спільноти.</dd><dt>Робота</dt><dd>Ролі для старту: тестування ПЗ (QA), розробка, автоматизація. Приклади інклюзивного найму: Microsoft Neurodiversity Hiring (охоплює і РДУГ), SAP Autism at Work.</dd><dt>Підтримка</dt><dd>Супроводжуване працевлаштування (supported employment) — найдоказовіший підхід для аутичних людей, які шукають роботу.</dd><dt>Готово, коли</dt><dd>Перша оплачувана задача, стажування або постійний проєкт.</dd></dl></div></div></div>
+</div></section>
+<section id="tools"><h2>ШІ-інструменти: що і коли</h2><div class="tablewrap"><table><thead><tr><th>Інструмент</th><th>Для чого</th><th>Скільки коштує</th><th>Коли</th></tr></thead><tbody><tr><td>Claude (чат)</td><td>Репетитор: пояснює, розбирає помилки, дає задачі</td><td>Є безкоштовний план з лімітами</td><td>З першого дня</td></tr><tr><td>GitHub Copilot Free</td><td>Підказки коду просто у VS Code</td><td>Безкоштовно для всіх, з лімітами</td><td>Етап 2</td></tr><tr><td>Copilot Student</td><td>Розширений Copilot</td><td>Безкоштовно для підтверджених студентів; у 2026 прийом заявок тимчасово зупиняли</td><td>Якщо навчається</td></tr><tr><td>Cursor</td><td>Редактор з агентом для змін у кількох файлах</td><td>Є безкоштовний рівень</td><td>Етап 3</td></tr><tr><td>Claude Code</td><td>Агент, що працює з усім проєктом</td><td>У плані Claude Pro, $20 на місяць</td><td>Етапи 3–4</td></tr></tbody></table></div><p class="sub" style="margin-top:10px">Умови станом на грудень 2026 року — перевіряйте перед оформленням. Агентів підключати лише після основ: інакше вони пишуть код замість навчання.</p></section>
+<section id="prompt"><h2>Промпт-репетитор</h2><p class="sub">Вставити першим повідомленням у новий чат або зберегти як інструкції проєкту в чат-асистенті. Пункти 1–3 повторюють налаштування ШІ-репетитора з дослідження Kestin та ін. (2025); пункти 4–5 — практика для РАС.</p><div class="promptbox"><button class="chip copy" id="copyBtn" type="button">Скопіювати</button><pre id="promptText">Ти мій репетитор з програмування.
+Я вчусь через свої проєкти про Minecraft і Warhammer.
+Правила:
+1. Відповідай коротко: до 5 речень.
+2. Давай один крок за раз, а не все рішення.
+3. Спершу підказка або запитання. Повний код —
+   лише коли я напишу «покажи рішення».
+4. Пояснюй прямо й буквально, без метафор.
+5. Помилку називай конкретно: що не так і чому.
+6. Наприкінці дай наступну задачу, трохи складнішу.</pre></div></section>
+<section id="week"><h2>Ритм тижня <span class="tag p">практика</span></h2><div class="grid2"><div class="card"><h3>4 заняття по 45 хвилин</h3><p>У ті самі дні й години. Перші два тижні — по 25–30 хвилин, далі довше, якщо хочеться.</p></div><div class="card"><h3>Старт за 2 хвилини</h3><p>Відкрити журнал → одна задача на сьогодні → таймер. Без вибору «з чого почати».</p></div><div class="card"><h3>Фініш із наступним кроком</h3><p>Записати, що вийшло, і перший крок на завтра: наступного разу почати легше.</p></div><div class="card"><h3>Гра — окремо</h3><p>Не нагорода і не покарання. Частина гри лишається просто відпочинком.</p></div></div></section>
+<section id="avoid"><h2>Чого уникати</h2><div class="grid3"><div class="card"><h3>Забирати ігри як покарання</h3><p>Руйнує і довіру, і сам інтерес, на якому тримається план.</p></div><div class="card"><h3>Робити з гри обов’язок</h3><p>Частина гри лишається відпочинком без завдань.</p></div><div class="card"><h3>Розмиті цілі</h3><p>Не «вивчи Python», а «калькулятор рахує 10 кидків».</p></div><div class="card"><h3>Накази й тиск</h3><p>Краще 2–3 варіанти й право сказати «не сьогодні».</p></div><div class="card"><h3>Код від ШІ без розуміння</h3><p>Студенти, які зверталися до ШІ менше або пізніше, мали вищі оцінки.</p></div><div class="card"><h3>Порівняння з іншими</h3><p>Порівнювати лише з собою місяць тому.</p></div></div></section>
+<section id="sources"><h2>Джерела</h2><ol class="srcs"><li><a href="https://core.ac.uk/download/233644497.pdf" target="_blank" rel="noopener">Kirchner J.C., Dziobek I. Special interests and vocational performance in adults with ASD, 2014</a></li><li><a href="https://link.springer.com/article/10.1007/s40489-022-00302-0" target="_blank" rel="noopener">Jones M. та ін. Core elements of strength-based technology programs for youth on the autism spectrum. Rev J Autism Dev Disord, 2022</a></li><li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9897531/" target="_blank" rel="noopener">Jones M. та ін. Strength-based technology clubs for autistic adolescents: a feasibility study. PLoS ONE, 2023</a></li><li><a href="https://link.springer.com/doi/10.1007/s10803-022-05881-9" target="_blank" rel="noopener">Lee E.A.L. та ін. Impact of strengths-based programs on autistic adolescents. J Autism Dev Disord, 2023</a></li><li><a href="https://monotropism.org/murray-lesser-lawson/" target="_blank" rel="noopener">Murray D., Lesser M., Lawson W. Attention, monotropism and the diagnostic criteria for autism. Autism, 2005</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8935530" target="_blank" rel="noopener">Bureau J.S. та ін. Pathways to student motivation: a meta-analysis of antecedents of autonomous and controlled motivations, 2022</a></li><li><a href="https://selfdeterminationtheory.org/wp-content/uploads/2024/06/2024_WangWangEtAl_MetaEdu.pdf" target="_blank" rel="noopener">Wang Y. та ін. A systematic review and meta-analysis of SDT-based interventions in the education context, 2024</a></li><li>Patros C.H.G. та ін. Choice-impulsivity in children and adolescents with ADHD: a meta-analytic review, 2016</li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/" target="_blank" rel="noopener">Kestin G., Miller K. та ін. AI tutoring outperforms in-class active learning: an RCT. Sci Rep, 2025</a></li><li><a href="https://arxiv.org/abs/2405.17739" target="_blank" rel="noopener">Prather J. та ін. The widening gap: the benefits and harms of generative AI for novice programmers. ICER, 2024</a></li><li><a href="https://par.nsf.gov/servlets/purl/10580378" target="_blank" rel="noopener">Use of generative AI by introductory programming students. ITiCSE, 2024</a></li><li><a href="https://link.springer.com/article/10.1007/s10803-025-07001-9" target="_blank" rel="noopener">Yon-Hernández J.A. та ін. Early employment outcomes in autistic and non-autistic youth. J Autism Dev Disord, 2025</a></li><li><a href="https://docs.fabricmc.net/develop/" target="_blank" rel="noopener">Fabric Developer Guides</a></li><li><a href="https://learn.microsoft.com/minecraft/creator/documents/scripting/introduction" target="_blank" rel="noopener">Microsoft Learn: Introduction to Scripting in Minecraft (Bedrock)</a></li><li><a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students" target="_blank" rel="noopener">GitHub Docs: Copilot for students</a></li><li><a href="https://claude.com/pricing" target="_blank" rel="noopener">Ціни Claude</a></li><li><a href="https://careers.microsoft.com/v2/global/en/neurodiversity.html" target="_blank" rel="noopener">Microsoft Neurodiversity Hiring Program</a></li><li><a href="https://www.sap.com/assetdetail/2022/12/7ac5e873-537e-0010-bca6-c68f7e60039b.html" target="_blank" rel="noopener">SAP Autism at Work</a></li></ol></section>
+</div></main>
+<footer><div class="wrap">Проєкт Neurovidmin. Лише освітня інформація; не замінює консультацію лікаря чи психолога.</div></footer>
+<script>
+(function(){
+var tb=document.getElementById('themeBtn');
+tb.addEventListener('click',function(){
+  var r=document.documentElement;var dark=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
+  r.dataset.theme=dark?'light':'dark';
+});
+var cb=document.getElementById('copyBtn');
+cb.addEventListener('click',function(){
+  var t=document.getElementById('promptText').textContent;
+  try{navigator.clipboard.writeText(t).then(function(){cb.textContent='Скопійовано';setTimeout(function(){cb.textContent='Скопіювати'},1800)},function(){cb.textContent='Виділіть текст вручну'});}
+  catch(e){cb.textContent='Виділіть текст вручну';}
+});
+})();
+</script>
+</body>
+</html>
