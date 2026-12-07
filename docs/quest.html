@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Квест: від гравця до творця (версія 1)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&display=swap">
+<style>:root{
+  --bg:#11161B; --card:#1E262E; --line:#2E3942; --ink:#EEEBE3; --soft:#B4BFC6;
+  --green:#5BD094; --amber:#F2B53F;
+  --lbg:#F3EFE6; --lcard:#FBF9F4; --lline:#DDD6C8; --link:#172026; --lsoft:#4B5660; --lgreen:#1B7347; --lamber:#8A5A00;
+  --display:'Unbounded', Verdana, sans-serif;
+  --text:'Onest', Arial, sans-serif;
+  --mono:'JetBrains Mono', 'Courier New', monospace;
+}
+body{font-family:var(--text);color:var(--ink);}
+section{padding:128px;background:var(--bg);color:var(--ink);font-family:var(--text);display:flex;flex-direction:column;box-sizing:border-box;}
+section.light{background:var(--lbg);color:var(--link);}
+section.amber{background:var(--amber);color:#1A1305;}
+
+h1{font-family:var(--display);font-size:84px;font-weight:700;line-height:1.1;margin:0;}
+h2{font-family:var(--display);font-size:56px;font-weight:700;line-height:1.15;margin:0 0 48px;}
+h3{font-family:var(--display);font-size:30px;font-weight:600;line-height:1.25;margin:0;}
+p{font-size:30px;line-height:1.4;margin:0;}
+
+.eyebrow{font-family:var(--mono);font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--green);margin:0 0 20px;}
+.light .eyebrow{color:var(--lgreen);}
+.amber .eyebrow{color:#4A3A10;}
+
+.lead{font-size:38px;line-height:1.35;color:var(--soft);}
+.light .lead{color:var(--lsoft);}
+.amber .lead{color:#4A3A10;}
+.body{font-size:30px;line-height:1.4;color:var(--soft);}
+.light .body{color:var(--lsoft);}
+.small{font-size:24px;line-height:1.4;color:var(--soft);}
+.light .small{color:var(--lsoft);}
+.src{font-size:24px;line-height:1.35;color:var(--soft);}
+.light .src{color:var(--lsoft);}
+.ink{color:var(--ink);}
+.light .ink{color:var(--link);}
+
+.lbl{font-family:var(--mono);font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin:0 0 18px;}
+.light .lbl{color:var(--lamber);}
+
+.pix{display:flex;gap:8px;margin:0 0 36px;}
+.pix .q{width:22px;height:22px;}
+.pix .g{background:var(--green);}
+.pix .a{background:var(--amber);}
+.pix .s{background:var(--line);}
+.amber .pix .g{background:#1A1305;}
+.amber .pix .a{background:#FBF9F4;}
+.amber .pix .s{background:#C98F20;}
+.light .pix .s{background:var(--lline);}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;}
+.grid5{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:24px;}
+.split{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;}
+.col{display:flex;flex-direction:column;}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box;}
+.light .card{background:var(--lcard);border:1px solid var(--lline);}
+.card.hot{border-top:6px solid var(--green);}
+.card.warm{border-top:6px solid var(--amber);}
+.light .card.hot{border-top:6px solid var(--lgreen);}
+.light .card.warm{border-top:6px solid var(--lamber);}
+
+.tag{align-self:flex-start;font-family:var(--mono);font-size:24px;font-weight:600;line-height:1.3;padding:4px 14px;border-radius:8px;}
+.tag.d{background:#183A2A;color:#7FE0AE;}
+.tag.p{background:#3D2F12;color:#F6C766;}
+.light .tag.d{background:#D6EFE2;color:#155C39;}
+.light .tag.p{background:#F7E7C3;color:#6E4700;}
+
+ul.do{margin:0;padding-left:40px;font-size:30px;line-height:1.4;color:var(--ink);}
+ul.do li{margin:0 0 18px;}
+.light ul.do{color:var(--link);}
+ul.tight{margin:0;padding-left:36px;font-size:24px;line-height:1.4;color:var(--soft);}
+ul.tight li{margin:0 0 10px;}
+.light ul.tight{color:var(--lsoft);}
+
+.say{align-self:flex-start;background:#2B2412;color:#F6C766;font-size:30px;line-height:1.35;padding:18px 26px;border-radius:12px;margin-top:20px;}
+.light .say{background:#F7E7C3;color:#6E4700;}
+
+.num{font-family:var(--display);font-size:38px;font-weight:700;line-height:1.1;color:var(--green);}
+.light .num{color:var(--lgreen);}
+.numa{font-family:var(--display);font-size:38px;font-weight:700;line-height:1.1;color:var(--amber);}
+
+.box{width:72px;height:72px;border-radius:10px;background:var(--green);display:flex;align-items:center;justify-content:center;}
+.box.a{background:var(--amber);}
+.boxn{font-family:var(--display);font-size:38px;font-weight:700;color:#11161B;line-height:1;}
+
+.code{background:#0B0F13;border:1px solid var(--line);border-radius:16px;padding:36px 40px;display:flex;flex-direction:column;gap:6px;}
+.cl{font-family:var(--mono);font-size:24px;line-height:1.5;color:#D8E1E6;}
+.cl.c{color:#7FE0AE;}
+
+table.t{font-family:var(--text);font-size:24px;color:var(--ink);width:100%;}
+.light table.t{color:var(--link);}
+
+.rise{animation:rise 480ms ease-out both;}
+@keyframes rise{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.card{animation:rise 480ms ease-out both;}
+
+ol.mis{margin:0;padding-left:48px;font-size:30px;line-height:1.4;color:var(--ink);}
+ol.mis li{margin:0 0 16px;}
+.light ol.mis{color:var(--link);}
+.lvlrow{display:flex;align-items:center;gap:24px;margin:0 0 20px;}
+.ico{color:var(--amber);width:44px;height:44px;}
+.icog{color:var(--green);width:44px;height:44px;}
+.light .ico{color:var(--lamber);}
+.light .icog{color:var(--lgreen);}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:24px;}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;}
+.light .badge{background:var(--lcard);border:1px solid var(--lline);}
+.reward{background:#17261E;border:1px solid #2C5A41;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box;}
+.brow{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;box-sizing:border-box;}
+.bcol{display:flex;flex-direction:column;gap:4px;}
+.acard{background:#FBF9F4;color:#1A1305;border-radius:16px;padding:32px 36px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box;}
+.atext{font-size:30px;line-height:1.4;color:#3D3317;}
+.aletter{font-family:var(--display);font-size:56px;font-weight:700;line-height:1;color:#1A1305;}
+</style>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0B0F13;color:#EEEBE3;font-family:'Onest',Arial,sans-serif}
+.top{max-width:1600px;margin:0 auto;padding:20px 16px 8px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;justify-content:space-between}
+.top a{color:#5BD094;font-size:18px}
+.top h1{font-family:'Unbounded',Verdana,sans-serif;font-size:22px;margin:0;font-weight:700}
+.top p{flex-basis:100%;margin:0;color:#B4BFC6;font-size:16px;line-height:1.45}
+.frames{max-width:1600px;margin:0 auto;padding:8px 16px 48px;display:flex;flex-direction:column;gap:20px}
+.frame{width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;border:1px solid #2E3942;position:relative}
+.frame>section{width:1920px;height:1080px;overflow:hidden;position:absolute;top:0;left:0;transform-origin:0 0}
+.frame section *{animation:none !important}
+.frame li,.frame p,.frame h1,.frame h2,.frame h3,.frame td,.frame th{overflow-wrap:break-word;text-wrap:pretty}
+.frame table{border-collapse:separate;border-spacing:0;border:solid #0003;border-width:2px 0 0 2px}
+.frame th,.frame td{padding:.35em .6em;text-align:left;border:solid #0003;border-width:0 2px 2px 0}
+x-icon{display:inline-block;flex:none;background:currentColor;border-radius:6px;box-shadow:inset -6px -6px 0 rgba(0,0,0,.25)}
+</style>
+</head><body>
+<header class="top"><h1>Квест: від гравця до творця (версія 1)</h1><a href="plan.html">← План для наставників</a><p>Перша версія квесту: Python, Warhammer і Minecraft. Збережено в гілці v1-before-minecraft.</p></header>
+<main class="frames">
+<div class="frame" aria-label="Слайд 1"><section id="q-cover">
+<svg style="position:absolute;left:1432px;top:128px;width:360px;height:360px" width="360" height="360" viewBox="0 0 360 360" aria-label="Абстрактна піксельна мапа рівнів">
+<rect x="0" y="0" width="56" height="56" rx="6" fill="#1E262E"/><rect x="60" y="0" width="56" height="56" rx="6" fill="#1E262E"/><rect x="120" y="0" width="56" height="56" rx="6" fill="#2E3942"/><rect x="180" y="0" width="56" height="56" rx="6" fill="#1E262E"/><rect x="240" y="0" width="56" height="56" rx="6" fill="#F2B53F"/><rect x="300" y="0" width="56" height="56" rx="6" fill="#F2B53F"/>
+<rect x="0" y="60" width="56" height="56" rx="6" fill="#1E262E"/><rect x="60" y="60" width="56" height="56" rx="6" fill="#2E3942"/><rect x="120" y="60" width="56" height="56" rx="6" fill="#1E262E"/><rect x="180" y="60" width="56" height="56" rx="6" fill="#5BD094"/><rect x="240" y="60" width="56" height="56" rx="6" fill="#5BD094"/><rect x="300" y="60" width="56" height="56" rx="6" fill="#F2B53F"/>
+<rect x="0" y="120" width="56" height="56" rx="6" fill="#2E3942"/><rect x="60" y="120" width="56" height="56" rx="6" fill="#1E262E"/><rect x="120" y="120" width="56" height="56" rx="6" fill="#5BD094"/><rect x="180" y="120" width="56" height="56" rx="6" fill="#5BD094"/><rect x="240" y="120" width="56" height="56" rx="6" fill="#2E3942"/><rect x="300" y="120" width="56" height="56" rx="6" fill="#1E262E"/>
+<rect x="0" y="180" width="56" height="56" rx="6" fill="#1E262E"/><rect x="60" y="180" width="56" height="56" rx="6" fill="#5BD094"/><rect x="120" y="180" width="56" height="56" rx="6" fill="#5BD094"/><rect x="180" y="180" width="56" height="56" rx="6" fill="#2E3942"/><rect x="240" y="180" width="56" height="56" rx="6" fill="#1E262E"/><rect x="300" y="180" width="56" height="56" rx="6" fill="#2E3942"/>
+<rect x="0" y="240" width="56" height="56" rx="6" fill="#5BD094"/><rect x="60" y="240" width="56" height="56" rx="6" fill="#5BD094"/><rect x="120" y="240" width="56" height="56" rx="6" fill="#2E3942"/><rect x="180" y="240" width="56" height="56" rx="6" fill="#1E262E"/><rect x="240" y="240" width="56" height="56" rx="6" fill="#2E3942"/><rect x="300" y="240" width="56" height="56" rx="6" fill="#1E262E"/>
+<rect x="0" y="300" width="56" height="56" rx="6" fill="#5BD094"/><rect x="60" y="300" width="56" height="56" rx="6" fill="#2E3942"/><rect x="120" y="300" width="56" height="56" rx="6" fill="#1E262E"/><rect x="180" y="300" width="56" height="56" rx="6" fill="#1E262E"/><rect x="240" y="300" width="56" height="56" rx="6" fill="#1E262E"/><rect x="300" y="300" width="56" height="56" rx="6" fill="#2E3942"/>
+</svg>
+<div class="pix"><div class="q g"></div><div class="q a"></div><div class="q s"></div></div>
+<p class="eyebrow">Квест · від гравця до творця</p>
+<h1 style="width:1240px">Створи свій мод, свою програму, свій інструмент</h1>
+<p class="lead" style="width:1240px;margin-top:40px">П’ять рівнів: від першої програми до першої роботи. ШІ — твій напарник. Шлях і темп обираєш ти.</p>
+<div style="flex:1"></div>
+<div style="display:flex;gap:20px">
+<p class="tag d">5 рівнів</p><p class="tag d">напарник-ШІ</p><p class="tag p">ти обираєш шлях</p>
+</div>
+</section>
+</div>
+<div class="frame" aria-label="Слайд 2"><section id="q-know">
+<p class="eyebrow">Ти вже на старті</p>
+<h2>Ти вже думаєш як програміст</h2>
+<div class="grid2">
+<div class="card hot"><h3>Редстоун і командні блоки</h3><p class="body">Якщо будував схеми — ти вже працював з умовами «якщо… то…». На них тримається будь-яка програма.</p></div>
+<div class="card hot"><h3>Ферми й автоматизація</h3><p class="body">Механізм, що працює без тебе, — це алгоритм: послідовність кроків із правилами.</p></div>
+<div class="card warm"><h3>Очки армії</h3><p class="body">Зібрати найсильніший загін у межах ліміту очок — справжня задача оптимізації з даними й обмеженнями.</p></div>
+<div class="card warm"><h3>Кидки кубиків</h3><p class="body">Це ймовірність. Програма перевірить 10 000 кидків за секунду й покаже, що вигідніше.</p></div>
+</div>
+</section>
+</div>
+<div class="frame" aria-label="Слайд 3"><section id="q-rules">
+<p class="eyebrow">Правила квесту</p>
+<h2>Як тут усе влаштовано</h2>
+<div class="split">
+<ol class="mis">
+<li><b>Шлях обираєш ти.</b> На кожному рівні кілька варіантів.</li>
+<li><b>Місії маленькі:</b> 20–40 хвилин, і щось обов’язково запрацює.</li>
+<li><b>«Не сьогодні» — нормальна відповідь.</b> Квест нікуди не дінеться.</li>
+<li><b>ШІ — напарник,</b> а не той, хто грає замість тебе.</li>
+<li><b>Гра лишається грою.</b> Квест — окремо від неї.</li>
+</ol>
+<div class="reward">
+<x-icon name="Star" class="ico"></x-icon>
+<h3>Як рахується прогрес</h3>
+<p class="body">Не годинами, а тим, що запрацювало. Кожна пройдена місія — рядок у журналі, кожен рівень — досягнення.</p>
+</div>
+</div>
+</section>
+</div>
+<div class="frame" aria-label="Слайд 4"><section id="q-map" class="light">
+<p class="eyebrow">Мапа квесту</p>
+<h2>П’ять рівнів</h2>
+<div class="grid5">
+<div class="card hot"><div class="box"><p class="boxn">0</p></div><h3>Перший кидок</h3><p class="small">Твоя перша робоча програма за один вечір</p></div>
+<div class="card hot"><div class="box"><p class="boxn">1</p></div><h3>Математика битви</h3><p class="small">Калькулятор шансів атаки для Warhammer</p></div>
+<div class="card hot"><div class="box"><p class="boxn">2</p></div><h3>Хакнути Minecraft</h3><p class="small">Свій предмет або механіка в грі</p></div>
+<div class="card hot"><div class="box"><p class="boxn">3</p></div><h3>Свій продукт</h3><p class="small">Річ, якою користуються інші люди</p></div>
+<div class="card warm"><div class="box a"><p class="boxn">4</p></div><h3>Гільдія</h3><p class="small">Портфоліо, спільнота, перша робота</p></div>
+</div>
+<p class="body" style="margin-top:40px">Темп — твій. Рівень пройдено, коли виконано його фінальну місію, а не коли минуло стільки-то тижнів.</p>
+</section>
+</div>
+<div class="frame" aria-label="Слайд 5"><section id="q-l0">
+<p class="eyebrow">Рівень 0</p>
+<h2>Перший кидок</h2>
+<div class="split">
+<div class="col">
+<h3 class="lbl">Місії</h3>
+<ol class="mis">
+<li>Відкрий чат із ШІ й встав промпт-напарника (він далі в квесті)</li>
+<li>Попроси пояснити, як програма «кидає» кубик</li>
+<li>Запусти код в онлайн-середовищі для Python — нічого не треба встановлювати</li>
+<li>Зроби так, щоб програма кидала 10 кубиків і рахувала, скільки випало 4+</li>
+<li>Поясни ШІ своїми словами, що робить кожен рядок</li>
+</ol>
+</div>
+<div class="reward">
+<x-icon name="Star" class="ico"></x-icon>
+<h3 class="lbl">Нагорода</h3>
+<p class="body ink">Твоя перша робоча програма — за один вечір.</p>
+<p class="body">Досягнення «Перший кидок».</p>
+<p class="small" style="margin-top:12px">Побічна місія: створити акаунт на GitHub — там житимуть усі твої проєкти.</p>
+</div>
+</div>
+</section>
+</div>
+<div class="frame" aria-label="Слайд 6"><section id="q-l1">
+<p class="eyebrow">Рівень 1 · Python</p>
+<h2>Математика битви</h2>
+<div class="split">
+<div class="col">
+<h3 class="lbl">Місії</h3>
+<ol class="mis">
+<li>Влучання: скільки атак проходять перевірку</li>
+<li>Поранення: друга перевірка кубиків</li>
+<li>Збереження: третя перевірка</li>
+<li>Симуляція 10 000 атак і середня шкода</li>
+<li>Порівняння двох загонів: хто насправді сильніший</li>
+</ol>
+</div>
+<div class="reward">
+<x-icon name="Chart" class="icog"></x-icon>
+<h3 class="lbl">Нагорода</h3>
+<p class="body ink">Калькулятор, якому ти довіряєш: перевір один випадок вручну на папері — і числа зійдуться.</p>
+<p class="body">Прокачаєш: змінні, умови, цикли, функції, списки.</p>
+<p class="body">Досягнення «Симулятор» і «Стратег».</p>
+</div>
+</div>
+</section>
+</div>
+<div class="frame" aria-label="Слайд 7"><section id="q-l2">
+<p class="eyebrow">Рівень 2 · обери шлях</p>
+<h2>Хакнути Minecraft</h2>
+<div class="grid2">
+<div class="card hot"><h3>Шлях А · Bedrock</h3><p class="body">Скрипти на JavaScript або TypeScript через офіційний Script API у VS Code: свій предмет, подія, міні-гра.</p></div>
+<div class="card hot"><h3>Шлях Б · Java Edition</h3><p class="body">Моди на Java з Fabric. Fabric вимагає основ Java, тож спершу 2–3 тижні Java з напарником-ШІ.</p></div>
+</div>
+<div class="reward" style="margin-top:28px">
+<h3 class="lbl">Фінальна місія</h3>
+<p class="body ink">Твій предмет або механіка працює в грі, і ти показуєш її комусь. Досягнення «Блоковий хакер».</p>
+<p class="body">Напарник на цьому рівні: GitHub Copilot Free підказує код просто у VS Code.</p>
+</div>
+</section>
+</div>
+<div class="frame" aria-label="Слайд 8"><section id="q-l3">
+<p class="eyebrow">Рівень 3 · обери проєкт</p>
+<h2>Свій продукт</h2>
+<div class="grid3">
+<div class="card hot"><h3>Генератор армії</h3><p class="body">Вебзастосунок, що збирає загін у межах ліміту очок</p></div>
+<div class="card hot"><h3>Трекер гри</h3><p class="body">Рахунок, раунди, історія партій для твоєї компанії</p></div>
+<div class="card hot"><h3>Мод для інших</h3><p class="body">Опублікувати мод, щоб його скачували інші гравці</p></div>
+</div>
+<div class="reward" style="margin-top:28px">
+<h3 class="lbl">Фінальна місія</h3>
+<p class="body ink">Твоїм продуктом користується хтось, крім тебе. Досягнення «Реліз» і «Перший користувач».</p>
+<p class="body">Прокачаєш Git і GitHub, документацію, тести. Напарник тепер — агент (Cursor або Claude Code) для великих змін, але кожну його зміну ти читаєш і розумієш.</p>
+</div>
+</section>
+</div>
+<div class="frame" aria-label="Слайд 9"><section id="q-l4">
+<p class="eyebrow">Рівень 4</p>
+<h2>Гільдія</h2>
+<div class="grid2">
+<div class="card hot"><h3>Портфоліо</h3><p class="body">3–4 проєкти на GitHub з описом і скриншотами — це твоє резюме, яке показує, а не розповідає.</p></div>
+<div class="card hot"><h3>Спільнота</h3><p class="body">Discord-сервери модерів, відкриті проєкти: допомагати іншим і отримувати допомогу.</p></div>
+<div class="card hot"><h3>Ролі для старту</h3><p class="body">Тестування ПЗ (QA), розробка, автоматизація — там цінують увагу до деталей і системність.</p></div>
+<div class="card warm"><h3>Компанії</h3><p class="body">Microsoft і SAP мають програми найму, де можна показати навички на ділі, а не лише пройти стресову співбесіду.</p></div>
+</div>
+<p class="say">Фінальна місія: перша оплачувана задача, стажування або постійний проєкт</p>
+</section>
+</div>
+<div class="frame" aria-label="Слайд 10"><section id="q-ai" class="light">
+<p class="eyebrow">Напарник-ШІ</p>
+<h2>Як працювати з ШІ, щоб прокачувався ти</h2>
+<div class="grid2">
+<div class="card hot"><h3>Спершу сам</h3><p class="body">10–15 хвилин власної спроби, потім питання до ШІ.</p></div>
+<div class="card hot"><h3>Один крок</h3><p class="body">Проси підказку, а не готове рішення.</p></div>
+<div class="card hot"><h3>Розумій кожен рядок</h3><p class="body">Не вставляй код, який не можеш пояснити своїми словами.</p></div>
+<div class="card hot"><h3>Помилка — це підказка</h3><p class="body">Встав текст помилки в чат і попроси пояснити, що вона означає.</p></div>
+</div>
+<p class="body" style="margin-top:32px"><b>Чому так:</b> у дослідженні Гарварду студенти з ШІ-репетитором, який давав по одному кроку замість готових відповідей, вивчили більш ніж удвічі більше за менший час.</p>
+<p class="src" style="margin-top:8px">Kestin та ін., 2025</p>
+</section>
+</div>
+<div class="frame" aria-label="Слайд 11"><section id="q-prompt">
+<p class="eyebrow">Скопіюй у новий чат</p>
+<h2>Промпт-напарник</h2>
+<div class="split" style="grid-template-columns:1.5fr 1fr">
+<div class="code">
+<p class="cl c">Ти мій напарник з програмування.</p>
+<p class="cl">Я вчусь через свої проєкти про Minecraft і Warhammer.</p>
+<p class="cl c">Правила:</p>
+<p class="cl">1. Відповідай коротко: до 5 речень.</p>
+<p class="cl">2. Давай один крок за раз, а не все рішення.</p>
+<p class="cl">3. Спершу підказка або запитання. Повний код —</p>
+<p class="cl">   лише коли я напишу «покажи рішення».</p>
+<p class="cl">4. Пояснюй прямо й буквально, без метафор.</p>
+<p class="cl">5. Помилку називай конкретно: що не так і чому.</p>
+<p class="cl">6. Наприкінці дай наступну задачу, трохи складнішу.</p>
+</div>
+<div class="col">
+<h3 class="lbl">Навіщо це</h3>
+<p class="body">Без правил ШІ просто видає готовий код — і ти нічого не вчишся, а він «грає за тебе».</p>
+<p class="body" style="margin-top:20px">З цими правилами він працює як тренер: веде крок за кроком, а рішення знаходиш ти.</p>
+<p class="small" style="margin-top:20px">Можна зберегти як інструкції проєкту в чаті, щоб не вставляти щоразу.</p>
+</div>
+</div>
+</section>
+</div>
+<div class="frame" aria-label="Слайд 12"><section id="q-tools">
+<p class="eyebrow">Інвентар</p>
+<h2>Інструменти і коли їх брати</h2>
+<table class="t">
+<tr style="background:#1E262E"><th style="width:24%">Інструмент</th><th style="width:38%">Що робить</th><th style="width:24%">Ціна</th><th style="width:14%">Рівень</th></tr>
+<tr><td>Claude (чат)</td><td>Напарник: пояснює, розбирає помилки, дає задачі</td><td>Є безкоштовний план</td><td>0 і далі</td></tr>
+<tr><td>Онлайн-Python</td><td>Запуск коду просто в браузері</td><td>Безкоштовно</td><td>0–1</td></tr>
+<tr><td>VS Code</td><td>Редактор коду на твоєму комп’ютері</td><td>Безкоштовно</td><td>2 і далі</td></tr>
+<tr><td>GitHub Copilot Free</td><td>Підказки коду просто в редакторі</td><td>Безкоштовно, з лімітами</td><td>2 і далі</td></tr>
+<tr><td>Cursor</td><td>Редактор з агентом для великих змін</td><td>Є безкоштовний рівень</td><td>3</td></tr>
+<tr><td>Claude Code</td><td>Агент, що працює з усім проєктом</td><td>Claude Pro, $20 на місяць</td><td>3–4</td></tr>
+</table>
+<p class="small" style="margin-top:28px">Агенти — лише з третього рівня: раніше вони писатимуть код замість тебе. Ціни станом на грудень 2026.</p>
+</section>
+</div>
+<div class="frame" aria-label="Слайд 13"><section id="q-stuck" class="light">
+<p class="eyebrow">Якщо застряг</p>
+<h2>П’ять виходів із глухого кута</h2>
+<div class="grid3">
+<div class="card hot"><h3>Не знаєш, з чого почати</h3><p class="body">Найменший крок: відкрий файл і напиши один рядок</p></div>
+<div class="card hot"><h3>Незрозуміла помилка</h3><p class="body">Встав її в чат і попроси пояснити простими словами</p></div>
+<div class="card hot"><h3>20 хвилин без прогресу</h3><p class="body">Запиши, де зупинився, і зроби перерву</p></div>
+<div class="card hot"><h3>Стало нудно</h3><p class="body">Зміни місію або шлях — квест це дозволяє</p></div>
+<div class="card warm"><h3>Здається, що не вмієш нічого</h3><p class="body">Відкрий журнал досягнень і подивись, що вже працює</p></div>
+</div>
+</section>
+</div>
+<div class="frame" aria-label="Слайд 14"><section id="q-ach">
+<p class="eyebrow">Журнал досягнень</p>
+<h2>Що можна відкрити</h2>
+<div class="grid3" style="gap:20px 24px">
+<div class="brow"><x-icon name="Star" class="ico"></x-icon><div class="bcol"><h3>Перший кидок</h3><p class="small">перша робоча програма</p></div></div>
+<div class="brow"><x-icon name="Wrench" class="ico"></x-icon><div class="bcol"><h3>Дебагер</h3><p class="small">сам виправив помилку</p></div></div>
+<div class="brow"><x-icon name="Lightbulb" class="ico"></x-icon><div class="bcol"><h3>Без підказок</h3><p class="small">місія без допомоги ШІ</p></div></div>
+<div class="brow"><x-icon name="Lightning" class="ico"></x-icon><div class="bcol"><h3>Симулятор</h3><p class="small">10 000 кидків за секунду</p></div></div>
+<div class="brow"><x-icon name="Chart" class="ico"></x-icon><div class="bcol"><h3>Стратег</h3><p class="small">порівняв два загони</p></div></div>
+<div class="brow"><x-icon name="Code" class="icog"></x-icon><div class="bcol"><h3>Блоковий хакер</h3><p class="small">перший код у Minecraft</p></div></div>
+<div class="brow"><x-icon name="Tool" class="icog"></x-icon><div class="bcol"><h3>Майстер предметів</h3><p class="small">свій предмет у грі</p></div></div>
+<div class="brow"><x-icon name="Check" class="icog"></x-icon><div class="bcol"><h3>Комітер</h3><p class="small">перший коміт на GitHub</p></div></div>
+<div class="brow"><x-icon name="PaperPlane" class="icog"></x-icon><div class="bcol"><h3>Реліз</h3><p class="small">проєкт опубліковано</p></div></div>
+<div class="brow"><x-icon name="Users" class="icog"></x-icon><div class="bcol"><h3>Перший користувач</h3><p class="small">ним скористався хтось інший</p></div></div>
+<div class="brow"><x-icon name="GraduationCap" class="icog"></x-icon><div class="bcol"><h3>Наставник</h3><p class="small">пояснив щось іншому</p></div></div>
+<div class="brow"><x-icon name="Trust" class="icog"></x-icon><div class="bcol"><h3>Гільдія</h3><p class="small">перша оплачувана задача</p></div></div>
+</div>
+</section>
+</div>
+<div class="frame" aria-label="Слайд 15"><section id="q-start" class="amber">
+<div class="pix"><div class="q g"></div><div class="q a"></div><div class="q s"></div></div>
+<p class="eyebrow">Коли захочеш</p>
+<h1>Перша місія — 20 хвилин</h1>
+<div class="grid2" style="margin-top:56px">
+<div class="acard"><p class="aletter">А</p><p class="atext">Кидач кубиків: твоя перша програма разом із напарником-ШІ</p></div>
+<div class="acard"><p class="aletter">Б</p><p class="atext">Подивитися, як улаштований мод Minecraft зсередини</p></div>
+</div>
+<p class="lead" style="margin-top:48px">Або «не сьогодні» — це теж нормальна відповідь.</p>
+</section>
+</div>
+</main>
+<script>
+(function(){
+  function fit(){
+    document.querySelectorAll('.frame').forEach(function(f){
+      var s=f.firstElementChild; if(!s) return;
+      s.style.transform='scale('+(f.clientWidth/1920)+')';
+    });
+  }
+  window.addEventListener('resize',fit); fit();
+})();
+</script>
+</body></html>

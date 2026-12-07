@@ -1,0 +1,14 @@
+{"v":5,"createdOnFiles":{"v":1,"at":"2026-12-02T20:14:46Z"},"lists":"css","format":{"v":1,"shared":["project/deck.css"]},
+"title":"Квест: від гравця до творця",
+"order":["q-cover","q-know","q-rules","q-map","q-l0","q-l1","q-l2","q-l3","q-l4","q-ai","q-prompt","q-tools","q-stuck","q-ach","q-start"],
+"sections":{
+"s1":{"description":"Навіщо цей квест і його правила","start":"q-cover"},
+"s2":{"description":"П’ять рівнів: від першої програми до першої роботи","start":"q-map"},
+"s3":{"description":"Напарник-ШІ: як із ним працювати і які інструменти брати","start":"q-ai"},
+"s4":{"description":"Якщо застряг, досягнення і перша місія","start":"q-stuck"}},
+"cover":"q-cover",
+"faces":{
+"unbounded":{"family":"Unbounded","href":"https://fonts.googleapis.com/css2?family=Unbounded:wght@500..800&display=swap"},
+"onest":{"family":"Onest","href":"https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=swap"},
+"jetbrains-mono":{"family":"JetBrains Mono","href":"https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&display=swap"}},
+"designSystems":[]}
