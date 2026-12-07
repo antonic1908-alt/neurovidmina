@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рівень 5 · Рецепти й досягнення · Від гравця до моддера</title>
+<meta name="description" content="Покроковий мануал: від команд Minecraft до власного датапаку й мода на Fabric, з порадами, як працювати з Claude.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><a href="index.html">Зміст</a></aside>
+<main class="main">
+<div class="topbar"><div class="crumbs"><a href="index.html">Головна</a> / Рівень 5</div><button class="btn menu-btn" type="button">☰ Меню</button></div>
+<h1>Рівень 5 · Алхімік: рецепти й досягнення</h1>
+<p class="lead">Тепер ти змінюєш правила гри: свої рецепти крафту й свої досягнення з нагородами. Це вже не команди, а файли JSON — формат даних, на якому працює пів інтернету.</p>
+<div class="lvl-meta"><div><b>Час</b>≈ 1 тиждень</div><div><b>Потрібно</b>датапак з рівнів 3–4</div><div><b>Результат</b>свій рецепт, досягнення і нагорода</div></div>
+
+
+<h2 id="json">JSON за дві хвилини</h2>
+<ul>
+<li><code>{ }</code> — об'єкт: набір пар <code>"ключ": значення</code> через кому.</li>
+<li><code>[ ]</code> — список.</li>
+<li>Текст завжди в подвійних лапках <code>"…"</code>, числа — без лапок.</li>
+<li>Після останнього елемента кома <b>не ставиться</b>. Це найчастіша помилка.</li>
+</ul>
+
+<div class="step"><span class="sn">1</span><h3>Рецепт: земля → алмаз</h3>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 700 290" role="img" aria-label="Рецепт: вісім блоків землі по колу дають один алмаз"><defs><marker id="ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-acc"/></marker></defs><rect x="40" y="40" width="58" height="58" rx="5" class="d-box"/><rect x="48" y="48" width="42" height="42" rx="3" fill="var(--dirt)"/><rect x="54" y="56" width="7" height="7" fill="#6d4426"/><rect x="72" y="70" width="7" height="7" fill="#6d4426"/><text x="69" y="34" class="d-ts"></text><rect x="40" y="104" width="58" height="58" rx="5" class="d-box"/><rect x="48" y="112" width="42" height="42" rx="3" fill="var(--dirt)"/><rect x="54" y="120" width="7" height="7" fill="#6d4426"/><rect x="72" y="134" width="7" height="7" fill="#6d4426"/><text x="69" y="98" class="d-ts"></text><rect x="40" y="168" width="58" height="58" rx="5" class="d-box"/><rect x="48" y="176" width="42" height="42" rx="3" fill="var(--dirt)"/><rect x="54" y="184" width="7" height="7" fill="#6d4426"/><rect x="72" y="198" width="7" height="7" fill="#6d4426"/><text x="69" y="162" class="d-ts"></text><rect x="104" y="40" width="58" height="58" rx="5" class="d-box"/><rect x="112" y="48" width="42" height="42" rx="3" fill="var(--dirt)"/><rect x="118" y="56" width="7" height="7" fill="#6d4426"/><rect x="136" y="70" width="7" height="7" fill="#6d4426"/><text x="133" y="34" class="d-ts"></text><rect x="104" y="104" width="58" height="58" rx="5" class="d-box"/><text x="133" y="98" class="d-ts"></text><rect x="104" y="168" width="58" height="58" rx="5" class="d-box"/><rect x="112" y="176" width="42" height="42" rx="3" fill="var(--dirt)"/><rect x="118" y="184" width="7" height="7" fill="#6d4426"/><rect x="136" y="198" width="7" height="7" fill="#6d4426"/><text x="133" y="162" class="d-ts"></text><rect x="168" y="40" width="58" height="58" rx="5" class="d-box"/><rect x="176" y="48" width="42" height="42" rx="3" fill="var(--dirt)"/><rect x="182" y="56" width="7" height="7" fill="#6d4426"/><rect x="200" y="70" width="7" height="7" fill="#6d4426"/><text x="197" y="34" class="d-ts"></text><rect x="168" y="104" width="58" height="58" rx="5" class="d-box"/><rect x="176" y="112" width="42" height="42" rx="3" fill="var(--dirt)"/><rect x="182" y="120" width="7" height="7" fill="#6d4426"/><rect x="200" y="134" width="7" height="7" fill="#6d4426"/><text x="197" y="98" class="d-ts"></text><rect x="168" y="168" width="58" height="58" rx="5" class="d-box"/><rect x="176" y="176" width="42" height="42" rx="3" fill="var(--dirt)"/><rect x="182" y="184" width="7" height="7" fill="#6d4426"/><rect x="200" y="198" width="7" height="7" fill="#6d4426"/><text x="197" y="162" class="d-ts"></text><text x="240" y="74" class="d-tm">D = minecraft:dirt</text><text x="240" y="96" class="d-ts">центр — порожній</text><path d="M250 136 H380" class="d-arrow" marker-end="url(#ra)"/><rect x="400" y="98" width="76" height="76" rx="6" class="d-box"/><polygon points="438,108 466,136 438,164 410,136" fill="var(--diamond)" stroke="rgba(0,0,0,.3)"/><polygon points="438,108 452,136 438,164 424,136" fill="rgba(255,255,255,.35)"/><text x="438" y="196" class="d-tb" text-anchor="middle">1 алмаз</text><text x="40" y="270" class="d-tm">pattern: ["DDD", "D D", "DDD"]</text></svg></div><figcaption>Ключ <code>D</code> у шаблоні замінюється на землю. Пробіл означає порожню клітинку.</figcaption></figure>
+<p class="fname" style="margin:0 0 4px;font:600 13px var(--mono);color:var(--muted)">📄 data/laba/recipe/dirt_diamond.json</p><pre><code>{
+  <span class="k">"type"</span>: <span class="s">"minecraft:crafting_shaped"</span>,
+  <span class="k">"pattern"</span>: [
+    <span class="s">"DDD"</span>,
+    <span class="s">"D D"</span>,
+    <span class="s">"DDD"</span>
+  ],
+  <span class="k">"key"</span>: {
+    <span class="k">"D"</span>: <span class="s">"minecraft:dirt"</span>
+  },
+  <span class="k">"result"</span>: {
+    <span class="k">"id"</span>: <span class="s">"minecraft:diamond"</span>,
+    <span class="k">"count"</span>: <span class="n">1</span>
+  }
+}</code></pre>
+<p>Тека <code>recipe</code> — в однині. Назва файлу стане ID рецепта: <code>laba:dirt_diamond</code>.</p><p class="result"><b>Має статися:</b> <span>після <code>/reload</code> рецепт крафтиться на верстаті.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">2</span><h3>Звір з генератором</h3>
+<p>Відкрий <a href="https://misode.github.io/recipe/">misode.github.io → Recipe</a>, угорі вибери <b>свою версію</b> гри. Збери той самий рецепт мишкою і порівняй JSON зі своїм.</p><div class="callout tip"><span class="callout-title">Чому генератор</span>Формат рецептів уже кілька разів змінювався між версіями. Генератор Misode завжди показує формат для вибраної версії, тож це найкраща перевірка.</div>
+<p class="result"><b>Має статися:</b> <span>твій файл і JSON генератора збігаються (порядок ключів може відрізнятися — це не важливо).</span></p>
+</div>
+
+
+<div class="step"><span class="sn">3</span><h3>Досягнення з нагородою</h3>
+<p class="fname" style="margin:0 0 4px;font:600 13px var(--mono);color:var(--muted)">📄 data/laba/advancement/first_diamond.json</p><pre><code>{
+  <span class="k">"parent"</span>: <span class="s">"minecraft:story/root"</span>,
+  <span class="k">"display"</span>: {
+    <span class="k">"icon"</span>: { <span class="k">"id"</span>: <span class="s">"minecraft:diamond"</span> },
+    <span class="k">"title"</span>: <span class="s">"Перший алмаз"</span>,
+    <span class="k">"description"</span>: <span class="s">"Отримай алмаз будь-яким способом"</span>,
+    <span class="k">"frame"</span>: <span class="s">"task"</span>
+  },
+  <span class="k">"criteria"</span>: {
+    <span class="k">"got_diamond"</span>: {
+      <span class="k">"trigger"</span>: <span class="s">"minecraft:inventory_changed"</span>,
+      <span class="k">"conditions"</span>: {
+        <span class="k">"items"</span>: [ { <span class="k">"items"</span>: <span class="s">"minecraft:diamond"</span> } ]
+      }
+    }
+  },
+  <span class="k">"rewards"</span>: {
+    <span class="k">"function"</span>: <span class="s">"laba:hello"</span>
+  }
+}</code></pre>
+<p><code>parent</code> ставить досягнення у вкладку «Minecraft». <code>rewards.function</code> запускає твою функцію з рівня 3, коли досягнення отримано.</p><figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 520 110" role="img" aria-label="Сповіщення про отримане досягнення"><rect x="10" y="10" width="500" height="90" rx="10" class="d-box2"/><polygon points="60,30 84,55 60,80 36,55" fill="var(--diamond)" stroke="rgba(0,0,0,.3)"/><text x="110" y="46" class="d-ta">Advancement Made!</text><text x="110" y="72" class="d-tb">Перший алмаз</text></svg></div><figcaption>Так виглядає сповіщення в правому верхньому куті.</figcaption></figure>
+<p class="result"><b>Має статися:</b> <span><code>/reload</code>, скрафти алмаз із землі → спливає «Перший алмаз», у чаті привітання з <code>laba:hello</code>.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">4</span><h3>Перевір повторно</h3>
+<pre><code>/advancement revoke @s only laba:first_diamond</code></pre>
+<p>Команда забирає досягнення, щоб перевірити його знову. Корисно, поки налагоджуєш.</p>
+</div>
+
+
+<div class="step"><span class="sn">5</span><h3>Сам: свій ланцюжок</h3>
+<div class="callout self"><span class="callout-title">Сам</span>Придумай 3 рецепти й ланцюжок із 3 досягнень для свого світу: друге досягнення має <code>parent</code> — перше, третє — друге. Нагорода за останнє — щось особливе через функцію.</div>
+</div>
+
+
+<div class="callout ai"><span class="callout-title">Порада: як працювати з Claude</span>Попроси Claude зробити тобі <b>артефакт</b> — маленьку сторінку прямо в чаті, яка допомагає в цьому рівні:<div class="prompt">Зроби артефакт: сітка 3×3, я клацаю по клітинках і вибираю предмети, а праворуч він показує JSON рецепта crafting_shaped для Java 26.4. Перевір формат у документації й дай посилання.</div><p>Потім звір результат із генератором Misode. Якщо формати розходяться — це чудове питання до Claude: «чому?»</p></div>
+
+
+<h2 id="check">Перевірка рівня</h2>
+<ul class="checklist"><li><input type="checkbox" id="l5-1" data-key="l5-1"><label for="l5-1">Можу прочитати JSON: об'єкт, список, ключ, значення</label></li><li><input type="checkbox" id="l5-2" data-key="l5-2"><label for="l5-2">Мій рецепт крафтиться</label></li><li><input type="checkbox" id="l5-3" data-key="l5-3"><label for="l5-3">Досягнення спливає і запускає функцію-нагороду</label></li><li><input type="checkbox" id="l5-4" data-key="l5-4"><label for="l5-4">Перевірив формат через генератор Misode</label></li><li><input type="checkbox" id="l5-5" data-key="l5-5"><label for="l5-5">Ланцюжок із 3 досягнень («Сам»)</label></li></ul>
+
+<details class="quiz"><summary>Датапак перестав завантажуватися після редагування JSON. Що перевірити першим?</summary><div>Коми й лапки. Зайва кома після останнього елемента або забута лапка ламають весь файл. Data-pack Helper Plus у VS Code підкреслить таке місце червоним, а лог гри назве файл.</div></details>
+<p class="footer-note">Мануал складено в грудні 2026 року для Minecraft: Java Edition 26.3–26.4. Формати даних змінюються з кожним оновленням гри, тому сумнівні місця звіряйте з minecraft.wiki і docs.fabricmc.net. Частина проєкту <a href="../index.html">Neurovidmin</a>.</p>
+<nav class="pager" id="pager"></nav>
+</main>
+</div>
+</body>
+</html>

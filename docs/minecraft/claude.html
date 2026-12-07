@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude — твій напарник · Від гравця до моддера</title>
+<meta name="description" content="Покроковий мануал: від команд Minecraft до власного датапаку й мода на Fabric, з порадами, як працювати з Claude.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><a href="index.html">Зміст</a></aside>
+<main class="main">
+<div class="topbar"><div class="crumbs"><a href="index.html">Головна</a> / Claude — напарник</div><button class="btn menu-btn" type="button">☰ Меню</button></div>
+<section class="hero">
+<h1>Claude — твій напарник</h1>
+<p class="lead">Claude може пояснити будь-яку команду, знайти помилку в файлі й допомогти з модом. Але якщо просто просити «зроби за мене», ти нічого не навчишся, а код часто не працюватиме у твоїй версії гри. Тут — як налаштувати Claude один раз і як ставити запити, щоб він вів тебе як тренер.</p>
+<div class="stats"><span class="pill ok">15 хв на налаштування</span><span class="pill">безкоштовний план підходить для рівнів 0–5</span><span class="pill">Claude Code — з рівня 6, план Pro</span></div>
+</section>
+
+<h2 id="loop">Як виглядає робота з Claude</h2>
+<p>Кожна задача в мануалі проходить один і той самий цикл. Головне правило: <b>спершу пробуєш ти, потім питаєш</b>, а останнє слово завжди за грою.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 860 250" role="img" aria-label="Цикл роботи з Claude: спроба, запит з деталями, підказка, перевірка в грі"><defs><marker id="la" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-acc"/></marker><marker id="lb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-muted"/></marker></defs><rect x="20" y="70" width="170" height="90" rx="10" class="d-box2"/><text x="105" y="105" class="d-tb" text-anchor="middle">1. Твоя спроба</text><text x="105" y="128" class="d-ts" text-anchor="middle">пишеш команду / файл</text><rect x="240" y="70" width="170" height="90" rx="10" class="d-info"/><text x="325" y="105" class="d-tb" text-anchor="middle">2. Запит</text><text x="325" y="128" class="d-ts" text-anchor="middle">робив · чекав · вийшло</text><text x="325" y="145" class="d-ts" text-anchor="middle">+ помилка / скріншот</text><rect x="460" y="70" width="170" height="90" rx="10" class="d-info"/><text x="545" y="105" class="d-tb" text-anchor="middle">3. Підказка</text><text x="545" y="128" class="d-ts" text-anchor="middle">1 з 3, не рішення</text><rect x="680" y="70" width="160" height="90" rx="10" class="d-acc"/><text x="760" y="105" class="d-tb" text-anchor="middle">4. Перевірка</text><text x="760" y="128" class="d-ts" text-anchor="middle">суддя — гра</text><path d="M190 115 H236" class="d-arrow" marker-end="url(#la)"/><path d="M410 115 H456" class="d-arrow" marker-end="url(#la)"/><path d="M630 115 H676" class="d-arrow" marker-end="url(#la)"/><path d="M760 160 V210 H105 V164" class="d-line" stroke-dasharray="5 4" marker-end="url(#lb)"/><text x="430" y="230" class="d-ts" text-anchor="middle">не спрацювало → нова спроба з тим, що дізнався</text><path d="M760 70 V30 H820" class="d-arrow" marker-end="url(#la)"/><text x="826" y="34" class="d-ta">далі</text></svg></div><figcaption>Цикл: спроба → запит → підказка → перевірка в грі.</figcaption></figure>
+
+
+<h2 id="project">Налаштуй проєкт «Minecraft-лабораторія»</h2>
+<p>Проєкт у Claude — це папка з власними інструкціями й файлами. Інструкції діють у кожному новому чаті цього проєкту, тож правила не треба повторювати щоразу. Проєкти є і в безкоштовному плані (до п'яти проєктів).</p>
+<div class="step"><span class="sn">1</span><h3>Створи проєкт</h3>
+<p>Відкрий <a href="https://claude.ai/projects">claude.ai/projects</a> → кнопка <b>+ New Project</b> (або «Новий проєкт») → назва <code>Minecraft-лабораторія</code> → створити.</p><p class="result"><b>Має статися:</b> <span>відкрилась порожня сторінка проєкту з полем чату.</span></p>
+</div>
+
+<div class="step"><span class="sn">2</span><h3>Встав інструкцію наставника</h3>
+<p>Праворуч натисни <b>Set project instructions</b> (інструкції проєкту), встав текст нижче і збережи. Замість <code>[версія]</code> впиши свою версію гри — її ти дізнаєшся на <a href="00-spawn.html">рівні 0</a>.</p><p class="fname" style="margin:0 0 4px;font:600 13px var(--mono);color:var(--muted)">📄 Інструкції проєкту</p><pre><code>Ти мій наставник з модингу Minecraft.
+Граю в Java Edition [версія, наприклад 26.4]. Проходжу мануал:
+команди → командні блоки → датапак → мод на Fabric.
+
+Правила:
+1. Відповідай коротко: до 5 речень, якщо я не прошу більше.
+2. Один крок за раз, а не все рішення одразу.
+3. Спершу підказка або запитання. Повний код —
+   лише коли я напишу «покажи рішення».
+4. Пояснюй прямо й буквально, без метафор.
+5. Не впевнений у синтаксисі моєї версії — скажи це
+   і перевір в інтернеті, дай посилання на джерело.
+6. Помилку називай конкретно: який рядок, що не так, чому.
+7. Наприкінці дай наступну маленьку задачу (5–15 хвилин).</code></pre>
+<p class="result"><b>Має статися:</b> <span>справа видно збережені інструкції.</span></p>
+</div>
+
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 330" role="img" aria-label="Схема сторінки проєкту в Claude: назва, поле чату, панель інструкцій і файлів"><rect x="10" y="10" width="740" height="310" rx="10" class="d-box2"/><path d="M10 44 H750" class="d-line"/><circle cx="28" cy="27" r="5" class="f-muted"/><circle cx="44" cy="27" r="5" class="f-muted"/><text x="380.0" y="32" class="d-tb" text-anchor="middle">claude.ai/projects → Minecraft-лабораторія</text><rect x="26" y="60" width="140" height="244" rx="8" class="d-box"/><text x="40" y="86" class="d-tb">Чати</text><text x="40" y="110" class="d-ts">Помилка в датапаку</text><text x="40" y="130" class="d-ts">Рецепти рівня 5</text><text x="40" y="150" class="d-ts">Хвилі: лічильник</text><text x="190" y="86" class="d-tb">Minecraft-лабораторія</text><rect x="190" y="230" width="330" height="60" rx="10" class="d-box2"/><text x="206" y="258" class="d-ts">Як зробити, щоб хвилі приходили…</text><text x="206" y="276" class="d-ts">+ скріншот · файл</text><rect x="540" y="60" width="194" height="120" rx="10" class="d-acc"/><text x="554" y="84" class="d-ta">Instructions</text><text x="554" y="104" class="d-ts">Ти мій наставник з</text><text x="554" y="120" class="d-ts">модингу Minecraft…</text><text x="554" y="144" class="d-tb">← крок 2: встав текст</text><text x="554" y="164" class="d-ts">інструкції сюди</text><rect x="540" y="190" width="194" height="114" rx="10" class="d-box"/><text x="554" y="214" class="d-ta">Files / Knowledge</text><text x="554" y="236" class="d-tm">pack.mcmeta</text><text x="554" y="254" class="d-tm">hello.mcfunction</text><text x="554" y="272" class="d-tm">README.md</text><text x="554" y="292" class="d-tb">← крок 4</text></svg></div><figcaption>Де що на сторінці проєкту. Назви кнопок можуть трохи відрізнятися в різних версіях інтерфейсу.</figcaption></figure>
+
+<div class="step"><span class="sn">3</span><h3>Перевір, що інструкція працює</h3>
+<p>Почни новий чат у проєкті й напиши:</p><div class="prompt">Що таке селектор @s? Поясни і дай мені маленьку задачу.</div><p class="result"><b>Має статися:</b> <span>коротка відповідь (до 5 речень) і задача наприкінці. Якщо Claude відповів довгою лекцією — перевір, що чат створено саме всередині проєкту.</span></p>
+</div>
+
+<div class="step"><span class="sn">4</span><h3>Додавай свої файли в проєкт</h3>
+<p>Коли з'являться твої файли (<code>pack.mcmeta</code>, <code>.mcfunction</code>, README), завантаж їх у розділ файлів проєкту. Тоді Claude бачить актуальну версію твоєї роботи в кожному чаті.</p><div class="callout tip"><span class="callout-title">Онови файл після змін</span>Змінив файл у грі — заміни і в проєкті. Інакше Claude порадить виправлення до старої версії.</div>
+</div>
+
+
+<h2 id="rules">6 правил, щоб брати з Claude максимум</h2>
+<div class="cards">
+<div class="card"><span class="card-num">1</span><h3>Один проєкт</h3><p>Усі чати про Minecraft — у проєкті «Minecraft-лабораторія». Інструкції й файли підхоплюються самі.</p></div>
+<div class="card"><span class="card-num">2</span><h3>Називай версію</h3><p>«Java 26.4, датапак». Формати змінюються кілька разів на рік, і без версії можна отримати старий синтаксис.</p></div>
+<div class="card"><span class="card-num">3</span><h3>Повна картина</h3><p>Що робив → що чекав → що вийшло + точний текст помилки або скріншот.</p></div>
+<div class="card"><span class="card-num">4</span><h3>Підказка, а не відповідь</h3><p>«Дай підказку 1 з 3». Готовий код — тільки після своєї спроби.</p></div>
+<div class="card"><span class="card-num">5</span><h3>Суддя — гра</h3><p>Claude теж помиляється. Перевіряй у грі, а свіжі дані проси знайти в інтернеті з посиланням.</p></div>
+<div class="card"><span class="card-num">6</span><h3>Довгий чат → новий чат</h3><p>«Зроби підсумок для нового чату» → встав у новий чат. Відповіді знову стануть точними.</p></div>
+</div>
+
+<h2 id="ask">Як ставити запит: погано і добре</h2>
+<div class="vs">
+<div class="bad"><b class="h">Так Claude вгадує</b>«Не працює датапак, що робити?»</div>
+<div class="good"><b class="h">Так Claude знає</b>«Java 26.4, датапак. Зробив <code>/reload</code> і <code>/function laba:hello</code>. Чекав привітання в чаті. Вийшло: <i>Unknown function laba:hello</i>. Ось дерево тек і файл: …»</div>
+</div>
+<div class="vs">
+<div class="bad"><b class="h">Так ти нічого не вивчиш</b>«Напиши мені міні-гру з хвилями зомбі».</div>
+<div class="good"><b class="h">Так ти вчишся</b>«Я хочу, щоб номер хвилі показувався на екрані. Ось мій wave.mcfunction. Дай підказку 1 з 3, рішення не показуй».</div>
+</div>
+
+<h3>Як показати Claude помилку</h3>
+<ul>
+<li><b>Скріншот:</b> <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> → виділи частину екрана → у чаті <kbd>Ctrl</kbd>+<kbd>V</kbd>. Claude бачить зображення: командний блок, текст помилки, вікно IntelliJ.</li>
+<li><b>Файл:</b> перетягни <code>.mcfunction</code>, <code>.json</code> або <code>.java</code> прямо в поле чату.</li>
+<li><b>Лог:</b> скопіюй останні 20–40 рядків логу, а не весь файл. Де лежать логи — на сторінці <a href="stuck.html#logs">«Якщо застряг»</a>.</li>
+</ul>
+
+<h2 id="modes">Режими навчання: що написати, коли…</h2>
+<div class="table-wrap"><table><tr><th>Ситуація</th><th>Напиши Claude</th></tr><tr><td>Помилка</td><td>«Java [версія], датапак. Робив: … Чекав: … Вийшло: … Ось файл і текст помилки: …»</td></tr><tr><td>Незрозумілий рядок</td><td>«Поясни цей рядок по частинах — по одній за повідомлення. Після кожної спитай, чи я зрозумів».</td></tr><tr><td>Застряг</td><td>«Дай підказку 1 з 3. Рішення не показуй».</td></tr><tr><td>Хочу перевірити себе</td><td>«Зроби 5 запитань про селектори й перевір мої відповіді».</td></tr><tr><td>Передбач і перевір</td><td>«Я зміню 600 на 200. Не кажи результат — я вгадаю, а ти поясниш».</td></tr><tr><td>Своя ідея</td><td>«Ось моя ідея міні-гри. Знайди 3 слабкі місця й розбий її на кроки по 30 хвилин».</td></tr><tr><td>Поясни мені назад</td><td>«Я поясню, як працює tick.json. Виправ мене, якщо помиляюсь: …»</td></tr><tr><td>Новий чат</td><td>«Коротко підсумуй: що я вже зробив і на чому зупинився» → встав підсумок у новий чат.</td></tr></table></div>
+
+
+<h2 id="tools">Можливості Claude, які стануть у пригоді</h2>
+<div class="table-wrap"><table><tr><th>Можливість</th><th>Для чого в мануалі</th><th>Приклад</th></tr><tr><td><b>Проєкт</b> з інструкціями й файлами</td><td>Не повторювати правила і версію гри в кожному чаті</td><td>див. розділ вище</td></tr><tr><td><b>Зображення</b></td><td>Показати командний блок, помилку, вікно IntelliJ</td><td>скріншот + «я очікував …, а сталося …»</td></tr><tr><td><b>Пошук в інтернеті</b></td><td>Свіжі дані: формат датапаку, назви в новій версії Fabric</td><td>«Знайди в інтернеті і дай посилання на джерело»</td></tr><tr><td><b>Артефакти</b> (міні-сторінки в чаті)</td><td>Зробити собі інструмент або шпаргалку</td><td>«Зроби артефакт: калькулятор секунди ↔ тіки» або «тренажер селекторів»</td></tr><tr><td><b>Claude Code</b> (план Pro)</td><td>Працює в теці мода: читає файли, запускає Gradle, бачить помилки</td><td>рівень 6, <a href="06-mod.html#claude-code">інструкція</a></td></tr></table></div>
+
+<div class="callout tip"><span class="callout-title">Артефакт — твій власний інструмент</span>Попроси: «Зроби артефакт — генератор команди <code>/summon</code>: я вибираю моба зі списку і координати, а він показує готову команду». Потім подивись, як він зроблений: це теж програмування.</div>
+
+
+<h2 id="dont">Чого не робити</h2>
+<ul>
+<li><b>Не проси зробити рівень цілком.</b> Рівень пройдено, коли ти можеш пояснити, що робить кожен рядок.</li>
+<li><b>Не копіюй код, якого не розумієш.</b> Спершу «поясни по рядках», потім вставляй.</li>
+<li><b>Не довіряй номерам версій «з пам'яті».</b> Формати змінюються, тому проси джерело.</li>
+<li><b>Не вставляй у чат паролі, токени й особисті дані</b> — ні свої, ні друзів.</li>
+</ul>
+
+<h3>Перевір себе</h3>
+<ul class="checklist"><li><input type="checkbox" id="c1" data-key="c1"><label for="c1">Проєкт «Minecraft-лабораторія» створено</label></li><li><input type="checkbox" id="c2" data-key="c2"><label for="c2">Інструкція наставника вставлена, версія гри вписана</label></li><li><input type="checkbox" id="c3" data-key="c3"><label for="c3">Тестове питання дало коротку відповідь і задачу</label></li><li><input type="checkbox" id="c4" data-key="c4"><label for="c4">Знаю, як вставити скріншот (Win+Shift+S → Ctrl+V)</label></li></ul>
+<p class="footer-note">Мануал складено в грудні 2026 року для Minecraft: Java Edition 26.3–26.4. Формати даних змінюються з кожним оновленням гри, тому сумнівні місця звіряйте з minecraft.wiki і docs.fabricmc.net. Частина проєкту <a href="../index.html">Neurovidmin</a>.</p>
+<nav class="pager" id="pager"></nav>
+</main>
+</div>
+</body>
+</html>

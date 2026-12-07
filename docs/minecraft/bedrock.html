@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Якщо граєш у Bedrock · Від гравця до моддера</title>
+<meta name="description" content="Покроковий мануал: від команд Minecraft до власного датапаку й мода на Fabric, з порадами, як працювати з Claude.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><a href="index.html">Зміст</a></aside>
+<main class="main">
+<div class="topbar"><div class="crumbs"><a href="index.html">Головна</a> / Bedrock</div><button class="btn menu-btn" type="button">☰ Меню</button></div>
+<h1>Якщо граєш у Bedrock</h1>
+<p class="lead">Bedrock — версія Minecraft для консолей, телефонів і Windows з Microsoft Store. Більшість ідей мануалу працює і тут, але файли й частина команд інші. Найзручніше розробляти на ПК з Windows.</p>
+<div class="callout tip"><span class="callout-title">Яка в тебе версія?</span>Java запускається через Minecraft Launcher і має напис «Java Edition». На консолях і телефонах — завжди Bedrock. На ПК, купленому після 2022 року, у лаунчері зазвичай є обидві версії — тоді для цього мануалу бери Java.</div>
+
+
+<h2 id="map">Що чим замінити</h2>
+<div class="table-wrap"><table><tr><th>Рівень</th><th>Java Edition</th><th>Bedrock</th></tr><tr><td>1–2. Команди</td><td><code>/effect give @s minecraft:speed 30 2</code></td><td><code>/effect @s speed 30 2</code> — інший порядок, без <code>give</code></td></tr><tr><td>2. Лічильник стрибків</td><td>статистика <code>minecraft.custom:minecraft.jump</code></td><td>такої статистики немає — тільки <code>dummy</code>-лічильники</td></tr><tr><td>3. Датапак</td><td>тека в <code>datapacks</code> + <code>pack.mcmeta</code></td><td>behavior pack + <code>manifest.json</code>, тека <code>functions</code></td></tr><tr><td>3. Запуск функції</td><td><code>/function laba:hello</code></td><td><code>/function hello</code> — без namespace</td></tr><tr><td>4. Цикл</td><td><code>minecraft/tags/function/tick.json</code></td><td><code>functions/tick.json</code> у самому пакеті</td></tr><tr><td>6. Код</td><td>мод на Java (Fabric)</td><td>Script API на JavaScript / TypeScript</td></tr></table></div>
+
+
+<h2 id="pack">Перший пакет поведінки</h2>
+<div class="tree"><span class="c">%appdata%\Minecraft Bedrock\Users\Shared\games\com.mojang\</span>
+└─ <span class="d">development_behavior_packs/</span>
+   └─ <span class="h">laba_bp/</span>
+      ├─ <span class="f">manifest.json</span>         <span class="c">← паспорт пакета</span>
+      └─ <span class="d">functions/</span>             <span class="c">← у Bedrock — у множині</span>
+         ├─ <span class="f">hello.mcfunction</span>
+         └─ <span class="f">tick.json</span>
+</div>
+<div class="step"><span class="sn">1</span><h3>Створи теки</h3>
+<p><kbd>Win</kbd>+<kbd>R</kbd> → встав <code>%appdata%\Minecraft Bedrock\Users\Shared\games\com.mojang</code> → Enter. У <code>development_behavior_packs</code> створи <code>laba_bp</code>, а в ній — <code>functions</code>.</p><div class="callout warn"><span class="callout-title">Стара версія гри?</span>До переходу Bedrock на нову систему встановлення тека була в <code>%localappdata%\Packages\Microsoft.MinecraftUWP_8wekyb3d8bbwe\LocalState\games\com.mojang</code>. Якщо першого шляху немає — перевір цей.</div>
+</div>
+
+<div class="step"><span class="sn">2</span><h3>manifest.json</h3>
+<p class="fname" style="margin:0 0 4px;font:600 13px var(--mono);color:var(--muted)">📄 laba_bp/manifest.json</p><pre><code>{
+  <span class="k">"format_version"</span>: <span class="n">2</span>,
+  <span class="k">"header"</span>: {
+    <span class="k">"name"</span>: <span class="s">"Laba BP"</span>,
+    <span class="k">"description"</span>: <span class="s">"Лабораторія"</span>,
+    <span class="k">"uuid"</span>: <span class="s">"ВСТАВ-ПЕРШИЙ-UUID"</span>,
+    <span class="k">"version"</span>: [<span class="n">1</span>, <span class="n">0</span>, <span class="n">0</span>],
+    <span class="k">"min_engine_version"</span>: [<span class="n">1</span>, <span class="n">21</span>, <span class="n">0</span>]
+  },
+  <span class="k">"modules"</span>: [
+    {
+      <span class="k">"type"</span>: <span class="s">"data"</span>,
+      <span class="k">"uuid"</span>: <span class="s">"ВСТАВ-ДРУГИЙ-UUID"</span>,
+      <span class="k">"version"</span>: [<span class="n">1</span>, <span class="n">0</span>, <span class="n">0</span>]
+    }
+  ]
+}</code></pre>
+<p>UUID — унікальний ідентифікатор, два різні. Згенеруй їх на uuidgenerator.net або попроси Claude.</p>
+</div>
+
+<div class="step"><span class="sn">3</span><h3>Функція і цикл</h3>
+<p class="fname" style="margin:0 0 4px;font:600 13px var(--mono);color:var(--muted)">📄 laba_bp/functions/hello.mcfunction</p><pre><code><span class="k">say</span> Привіт з Bedrock!
+<span class="k">give</span> @s diamond 3</code></pre>
+<p class="fname" style="margin:0 0 4px;font:600 13px var(--mono);color:var(--muted)">📄 laba_bp/functions/tick.json</p><pre><code>{
+  <span class="k">"values"</span>: []
+}</code></pre>
+<p>У <code>tick.json</code> у список <code>values</code> додаєш назви функцій, які мають працювати щотіку, наприклад <code>"tick"</code>.</p>
+</div>
+
+<div class="step"><span class="sn">4</span><h3>Увімкни у світі</h3>
+<p>Налаштування світу → <b>Behavior Packs</b> → <b>Available</b> → «Laba BP» → <b>Activate</b>. Потім у грі: <code>/function hello</code>.</p><p class="result"><b>Має статися:</b> <span>у чаті привітання, в інвентарі 3 алмази.</span></p>
+</div>
+
+
+<h2 id="script">Замість рівня 6: Script API</h2>
+<p>У Bedrock власну логіку пишуть на JavaScript або TypeScript через Script API. Почни з офіційної документації Microsoft: <a href="https://learn.microsoft.com/minecraft/creator/">learn.microsoft.com/minecraft/creator</a> → Scripting. Плюс: JavaScript — одна з найпоширеніших мов, вона знадобиться і поза Minecraft.</p>
+<div class="callout ai"><span class="callout-title">Порада: як працювати з Claude</span>Завжди починай запит зі слова <b>«Bedrock»</b> і версії гри. Більшість прикладів в інтернеті — для Java, і без уточнення Claude може змішати синтаксис.</div>
+<p class="footer-note">Мануал складено в грудні 2026 року для Minecraft: Java Edition 26.3–26.4. Формати даних змінюються з кожним оновленням гри, тому сумнівні місця звіряйте з minecraft.wiki і docs.fabricmc.net. Частина проєкту <a href="../index.html">Neurovidmin</a>.</p>
+<nav class="pager" id="pager"></nav>
+</main>
+</div>
+</body>
+</html>

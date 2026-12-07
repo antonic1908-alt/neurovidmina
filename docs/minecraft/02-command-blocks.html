@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рівень 2 · Командні блоки · Від гравця до моддера</title>
+<meta name="description" content="Покроковий мануал: від команд Minecraft до власного датапаку й мода на Fabric, з порадами, як працювати з Claude.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><a href="index.html">Зміст</a></aside>
+<main class="main">
+<div class="topbar"><div class="crumbs"><a href="index.html">Головна</a> / Рівень 2</div><button class="btn menu-btn" type="button">☰ Меню</button></div>
+<h1>Рівень 2 · Інженер: командні блоки</h1>
+<p class="lead">Командний блок виконує команду сам: за сигналом редстоуну або щотіку. Так світ починає працювати без тебе: зони з ефектами, лічильники, нагороди.</p>
+<div class="lvl-meta"><div><b>Час</b>1–2 вечори</div><div><b>Де</b>світ «Лабораторія»</div><div><b>Результат</b>нагорода за кожні 10 стрибків</div></div>
+
+
+<h2 id="types">Три типи блоків</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 860 250" role="img" aria-label="Три типи командних блоків: імпульсний, ланцюговий, повторюваний"><polygon points="60,57.5 115.0,30 170,57.5 115.0,85.0" fill="#e8954f" stroke="rgba(0,0,0,.25)"/><polygon points="60,57.5 115.0,85.0 115.0,151.0 60,123.5" fill="var(--cb-impulse)" stroke="rgba(0,0,0,.25)"/><polygon points="115.0,85.0 170,57.5 170,123.5 115.0,151.0" fill="var(--cb-impulse)" stroke="rgba(0,0,0,.25)" style="filter:brightness(.85)"/><text x="115" y="160" class="d-tb" text-anchor="middle">Impulse</text><text x="115" y="180" class="d-ts" text-anchor="middle">імпульсний</text><text x="115" y="204" class="d-t" text-anchor="middle">1 раз, коли отримав</text><text x="115" y="222" class="d-t" text-anchor="middle">сигнал (кнопка, важіль)</text><polygon points="375,57.5 430.0,30 485,57.5 430.0,85.0" fill="#5fc29a" stroke="rgba(0,0,0,.25)"/><polygon points="375,57.5 430.0,85.0 430.0,151.0 375,123.5" fill="var(--cb-chain)" stroke="rgba(0,0,0,.25)"/><polygon points="430.0,85.0 485,57.5 485,123.5 430.0,151.0" fill="var(--cb-chain)" stroke="rgba(0,0,0,.25)" style="filter:brightness(.85)"/><text x="430" y="160" class="d-tb" text-anchor="middle">Chain</text><text x="430" y="180" class="d-ts" text-anchor="middle">ланцюговий</text><text x="430" y="204" class="d-t" text-anchor="middle">відразу після блоку,</text><text x="430" y="222" class="d-t" text-anchor="middle">що вказує на нього стрілкою</text><polygon points="690,57.5 745.0,30 800,57.5 745.0,85.0" fill="#a183e0" stroke="rgba(0,0,0,.25)"/><polygon points="690,57.5 745.0,85.0 745.0,151.0 690,123.5" fill="var(--cb-repeat)" stroke="rgba(0,0,0,.25)"/><polygon points="745.0,85.0 800,57.5 800,123.5 745.0,151.0" fill="var(--cb-repeat)" stroke="rgba(0,0,0,.25)" style="filter:brightness(.85)"/><text x="745" y="160" class="d-tb" text-anchor="middle">Repeat</text><text x="745" y="180" class="d-ts" text-anchor="middle">повторюваний</text><text x="745" y="204" class="d-t" text-anchor="middle">щотіку: 20 разів</text><text x="745" y="222" class="d-t" text-anchor="middle">на секунду</text></svg></div><figcaption>Тип вибирається кнопкою в меню блоку. Там само: <b>Needs Redstone</b> (потрібен сигнал) або <b>Always Active</b> (завжди активний).</figcaption></figure>
+
+
+<div class="step"><span class="sn">1</span><h3>Отримай і відкрий командний блок</h3>
+<pre><code>/give @s minecraft:command_block</code></pre>
+<p>Постав блок на землю й клацни по ньому <b>правою кнопкою</b> — відкриється вікно з полем для команди.</p><p class="result"><b>Має статися:</b> <span>бачиш вікно блоку з полем «Console Command».</span></p>
+</div>
+
+
+<div class="step"><span class="sn">2</span><h3>Привітання за кнопкою</h3>
+<p>Впиши в поле команду без <code>/</code> на початку і натисни <b>Done</b>:</p><pre><code>say Привіт!</code></pre>
+<p>Постав на блок будь-яку кнопку й натисни її.</p><p class="result"><b>Має статися:</b> <span>у чаті з'явилося <code>[@] Привіт!</code>. <code>@</code> — так гра підписує командний блок.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">3</span><h3>Зона швидкості</h3>
+<p>Новий блок → тип <b>Repeat</b> → <b>Always Active</b> → команда:</p><pre><code>effect give @a[distance=..5] minecraft:speed 1 2 true</code></pre>
+<p><code>distance=..5</code> — у радіусі 5 блоків від блоку. <code>true</code> ховає частинки ефекту.</p><p class="result"><b>Має статися:</b> <span>поруч із блоком ти бігаєш швидше, відійдеш — ефект зникне за секунду.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">4</span><h3>Лічильник стрибків</h3>
+<p>У чаті створи «табло» (scoreboard), яке гра заповнює сама:</p><pre><code>/scoreboard objectives add jumps minecraft.custom:minecraft.jump
+/scoreboard objectives setdisplay sidebar jumps</code></pre>
+<div class="chat" style="max-width:320px;margin-left:auto"><b class="y">jumps</b><br>Гравець <span style="float:right" class="r">7</span><span class="in m">так виглядає табло праворуч на екрані</span></div><p><code>minecraft.custom:minecraft.jump</code> — вбудована статистика: гра додає 1 після кожного твого стрибка.</p><p class="result"><b>Має статися:</b> <span>праворуч на екрані табло <code>jumps</code>, число росте, коли стрибаєш.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">5</span><h3>Нагорода: Repeat + Chain</h3>
+<p>Repeat-блок, <b>Always Active</b>:</p><pre><code>give @a[scores={jumps=10..}] minecraft:emerald</code></pre>
+<p>Одразу за ним, куди вказує його стрілка, — Chain-блок, <b>Always Active</b>:</p><pre><code>scoreboard players set @a[scores={jumps=10..}] jumps 0</code></pre>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 230" role="img" aria-label="Вигляд збоку: повторюваний блок стрілкою вказує на ланцюговий"><defs><marker id="ka" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-acc"/></marker></defs><rect x="140" y="70" width="120" height="120" rx="6" class="d-box2" style="stroke:var(--cb-repeat);stroke-width:4"/><text x="200" y="110" class="d-tb" text-anchor="middle">Repeat</text><text x="200" y="130" class="d-ts" text-anchor="middle">Always Active</text><text x="200" y="165" class="d-tm" text-anchor="middle">give … emerald</text><path d="M178 150 H232" class="d-arrow" style="stroke:var(--cb-repeat)" marker-end="url(#ka)"/><rect x="300" y="70" width="120" height="120" rx="6" class="d-box2" style="stroke:var(--cb-chain);stroke-width:4"/><text x="360" y="110" class="d-tb" text-anchor="middle">Chain</text><text x="360" y="130" class="d-ts" text-anchor="middle">Always Active</text><text x="360" y="165" class="d-tm" text-anchor="middle">scoreboard … 0</text><path d="M260 130 H296" class="d-arrow" marker-end="url(#ka)"/><text x="470" y="100" class="d-t">1. Repeat видає смарагд</text><text x="470" y="124" class="d-t">2. у тому ж тіку Chain</text><text x="470" y="146" class="d-t">   скидає лічильник</text><text x="470" y="180" class="d-ts">Стрілка на боці блоку має</text><text x="470" y="198" class="d-ts">вказувати на наступний блок</text><path d="M120 190 H440" class="d-line"/><text x="130" y="212" class="d-ts">земля</text></svg></div><figcaption>Порядок важливий: спершу нагорода, потім скидання. Якщо стрілка дивиться не туди — зламай блок і постав, ставши з іншого боку.</figcaption></figure>
+<p class="result"><b>Має статися:</b> <span>кожні 10 стрибків — смарагд, лічильник повертається до 0.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">6</span><h3>Сам</h3>
+<div class="callout self"><span class="callout-title">Сам</span>Зроби нагороду за <b>20</b> стрибків — інший предмет. А потім другий рівень нагород: за 50 стрибків — щось цінніше. Підказка: потрібна ще одна пара Repeat + Chain.</div>
+</div>
+
+
+<div class="callout ai"><span class="callout-title">Порада: як працювати з Claude</span>Не працює ланцюжок? Зроби скріншот вікна командного блоку (<kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>) і встав у чат проєкту. Допиши: «Я очікував: …, а сталося: …». Claude бачить і команду, і налаштування блоку на скріншоті.</div>
+
+
+<h2 id="check">Перевірка рівня</h2>
+<ul class="checklist"><li><input type="checkbox" id="l2-1" data-key="l2-1"><label for="l2-1">Знаю різницю між Impulse, Chain і Repeat</label></li><li><input type="checkbox" id="l2-2" data-key="l2-2"><label for="l2-2">Кнопка + командний блок пише привітання</label></li><li><input type="checkbox" id="l2-3" data-key="l2-3"><label for="l2-3">Зона швидкості працює</label></li><li><input type="checkbox" id="l2-4" data-key="l2-4"><label for="l2-4">Табло <code>jumps</code> рахує стрибки</label></li><li><input type="checkbox" id="l2-5" data-key="l2-5"><label for="l2-5">Кожні 10 стрибків — смарагд, лічильник скидається</label></li><li><input type="checkbox" id="l2-6" data-key="l2-6"><label for="l2-6">Виконав завдання «Сам»</label></li></ul>
+
+<details class="quiz"><summary>Чому Repeat-блок виконує команду 20 разів на секунду?</summary><div>Бо гра оновлюється 20 разів на секунду, і кожне оновлення називається <b>тік</b>. Repeat-блок спрацьовує щотіку. Через це в зоні швидкості ефект на 1 секунду постійно поновлюється, поки ти поруч.</div></details>
+<p class="footer-note">Мануал складено в грудні 2026 року для Minecraft: Java Edition 26.3–26.4. Формати даних змінюються з кожним оновленням гри, тому сумнівні місця звіряйте з minecraft.wiki і docs.fabricmc.net. Частина проєкту <a href="../index.html">Neurovidmin</a>.</p>
+<nav class="pager" id="pager"></nav>
+</main>
+</div>
+</body>
+</html>

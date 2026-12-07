@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рівень 0 · Спавн · Від гравця до моддера</title>
+<meta name="description" content="Покроковий мануал: від команд Minecraft до власного датапаку й мода на Fabric, з порадами, як працювати з Claude.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><a href="index.html">Зміст</a></aside>
+<main class="main">
+<div class="topbar"><div class="crumbs"><a href="index.html">Головна</a> / Рівень 0</div><button class="btn menu-btn" type="button">☰ Меню</button></div>
+<h1>Рівень 0 · Спавн: підготовка</h1>
+<p class="lead">Готуємо базу: окремий світ для експериментів, редактор коду й Claude з правилами. Після цього рівня все, що знадобиться далі, вже стоїть на своїх місцях.</p>
+<div class="lvl-meta"><div><b>Час</b>≈ 30 хвилин</div><div><b>Потрібно</b>Minecraft: Java Edition, ПК з Windows</div><div><b>Результат</b>світ «Лабораторія», VS Code, проєкт у Claude</div></div>
+
+
+<div class="step"><span class="sn">1</span><h3>Дізнайся точну версію гри</h3>
+<p>Запусти Minecraft Launcher → <b>Minecraft: Java Edition</b>. Біля кнопки «Грати» видно вибрану версію, наприклад <code>Latest release (26.4)</code>. Номер також є в лівому нижньому куті головного меню гри.</p>
+<p>Запиши його — він знадобиться в Claude і в датапаку.</p><p class="result"><b>Має статися:</b> <span>ти знаєш свою версію, наприклад <code>26.4</code>.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">2</span><h3>Створи світ «Лабораторія»</h3>
+<p><b>Singleplayer</b> (Одиночна гра) → <b>Create New World</b> (Створити новий світ) і налаштуй, як на схемі:</p>
+<ul><li>назва: <code>Лабораторія</code>;</li><li>режим: <b>Creative</b> (Творчий);</li><li><b>Allow Commands</b> (дозволити команди): увімкнено;</li><li>вкладка <b>World</b> → <b>World Type</b>: <b>Superflat</b> (Плаский).</li></ul><figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 700 330" role="img" aria-label="Схема екрана створення світу: режим Творчий, команди увімкнені, тип світу Плаский"><rect x="10" y="10" width="680" height="310" rx="10" class="d-box2"/><path d="M10 44 H690" class="d-line"/><circle cx="28" cy="27" r="5" class="f-muted"/><circle cx="44" cy="27" r="5" class="f-muted"/><text x="350.0" y="32" class="d-tb" text-anchor="middle">Create New World / Створення світу</text><rect x="30" y="56" width="110" height="30" rx="6" class="d-acc"/><text x="85" y="76" class="d-ta" text-anchor="middle">Game</text><rect x="148" y="56" width="110" height="30" rx="6" class="d-box"/><text x="203" y="76" class="d-t" text-anchor="middle">World</text><rect x="266" y="56" width="110" height="30" rx="6" class="d-box"/><text x="321" y="76" class="d-t" text-anchor="middle">More</text><text x="30" y="118" class="d-t">World Name — назва світу</text><rect x="330" y="100" width="330" height="30" rx="6" class="d-acc"/><text x="344" y="120" class="d-tb">Лабораторія</text><text x="30" y="162" class="d-t">Game Mode — режим гри</text><rect x="330" y="144" width="330" height="30" rx="6" class="d-acc"/><text x="344" y="164" class="d-tb">Creative / Творчий</text><text x="30" y="206" class="d-t">Allow Commands — дозволити команди</text><rect x="330" y="192" width="44" height="22" rx="11" class="f-acc"/><circle cx="363" cy="203" r="8" fill="#fff"/><text x="386" y="208" class="d-ta">ON</text><text x="30" y="252" class="d-t">вкладка World → World Type — тип світу</text><rect x="330" y="234" width="330" height="30" rx="6" class="d-acc"/><text x="344" y="254" class="d-tb">Superflat / Плаский</text><rect x="520" y="280" width="150" height="30" rx="6" class="d-acc"/><text x="595" y="300" class="d-ta" text-anchor="middle">Create World</text></svg></div><figcaption>Схема екрана створення світу. Назви можуть відрізнятися залежно від мови гри.</figcaption></figure>
+<div class="callout warn"><span class="callout-title">Тільки окремий світ</span>Усі експерименти — тут, а не в твоїх збереженнях. У «Лабораторії» можна ламати що завгодно.</div>
+<p class="result"><b>Має статися:</b> <span>ти стоїш на пласкій рівнині в творчому режимі.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">3</span><h3>Перша команда</h3>
+<p>Натисни <kbd>T</kbd> (відкриється чат), введи і натисни <kbd>Enter</kbd>:</p><pre><code>/time set day</code></pre>
+<p class="result"><b>Має статися:</b> <span>настав день, у чаті — повідомлення про зміну часу.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">4</span><h3>Встанови VS Code і розширення для датапаків</h3>
+<ol>
+<li>Завантаж і встанови <a href="https://code.visualstudio.com/">Visual Studio Code</a> (безкоштовно).</li>
+<li>У VS Code натисни <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> (Розширення).</li>
+<li>У пошуку введи <code>Data-pack Helper Plus</code> (автор SPGoding, проєкт Spyglass) → <b>Install</b>.</li>
+</ol>
+<p>Розширення підсвічує команди в <code>.mcfunction</code>-файлах і підкреслює помилки ще до запуску гри.</p><p class="result"><b>Має статися:</b> <span>у списку розширень VS Code є Data-pack Helper Plus.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">5</span><h3>Увімкни розширення імен файлів</h3>
+<p>У Провіднику Windows 11: <b>Вигляд</b> → <b>Показати</b> → <b>Розширення імен файлів</b>. У Windows 10: вкладка <b>Вигляд</b> → прапорець <b>Розширення імен файлів</b>.</p><figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 700 230" role="img" aria-label="Провідник Windows 11: меню Вигляд, Показати, Розширення імен файлів"><rect x="10" y="10" width="680" height="210" rx="10" class="d-box2"/><path d="M10 44 H690" class="d-line"/><circle cx="28" cy="27" r="5" class="f-muted"/><circle cx="44" cy="27" r="5" class="f-muted"/><text x="350.0" y="32" class="d-tb" text-anchor="middle">Провідник Windows 11</text><rect x="30" y="54" width="120" height="30" rx="6" class="d-box"/><text x="90" y="74" class="d-t" text-anchor="middle">Створити ▾</text><rect x="160" y="54" width="120" height="30" rx="6" class="d-acc"/><text x="220" y="74" class="d-ta" text-anchor="middle">Вигляд ▾</text><rect x="160" y="92" width="220" height="110" rx="8" class="d-box2"/><text x="176" y="116" class="d-ts">Макет</text><rect x="170" y="126" width="200" height="26" rx="5" class="d-acc"/><text x="182" y="144" class="d-tb">Показати  ▸</text><rect x="390" y="92" width="280" height="110" rx="8" class="d-box2"/><text x="406" y="120" class="d-t">☐  Панель навігації</text><rect x="398" y="132" width="262" height="26" rx="5" class="d-acc"/><text x="406" y="150" class="d-tb">☑  Розширення імен файлів</text><text x="406" y="182" class="d-t">☐  Приховані елементи</text></svg></div><figcaption>Без цієї галочки файл <code>hello.mcfunction</code> може тихо стати <code>hello.mcfunction.txt</code>, і гра його не побачить.</figcaption></figure>
+<p class="result"><b>Має статися:</b> <span>файли в Провіднику показуються з кінцівками: <code>.txt</code>, <code>.png</code>, <code>.json</code>.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">6</span><h3>Налаштуй Claude</h3>
+<p>Зроби кроки 1–3 зі сторінки <a href="claude.html#project">«Claude — твій напарник»</a>: проєкт «Minecraft-лабораторія» та інструкція наставника з твоєю версією гри.</p><div class="callout ai"><span class="callout-title">Порада: як працювати з Claude</span>В інструкції проєкту має бути рядок «Граю в Java Edition 26.4» (з твоєю версією). Тоді Claude не порадить синтаксис зі старої версії, і не доведеться повторювати це в кожному чаті.</div>
+<p class="result"><b>Має статися:</b> <span>тестове питання в проєкті дає коротку відповідь і маленьку задачу.</span></p>
+</div>
+
+
+<h2 id="check">Перевірка рівня</h2>
+<ul class="checklist"><li><input type="checkbox" id="l0-1" data-key="l0-1"><label for="l0-1">Версію гри записано</label></li><li><input type="checkbox" id="l0-2" data-key="l0-2"><label for="l0-2">Світ «Лабораторія»: творчий, плаский, команди увімкнені</label></li><li><input type="checkbox" id="l0-3" data-key="l0-3"><label for="l0-3">Команда <code>/time set day</code> спрацювала</label></li><li><input type="checkbox" id="l0-4" data-key="l0-4"><label for="l0-4">VS Code і Data-pack Helper Plus встановлено</label></li><li><input type="checkbox" id="l0-5" data-key="l0-5"><label for="l0-5">Розширення імен файлів видно в Провіднику</label></li><li><input type="checkbox" id="l0-6" data-key="l0-6"><label for="l0-6">Проєкт у Claude з інструкцією наставника</label></li></ul>
+
+<div class="callout tip"><span class="callout-title">Рівень пройдено</span>Відкрий <a href="achievements.html">журнал досягнень</a> — там видно, скільки пунктів уже позначено на кожному рівні.</div>
+<p class="footer-note">Мануал складено в грудні 2026 року для Minecraft: Java Edition 26.3–26.4. Формати даних змінюються з кожним оновленням гри, тому сумнівні місця звіряйте з minecraft.wiki і docs.fabricmc.net. Частина проєкту <a href="../index.html">Neurovidmin</a>.</p>
+<nav class="pager" id="pager"></nav>
+</main>
+</div>
+</body>
+</html>

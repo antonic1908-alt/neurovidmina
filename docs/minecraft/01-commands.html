@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рівень 1 · Команди · Від гравця до моддера</title>
+<meta name="description" content="Покроковий мануал: від команд Minecraft до власного датапаку й мода на Fabric, з порадами, як працювати з Claude.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><a href="index.html">Зміст</a></aside>
+<main class="main">
+<div class="topbar"><div class="crumbs"><a href="index.html">Головна</a> / Рівень 1</div><button class="btn menu-btn" type="button">☰ Меню</button></div>
+<h1>Рівень 1 · Чат-маг: команди</h1>
+<p class="lead">Команда — це інструкція для гри одним рядком. Ти пишеш її в чат, і світ змінюється: з'являються предмети, моби, будівлі. Це перша мова програмування, яку ти вивчиш у Minecraft.</p>
+<div class="lvl-meta"><div><b>Час</b>1 вечір</div><div><b>Де</b>світ «Лабораторія»</div><div><b>Результат</b>розумієш @s, @e, ~ і execute</div></div>
+
+
+<h2 id="anatomy">З чого складається команда</h2>
+<div class="anat"><span class="a1">/give<i>що зробити</i></span><span class="a2">@s<i>кому (селектор)</i></span><span class="a3">minecraft:diamond_sword<i>що саме (ID)</i></span><span class="a4">1<i>скільки</i></span></div>
+<ul>
+<li><kbd>T</kbd> відкриває чат, <kbd>/</kbd> — чат одразу з косою рискою.</li>
+<li><kbd>Tab</kbd> доповнює команду і показує варіанти — користуйся постійно.</li>
+<li><kbd>↑</kbd> у чаті повертає попередню команду: не треба набирати знову.</li>
+</ul>
+
+<div class="step"><span class="sn">1</span><h3>Предмет у руки</h3>
+<pre><code>/give @s minecraft:diamond_sword</code></pre>
+<p><code>@s</code> означає «я» — той, хто виконує команду.</p><p class="result"><b>Має статися:</b> <span>в інвентарі алмазний меч.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">2</span><h3>Скляна кімната навколо тебе</h3>
+<p>Спершу розберись з координатами. <code>~</code> означає «від мене», а число після нього — зсув у блоках.</p><figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 860 300" role="img" aria-label="Вигляд згори: гравець у точці ~ ~ ~, блок ~ ~ ~3 на 3 блоки по осі Z"><defs><marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-acc"/></marker><marker id="cb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-muted"/></marker></defs><rect x="230" y="30" width="32" height="32" rx="3" class="d-box"/><rect x="230" y="64" width="32" height="32" rx="3" class="d-box"/><rect x="230" y="98" width="32" height="32" rx="3" class="d-box"/><rect x="230" y="132" width="32" height="32" rx="3" class="d-box"/><rect x="230" y="166" width="32" height="32" rx="3" class="d-box"/><rect x="230" y="200" width="32" height="32" rx="3" class="d-box"/><rect x="230" y="234" width="32" height="32" rx="3" class="d-box"/><rect x="264" y="30" width="32" height="32" rx="3" class="d-box"/><rect x="264" y="64" width="32" height="32" rx="3" class="d-box"/><rect x="264" y="98" width="32" height="32" rx="3" class="d-box"/><rect x="264" y="132" width="32" height="32" rx="3" class="d-box"/><rect x="264" y="166" width="32" height="32" rx="3" class="d-box"/><rect x="264" y="200" width="32" height="32" rx="3" class="d-box"/><rect x="264" y="234" width="32" height="32" rx="3" class="d-box"/><rect x="298" y="30" width="32" height="32" rx="3" class="d-box"/><rect x="298" y="64" width="32" height="32" rx="3" class="d-box"/><rect x="298" y="98" width="32" height="32" rx="3" class="d-box"/><rect x="298" y="132" width="32" height="32" rx="3" class="d-box"/><rect x="298" y="166" width="32" height="32" rx="3" class="d-box"/><rect x="298" y="200" width="32" height="32" rx="3" class="d-box"/><rect x="298" y="234" width="32" height="32" rx="3" class="d-box"/><rect x="332" y="30" width="32" height="32" rx="3" class="d-box"/><rect x="332" y="64" width="32" height="32" rx="3" class="d-box"/><rect x="332" y="98" width="32" height="32" rx="3" class="d-box"/><rect x="332" y="132" width="32" height="32" rx="3" class="d-box"/><rect x="332" y="166" width="32" height="32" rx="3" class="d-box"/><rect x="332" y="200" width="32" height="32" rx="3" class="d-box"/><rect x="332" y="234" width="32" height="32" rx="3" class="d-box"/><rect x="366" y="30" width="32" height="32" rx="3" class="d-box"/><rect x="366" y="64" width="32" height="32" rx="3" class="d-box"/><rect x="366" y="98" width="32" height="32" rx="3" class="d-box"/><rect x="366" y="132" width="32" height="32" rx="3" class="d-box"/><rect x="366" y="166" width="32" height="32" rx="3" class="d-box"/><rect x="366" y="200" width="32" height="32" rx="3" class="d-box"/><rect x="366" y="234" width="32" height="32" rx="3" class="d-box"/><rect x="400" y="30" width="32" height="32" rx="3" class="d-box"/><rect x="400" y="64" width="32" height="32" rx="3" class="d-box"/><rect x="400" y="98" width="32" height="32" rx="3" class="d-box"/><rect x="400" y="132" width="32" height="32" rx="3" class="d-box"/><rect x="400" y="166" width="32" height="32" rx="3" class="d-box"/><rect x="400" y="200" width="32" height="32" rx="3" class="d-box"/><rect x="400" y="234" width="32" height="32" rx="3" class="d-box"/><rect x="434" y="30" width="32" height="32" rx="3" class="d-box"/><rect x="434" y="64" width="32" height="32" rx="3" class="d-box"/><rect x="434" y="98" width="32" height="32" rx="3" class="d-box"/><rect x="434" y="132" width="32" height="32" rx="3" class="d-box"/><rect x="434" y="166" width="32" height="32" rx="3" class="d-box"/><rect x="434" y="200" width="32" height="32" rx="3" class="d-box"/><rect x="434" y="234" width="32" height="32" rx="3" class="d-box"/><rect x="468" y="30" width="32" height="32" rx="3" class="d-box"/><rect x="468" y="64" width="32" height="32" rx="3" class="d-box"/><rect x="468" y="98" width="32" height="32" rx="3" class="d-box"/><rect x="468" y="132" width="32" height="32" rx="3" class="d-box"/><rect x="468" y="166" width="32" height="32" rx="3" class="d-box"/><rect x="468" y="200" width="32" height="32" rx="3" class="d-box"/><rect x="468" y="234" width="32" height="32" rx="3" class="d-box"/><rect x="502" y="30" width="32" height="32" rx="3" class="d-box"/><rect x="502" y="64" width="32" height="32" rx="3" class="d-box"/><rect x="502" y="98" width="32" height="32" rx="3" class="d-box"/><rect x="502" y="132" width="32" height="32" rx="3" class="d-box"/><rect x="502" y="166" width="32" height="32" rx="3" class="d-box"/><rect x="502" y="200" width="32" height="32" rx="3" class="d-box"/><rect x="502" y="234" width="32" height="32" rx="3" class="d-box"/><rect x="366" y="98" width="32" height="32" rx="3" class="d-acc"/><text x="382" y="119" class="d-ta" text-anchor="middle">Я</text><rect x="366" y="200" width="32" height="32" rx="3" class="d-warn"/><path d="M382 132 V196" class="d-arrow" marker-end="url(#ca)"/><text x="412" y="222" class="d-tm">~ ~ ~3</text><text x="412" y="118" class="d-tm">~ ~ ~  (тут ти)</text><path d="M230 280 H536" class="d-line" marker-end="url(#cb)"/><text x="544" y="284" class="d-ts">+X (схід)</text><path d="M216 30 V268" class="d-line" marker-end="url(#cb)"/><text x="210" y="286" class="d-ts" text-anchor="middle">+Z (південь)</text><text x="20" y="60" class="d-tb">Вигляд згори</text><text x="20" y="84" class="d-t">~ означає «від мене»</text><text x="20" y="106" class="d-ts">~ ~ ~3 → X не змінюється,</text><text x="20" y="124" class="d-ts">Y не змінюється,</text><text x="20" y="142" class="d-ts">Z = мій Z + 3</text><text x="20" y="180" class="d-tb">Y — вгору-вниз</text><text x="20" y="202" class="d-ts">~ ~2 ~ → на 2 блоки</text><text x="20" y="220" class="d-ts">вище за тебе</text><text x="560" y="60" class="d-tb">Свої координати бачиш</text><text x="560" y="84" class="d-t">на екрані F3, рядок XYZ</text></svg></div><figcaption>Відносні координати: X, Y, Z рахуються від того місця, де ти стоїш.</figcaption></figure>
+<pre><code>/fill ~-3 ~ ~-3 ~3 ~4 ~3 minecraft:glass hollow</code></pre>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 700 300" role="img" aria-label="Скляна кімната: команда fill від ~-3 ~ ~-3 до ~3 ~4 ~3, порожня всередині"><polygon points="200,200 350,260 500,200 350,140" class="d-box"/><polygon points="200,90 350,150 500,90 350,30" fill="none" class="d-arrow" style="stroke:var(--info)"/><path d="M200 200 V90 M500 200 V90 M350 260 V150 M350 140 V30" class="d-line" style="stroke:var(--info)"/><path d="M200 90 L350 150 L500 90" fill="none" class="d-line" style="stroke:var(--info)"/><circle cx="350" cy="190" r="10" class="f-acc"/><text x="350" y="222" class="d-ts" text-anchor="middle">ти (~ ~ ~)</text><text x="150" y="214" class="d-tm" text-anchor="end">~-3 ~ ~-3</text><text x="540" y="84" class="d-tm">~3 ~4 ~3</text><circle cx="200" cy="200" r="5" class="f-muted"/><circle cx="500" cy="90" r="5" class="f-muted"/><text x="560" y="160" class="d-tb">7 × 5 × 7 блоків</text><text x="560" y="182" class="d-ts">hollow = лише стіни,</text><text x="560" y="200" class="d-ts">всередині повітря</text></svg></div><figcaption><code>fill</code> заповнює коробку між двома кутами. <code>hollow</code> лишає всередині повітря.</figcaption></figure>
+<p class="result"><b>Має статися:</b> <span>ти всередині скляного куба 7 × 5 × 7.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">3</span><h3>Моб за командою</h3>
+<pre><code>/summon minecraft:zombie ~ ~ ~2</code></pre>
+<p>Зомбі з'явиться на 2 блоки по осі Z від тебе. У творчому режимі він тебе не атакує.</p><p class="result"><b>Має статися:</b> <span>у кімнаті стоїть зомбі.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">4</span><h3>Ефект</h3>
+<pre><code>/effect give @s minecraft:jump_boost 30 3</code></pre>
+<p>Формат: <code>effect give &lt;кому&gt; &lt;ефект&gt; &lt;секунди&gt; &lt;сила&gt;</code>. Сила рахується від нуля: <code>3</code> — це рівень IV.</p><p class="result"><b>Має статися:</b> <span>30 секунд ти стрибаєш дуже високо.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">5</span><h3>Execute: команда від імені іншого</h3>
+<pre><code>/execute as @e[type=minecraft:zombie] at @s run summon minecraft:lightning_bolt ~ ~ ~</code></pre>
+<div class="anat"><span class="a1">execute<i>складна команда</i></span><span class="a2">as @e[type=…zombie]<i>від імені кожного зомбі</i></span><span class="a3">at @s<i>у його позиції</i></span><span class="a4">run summon …<i>виконай це</i></span></div><p>Після <code>as</code> слово <code>@s</code> означає вже не тебе, а кожного зомбі по черзі. <code>at @s</code> переносить <code>~ ~ ~</code> у його позицію.</p><p class="result"><b>Має статися:</b> <span>у кожного зомбі б'є блискавка.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">6</span><h3>Сам: зміни й передбач</h3>
+<div class="callout self"><span class="callout-title">Сам</span>Зміни в команді з кроку 5 одну частину: моба, ефект або число. <b>До натискання Enter</b> скажи вголос або запиши, що станеться. Потім перевір.</div>
+</div>
+
+
+<h2 id="selectors">Шпаргалка: селектори</h2>
+<div class="table-wrap"><table><tr><th>Селектор</th><th>Кого вибирає</th><th>Приклад</th></tr><tr><td><code>@s</code></td><td>того, хто виконує команду</td><td><code>/effect give @s minecraft:speed 10</code></td></tr><tr><td><code>@p</code></td><td>найближчого гравця</td><td><code>/give @p minecraft:apple</code></td></tr><tr><td><code>@a</code></td><td>усіх гравців</td><td><code>/tp @a ~ ~10 ~</code></td></tr><tr><td><code>@e</code></td><td>усі сутності: мобів, предмети, стріли…</td><td><code>/kill @e[type=minecraft:zombie]</code></td></tr><tr><td><code>@r</code></td><td>випадкового гравця</td><td><code>/give @r minecraft:cake</code></td></tr><tr><td><code>[distance=..5]</code></td><td>фільтр: ближче ніж 5 блоків</td><td><code>@e[distance=..5]</code></td></tr><tr><td><code>[limit=1,sort=nearest]</code></td><td>фільтр: лише один, найближчий</td><td><code>@e[type=minecraft:cow,limit=1,sort=nearest]</code></td></tr></table></div>
+
+<div class="callout warn"><span class="callout-title">Обережно з @e</span><code>/kill @e</code> без фільтра прибере все, включно з тобою і предметами на землі. Завжди додавай <code>[type=…]</code>.</div>
+
+
+<div class="callout ai"><span class="callout-title">Порада: як працювати з Claude</span>Попроси розібрати команду з кроку 5 по частинах — по одній за повідомлення. Після кожної частини нехай Claude спитає, що вона робить, і перевірить твою відповідь.<div class="prompt">Розбери команду /execute as @e[type=minecraft:zombie] at @s run summon minecraft:lightning_bolt ~ ~ ~ по частинах. Одна частина за повідомлення. Після кожної спитай, що вона робить, і перевір мою відповідь.</div></div>
+
+
+<h2 id="check">Перевірка рівня</h2>
+<ul class="checklist"><li><input type="checkbox" id="l1-1" data-key="l1-1"><label for="l1-1">Можу пояснити, що означає <code>@s</code> і чим він відрізняється від <code>@a</code></label></li><li><input type="checkbox" id="l1-2" data-key="l1-2"><label for="l1-2">Розумію відносні координати <code>~ ~ ~3</code></label></li><li><input type="checkbox" id="l1-3" data-key="l1-3"><label for="l1-3">Зробив скляну кімнату командою <code>fill</code></label></li><li><input type="checkbox" id="l1-4" data-key="l1-4"><label for="l1-4">Можу пояснити <code>execute as … at … run</code></label></li><li><input type="checkbox" id="l1-5" data-key="l1-5"><label for="l1-5">Виконав завдання «Сам» і вгадав результат</label></li></ul>
+
+<details class="quiz"><summary>Чим відрізняються <code>as</code> і <code>at</code> у команді execute?</summary><div><code>as</code> змінює того, <b>хто</b> виконує команду (і що означає <code>@s</code>). <code>at</code> змінює <b>де</b> вона виконується, тобто від якої точки рахуються <code>~ ~ ~</code>. Часто їх ставлять разом: «від імені кожного зомбі й у його позиції».</div></details>
+
+<details class="quiz"><summary>Що зробить <code>/summon minecraft:zombie ~ ~5 ~</code>?</summary><div>Зомбі з'явиться на 5 блоків вище за тебе (зсув по Y) і впаде вниз.</div></details>
+<p class="footer-note">Мануал складено в грудні 2026 року для Minecraft: Java Edition 26.3–26.4. Формати даних змінюються з кожним оновленням гри, тому сумнівні місця звіряйте з minecraft.wiki і docs.fabricmc.net. Частина проєкту <a href="../index.html">Neurovidmin</a>.</p>
+<nav class="pager" id="pager"></nav>
+</main>
+</div>
+</body>
+</html>

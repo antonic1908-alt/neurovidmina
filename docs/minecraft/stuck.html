@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Якщо застряг · Від гравця до моддера</title>
+<meta name="description" content="Покроковий мануал: від команд Minecraft до власного датапаку й мода на Fabric, з порадами, як працювати з Claude.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><a href="index.html">Зміст</a></aside>
+<main class="main">
+<div class="topbar"><div class="crumbs"><a href="index.html">Головна</a> / Якщо застряг</div><button class="btn menu-btn" type="button">☰ Меню</button></div>
+<h1>Якщо застряг</h1>
+<p class="lead">Застрягати — нормальна частина програмування. Тут найчастіші проблеми з рішеннями і шість способів вибратися з глухого кута.</p>
+
+<h2 id="exits">Шість виходів</h2>
+<div class="cards">
+<div class="card"><span class="card-num">1</span><h3>Датапак мовчить</h3><p>Перевір <code>/datapack list</code>, теку <code>function</code> в однині і розширення файлу.</p></div>
+<div class="card"><span class="card-num">2</span><h3>Незрозуміла помилка</h3><p>Скріншот або текст помилки — у чат проєкту: «поясни простими словами».</p></div>
+<div class="card"><span class="card-num">3</span><h3>Мод не стартує</h3><p>Дай Claude кінець логу з консолі IntelliJ — там написано, що зламалось.</p></div>
+<div class="card"><span class="card-num">4</span><h3>20 хвилин без прогресу</h3><p>Запиши, на якому кроці зупинився, і зроби перерву. Повернешся зі свіжою головою.</p></div>
+<div class="card"><span class="card-num">5</span><h3>Стало нудно</h3><p>Перескоч на інший рівень: рецепти з рівня 5 можна робити будь-коли.</p></div>
+<div class="card"><span class="card-num">6</span><h3>«Нічого не вмію»</h3><p>Відкрий <a href="achievements.html">журнал досягнень</a> і подивись, що вже працює.</p></div>
+</div>
+
+<h2 id="table">Симптом → причина → що зробити</h2>
+<div class="table-wrap"><table><tr><th>Симптом</th><th>Найчастіша причина</th><th>Що зробити</th></tr><tr><td><code>Unknown or incomplete command</code></td><td>одруківка або команда для іншої версії</td><td>набери команду з <kbd>Tab</kbd>: гра підкаже правильні варіанти</td></tr><tr><td>Датапака немає в <code>/datapack list</code></td><td><code>pack.mcmeta</code> не в корені теки або помилка в JSON</td><td><code>datapacks/laba/pack.mcmeta</code> — саме так; перевір коми й лапки</td></tr><tr><td>Датапак є, але «available», не «enabled»</td><td>не те число формату</td><td>виправ <code>min_format</code>/<code>max_format</code> або <code>/datapack enable "file/laba"</code></td></tr><tr><td><code>Unknown function laba:hello</code></td><td>тека <code>functions</code> замість <code>function</code>, або файл <code>.mcfunction.txt</code></td><td>перейменуй теку; увімкни розширення імен файлів</td></tr><tr><td>Функція є, але один рядок не працює</td><td>помилка в цьому рядку — гра пропускає всю функцію</td><td>дивись лог після <code>/reload</code>: там номер рядка</td></tr><tr><td>Хвилі не приходять</td><td>немає <code>tick.json</code> або він не в <code>minecraft/tags/function</code></td><td>звір дерево з рівнем 4</td></tr><tr><td>Моби не нападають</td><td>творчий режим або мирна складність</td><td><code>/gamemode survival</code>, <code>/difficulty easy</code></td></tr><tr><td>Рецепт не крафтиться</td><td>тека <code>recipes</code> замість <code>recipe</code> або старий формат JSON</td><td>звір з генератором Misode для своєї версії</td></tr><tr><td>Фіолетово-чорна текстура в моді</td><td>назва PNG або шлях не збігаються з ID</td><td>звір шляхи з деревом на рівні 6</td></tr><tr><td>IntelliJ: <code>Unsupported class file</code> / помилка Java</td><td>встановлено не JDK 25</td><td><code>java -version</code>; у IntelliJ: File → Project Structure → SDK = 25</td></tr><tr><td>Gradle «висить» дуже довго</td><td>перше завантаження або повільний інтернет</td><td>зачекай до 30 хвилин; не переривай</td></tr></table></div>
+
+
+<h2 id="logs">Де шукати лог</h2>
+<ul>
+<li><b>Гра (датапаки):</b> Minecraft Launcher → <b>Settings</b> → увімкни <b>Open output log when Minecraft: Java Edition starts</b>. Тоді поруч із грою відкриється вікно з логом. Файл логу: <code>%appdata%\.minecraft\logs\latest.log</code>.</li>
+<li><b>Мод:</b> вкладка <b>Run</b> внизу IntelliJ. Звіти про падіння гри — у теці проєкту <code>run/crash-reports/</code>.</li>
+<li>Claude-у надсилай <b>не весь лог</b>, а 20–40 рядків навколо першого слова <code>ERROR</code> або <code>Exception</code>.</li>
+</ul>
+
+<div class="callout ai"><span class="callout-title">Порада: як працювати з Claude</span>Коли застряг, проси не відповідь, а діагностику:<div class="prompt">Я застряг на рівні 4, крок 5. Ось що я зробив: … Ось що бачу: … Постав мені 3 запитання, які допоможуть знайти причину. Відповідь не кажи.</div></div>
+<p class="footer-note">Мануал складено в грудні 2026 року для Minecraft: Java Edition 26.3–26.4. Формати даних змінюються з кожним оновленням гри, тому сумнівні місця звіряйте з minecraft.wiki і docs.fabricmc.net. Частина проєкту <a href="../index.html">Neurovidmin</a>.</p>
+<nav class="pager" id="pager"></nav>
+</main>
+</div>
+</body>
+</html>

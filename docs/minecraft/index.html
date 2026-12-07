@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Головна · Від гравця до моддера</title>
+<meta name="description" content="Покроковий мануал: від команд Minecraft до власного датапаку й мода на Fabric, з порадами, як працювати з Claude.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><a href="index.html">Зміст</a></aside>
+<main class="main">
+<div class="topbar"><div class="crumbs">Головна</div><button class="btn menu-btn" type="button">☰ Меню</button></div>
+<section class="hero">
+<h1>Від гравця до моддера: покроковий мануал по Minecraft</h1>
+<p class="lead">Вісім рівнів: від першої команди в чаті до власного мода на Java. На кожному кроці написано, що відкрити, що ввести і що має статися в грі. Claude — твій напарник: у кожному розділі є поради, як брати з нього максимум.</p>
+<div class="stats"><span class="pill ok">8 рівнів</span><span class="pill ok">кроки по 5–15 хвилин</span><span class="pill">Minecraft: Java Edition 26.x</span><span class="pill">є шлях для Bedrock</span><span class="pill">прогрес зберігається в браузері</span></div>
+</section>
+
+<h2 id="route">Маршрут</h2>
+<p>Натисни на рівень, щоб перейти до нього. Іди по черзі: кожен рівень спирається на попередній. Рівень пройдено, коли спрацювала перевірка в кінці сторінки.</p>
+<figure class="diagram"><div class="diagram-scroll wide"><svg viewBox="0 0 890 390" role="img" aria-label="Маршрут: вісім рівнів від підготовки до релізу"><defs><marker id="ia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-acc"/></marker></defs><a href="00-spawn.html"><rect x="20" y="30" width="196" height="124" rx="12" class="d-box2"/><text x="38" y="60" class="d-ta">РІВЕНЬ 0</text><text x="38" y="88" class="d-tb">Спавн</text><text x="38" y="110" class="d-ts">підготовка</text><text x="38" y="138" class="d-ts">30 хв</text></a><path d="M216 92 H236" class="d-arrow" marker-end="url(#ia)"/><a href="01-commands.html"><rect x="238" y="30" width="196" height="124" rx="12" class="d-box2"/><text x="256" y="60" class="d-ta">РІВЕНЬ 1</text><text x="256" y="88" class="d-tb">Чат-маг</text><text x="256" y="110" class="d-ts">команди</text><text x="256" y="138" class="d-ts">1 вечір</text></a><path d="M434 92 H454" class="d-arrow" marker-end="url(#ia)"/><a href="02-command-blocks.html"><rect x="456" y="30" width="196" height="124" rx="12" class="d-box2"/><text x="474" y="60" class="d-ta">РІВЕНЬ 2</text><text x="474" y="88" class="d-tb">Інженер</text><text x="474" y="110" class="d-ts">командні блоки</text><text x="474" y="138" class="d-ts">1–2 вечори</text></a><path d="M652 92 H672" class="d-arrow" marker-end="url(#ia)"/><a href="03-datapack.html"><rect x="674" y="30" width="196" height="124" rx="12" class="d-box2"/><text x="692" y="60" class="d-ta">РІВЕНЬ 3</text><text x="692" y="88" class="d-tb">Пакувальник</text><text x="692" y="110" class="d-ts">перший датапак</text><text x="692" y="138" class="d-ts">1 вечір</text></a><a href="04-arena.html"><rect x="20" y="190" width="196" height="124" rx="12" class="d-box2"/><text x="38" y="220" class="d-ta">РІВЕНЬ 4</text><text x="38" y="248" class="d-tb">Арена</text><text x="38" y="270" class="d-ts">міні-гра «Хвилі»</text><text x="38" y="298" class="d-ts">≈ 1 тиждень</text></a><path d="M216 252 H236" class="d-arrow" marker-end="url(#ia)"/><a href="05-recipes.html"><rect x="238" y="190" width="196" height="124" rx="12" class="d-box2"/><text x="256" y="220" class="d-ta">РІВЕНЬ 5</text><text x="256" y="248" class="d-tb">Алхімік</text><text x="256" y="270" class="d-ts">рецепти, досягнення</text><text x="256" y="298" class="d-ts">≈ 1 тиждень</text></a><path d="M434 252 H454" class="d-arrow" marker-end="url(#ia)"/><a href="06-mod.html"><rect x="456" y="190" width="196" height="124" rx="12" class="d-acc"/><text x="474" y="220" class="d-ta">РІВЕНЬ 6</text><text x="474" y="248" class="d-tb">Модер</text><text x="474" y="270" class="d-ts">мод на Java</text><text x="474" y="298" class="d-ts">2–3 тижні</text></a><path d="M652 252 H672" class="d-arrow" marker-end="url(#ia)"/><a href="07-release.html"><rect x="674" y="190" width="196" height="124" rx="12" class="d-acc"/><text x="692" y="220" class="d-ta">РІВЕНЬ 7</text><text x="692" y="248" class="d-tb">Реліз</text><text x="692" y="270" class="d-ts">Modrinth, спільнота</text><text x="692" y="298" class="d-ts">свій темп</text></a><path d="M830 154 V172 H118 V186" class="d-arrow" fill="none" marker-end="url(#ia)"/><rect x="20" y="340" width="850" height="40" rx="10" class="d-info"/><text x="445" y="365" class="d-t" text-anchor="middle">🤖 Claude-напарник на кожному кроці: пояснює, підказує, перевіряє — а рішення знаходиш ти</text></svg></div><figcaption>Маршрут. На вузькому екрані схему можна гортати вбік.</figcaption></figure>
+
+
+<h2 id="result">Що вийде в кінці</h2>
+<figure class="diagram"><div class="diagram-scroll wide"><svg viewBox="0 0 860 230" role="img" aria-label="Що вийде: від команди в чаті до власного мода"><defs><marker id="ib" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-acc"/></marker></defs><rect x="10" y="40" width="190" height="120" rx="10" class="d-box2"/><text x="105" y="72" class="d-tb" text-anchor="middle">Команда</text><text x="105" y="96" class="d-tm" text-anchor="middle">/summon … ~ ~ ~2</text><text x="105" y="130" class="d-ts" text-anchor="middle">1 рядок у чаті</text><rect x="225" y="40" width="190" height="120" rx="10" class="d-box2"/><polygon points="292,60.0 320.0,46 348,60.0 320.0,74.0" fill="#a183e0" stroke="rgba(0,0,0,.25)"/><polygon points="292,60.0 320.0,74.0 320.0,107.6 292,93.6" fill="var(--cb-repeat)" stroke="rgba(0,0,0,.25)"/><polygon points="320.0,74.0 348,60.0 348,93.6 320.0,107.6" fill="var(--cb-repeat)" stroke="rgba(0,0,0,.25)" style="filter:brightness(.85)"/><text x="320" y="130" class="d-tb" text-anchor="middle">Командний блок</text><text x="320" y="148" class="d-ts" text-anchor="middle">світ працює сам</text><rect x="440" y="40" width="190" height="120" rx="10" class="d-box2"/><text x="535" y="72" class="d-tb" text-anchor="middle">Датапак</text><text x="535" y="96" class="d-tm" text-anchor="middle">laba/data/…/function</text><text x="535" y="130" class="d-ts" text-anchor="middle">файли = програма</text><rect x="655" y="40" width="195" height="120" rx="10" class="d-acc"/><text x="752" y="72" class="d-tb" text-anchor="middle">Мод</text><text x="752" y="96" class="d-tm" text-anchor="middle">Java + Fabric</text><text x="752" y="130" class="d-ts" text-anchor="middle">твій предмет у грі</text><path d="M200 100 H222 M415 100 H437 M630 100 H652" class="d-arrow" marker-end="url(#ib)"/><text x="430" y="200" class="d-t" text-anchor="middle">Кожен етап — справжнє програмування: умови, цикли, змінні, файли, Git</text></svg></div><figcaption>Чотири сходинки: одна й та сама ідея, але щоразу більше контролю над грою.</figcaption></figure>
+
+
+<h2 id="sections">Розділи</h2>
+<div class="cards">
+<a class="card" href="claude.html"><span class="card-num">ПОЧНИ ТУТ</span><h3>Claude — твій напарник</h3><p>Проєкт з інструкцією наставника, 6 правил, готові запити.</p></a>
+<a class="card" href="00-spawn.html"><span class="card-num">РІВЕНЬ 0</span><h3>Спавн</h3><p>Світ «Лабораторія», VS Code, версія гри.</p></a>
+<a class="card" href="01-commands.html"><span class="card-num">РІВЕНЬ 1</span><h3>Чат-маг</h3><p>Команди, селектори, координати, execute.</p></a>
+<a class="card" href="02-command-blocks.html"><span class="card-num">РІВЕНЬ 2</span><h3>Інженер</h3><p>Командні блоки, табло, нагорода за стрибки.</p></a>
+<a class="card" href="03-datapack.html"><span class="card-num">РІВЕНЬ 3</span><h3>Пакувальник</h3><p>Перший датапак: теки, pack.mcmeta, функція.</p></a>
+<a class="card" href="04-arena.html"><span class="card-num">РІВЕНЬ 4</span><h3>Арена</h3><p>Ігровий цикл, таймер у тіках, хвилі, рекурсія.</p></a>
+<a class="card" href="05-recipes.html"><span class="card-num">РІВЕНЬ 5</span><h3>Алхімік</h3><p>JSON, свої рецепти, досягнення з нагородою.</p></a>
+<a class="card" href="06-mod.html"><span class="card-num">РІВЕНЬ 6</span><h3>Модер</h3><p>JDK, IntelliJ, Fabric, Git і свій предмет.</p></a>
+<a class="card" href="07-release.html"><span class="card-num">РІВЕНЬ 7</span><h3>Реліз</h3><p>GitHub, README, тестери, Modrinth.</p></a>
+<a class="card" href="stuck.html"><span class="card-num">?</span><h3>Якщо застряг</h3><p>Симптом → причина → що зробити. Де лог.</p></a>
+<a class="card" href="achievements.html"><span class="card-num">★</span><h3>Журнал досягнень</h3><p>Прогрес рівнів і 14 досягнень.</p></a>
+<a class="card" href="bedrock.html"><span class="card-num">B</span><h3>Якщо граєш у Bedrock</h3><p>Що чим замінити і перший пакет поведінки.</p></a>
+</div>
+
+<h2 id="rules">Правила</h2>
+<ol>
+<li><b>Кожен крок перевіряє гра:</b> або спрацювало, або видно помилку.</li>
+<li><b>Кроки маленькі:</b> 5–15 хвилин. Рівень — від вечора до кількох тижнів.</li>
+<li><b>«Не сьогодні» — нормальна відповідь.</b> Мануал нікуди не дінеться, прогрес збережеться.</li>
+<li><b>Claude — напарник,</b> а не той, хто грає замість тебе.</li>
+<li><b>Усі експерименти — у світі «Лабораторія</b>», а не в твоїх збереженнях.</li>
+</ol>
+
+<h2 id="howto">Позначки на сторінках</h2>
+<div class="grid-2">
+<div class="callout ok"><span class="callout-title">Має статися</span>Що ти побачиш у грі, коли крок виконано правильно. Не бачиш — дивись <a href="stuck.html">«Якщо застряг»</a>.</div>
+
+<div class="callout ai"><span class="callout-title">Порада: Claude</span>Як використати Claude саме на цьому кроці, з готовим запитом.</div>
+
+<div class="callout self"><span class="callout-title">Сам</span>Завдання, де ти придумуєш своє. Тут і відбувається навчання.</div>
+
+<div class="callout warn"><span class="callout-title">Увага</span>Місця, де найчастіше помиляються.</div>
+
+</div>
+
+<h2 id="need">Що знадобиться</h2>
+<div class="table-wrap"><table><tr><th>Що</th><th>Коли</th><th>Ціна</th></tr><tr><td>Minecraft: Java Edition</td><td>з рівня 0</td><td>ліцензія гри</td></tr><tr><td>ПК з Windows (macOS і Linux теж підходять, шляхи інші)</td><td>з рівня 0</td><td>—</td></tr><tr><td>Visual Studio Code + Data-pack Helper Plus</td><td>рівні 0–5</td><td>безкоштовно</td></tr><tr><td>Claude</td><td>увесь час</td><td>безкоштовного плану досить для рівнів 0–5</td></tr><tr><td>JDK 25, IntelliJ IDEA, Git</td><td>рівень 6</td><td>безкоштовно</td></tr><tr><td>Claude Code</td><td>рівень 6, за бажанням</td><td>входить у план Pro</td></tr><tr><td>Акаунти GitHub і Modrinth</td><td>рівень 7</td><td>безкоштовно</td></tr></table></div>
+
+
+<h2 id="progress">Твій прогрес</h2>
+<div class="lvl-progress" data-progress="00-spawn.html" data-total="6"><a href="00-spawn.html">0 · Спавн</a><div class="progress"><i></i></div><span class="pnum">0/6</span></div><div class="lvl-progress" data-progress="01-commands.html" data-total="5"><a href="01-commands.html">1 · Чат-маг</a><div class="progress"><i></i></div><span class="pnum">0/5</span></div><div class="lvl-progress" data-progress="02-command-blocks.html" data-total="6"><a href="02-command-blocks.html">2 · Інженер</a><div class="progress"><i></i></div><span class="pnum">0/6</span></div><div class="lvl-progress" data-progress="03-datapack.html" data-total="5"><a href="03-datapack.html">3 · Пакувальник</a><div class="progress"><i></i></div><span class="pnum">0/5</span></div><div class="lvl-progress" data-progress="04-arena.html" data-total="5"><a href="04-arena.html">4 · Арена</a><div class="progress"><i></i></div><span class="pnum">0/5</span></div><div class="lvl-progress" data-progress="05-recipes.html" data-total="5"><a href="05-recipes.html">5 · Алхімік</a><div class="progress"><i></i></div><span class="pnum">0/5</span></div><div class="lvl-progress" data-progress="06-mod.html" data-total="7"><a href="06-mod.html">6 · Модер</a><div class="progress"><i></i></div><span class="pnum">0/7</span></div><div class="lvl-progress" data-progress="07-release.html" data-total="6"><a href="07-release.html">7 · Реліз</a><div class="progress"><i></i></div><span class="pnum">0/6</span></div><div class="lvl-progress" data-progress="claude.html" data-total="4"><a href="claude.html">Claude</a><div class="progress"><i></i></div><span class="pnum">0/4</span></div>
+<p style="margin-top:14px"><a href="achievements.html">Журнал досягнень →</a></p>
+
+<div class="callout tip"><span class="callout-title">Для батьків і наставників</span>Стратегії мотивації з посиланнями на дослідження — на сторінці <a href="../plan.html">«Від ігор до програмування з ШІ»</a>. Попередня версія квесту у форматі презентації збережена в гілці <code>v1-before-minecraft</code> репозиторію.</div>
+<p class="footer-note">Мануал складено в грудні 2026 року для Minecraft: Java Edition 26.3–26.4. Формати даних змінюються з кожним оновленням гри, тому сумнівні місця звіряйте з minecraft.wiki і docs.fabricmc.net. Частина проєкту <a href="../index.html">Neurovidmin</a>.</p>
+<nav class="pager" id="pager"></nav>
+</main>
+</div>
+</body>
+</html>

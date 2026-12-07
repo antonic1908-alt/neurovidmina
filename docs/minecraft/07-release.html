@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рівень 7 · Реліз · Від гравця до моддера</title>
+<meta name="description" content="Покроковий мануал: від команд Minecraft до власного датапаку й мода на Fabric, з порадами, як працювати з Claude.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><a href="index.html">Зміст</a></aside>
+<main class="main">
+<div class="topbar"><div class="crumbs"><a href="index.html">Головна</a> / Рівень 7</div><button class="btn menu-btn" type="button">☰ Меню</button></div>
+<h1>Рівень 7 · Реліз: твоя річ у чужих світах</h1>
+<p class="lead">Програма стає продуктом, коли нею користуються інші люди. Тут ти опублікуєш датапак або мод, отримаєш відгуки і випустиш оновлення — так само, як це роблять автори модів, у які ти грав.</p>
+<div class="lvl-meta"><div><b>Час</b>свій темп</div><div><b>Потрібно</b>готовий датапак (рівні 3–5) або мод (рівень 6)</div><div><b>Результат</b>твою річ завантажив незнайомий гравець</div></div>
+
+<figure class="diagram"><div class="diagram-scroll wide"><svg viewBox="0 0 860 170" role="img" aria-label="Шлях релізу: GitHub, README, тестувальники, версія 1.1, Modrinth, спільнота"><defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-acc"/></marker></defs><rect x="10" y="40" width="126" height="80" rx="10" class="d-box2"/><text x="73" y="76" class="d-tb" text-anchor="middle">GitHub</text><text x="73" y="98" class="d-ts" text-anchor="middle">код і історія</text><rect x="152" y="40" width="126" height="80" rx="10" class="d-box2"/><text x="215" y="76" class="d-tb" text-anchor="middle">README</text><text x="215" y="98" class="d-ts" text-anchor="middle">опис і скріншот</text><rect x="294" y="40" width="126" height="80" rx="10" class="d-box2"/><text x="357" y="76" class="d-tb" text-anchor="middle">Тестери</text><text x="357" y="98" class="d-ts" text-anchor="middle">2–3 друзі</text><rect x="436" y="40" width="126" height="80" rx="10" class="d-info"/><text x="499" y="76" class="d-tb" text-anchor="middle">v1.1</text><text x="499" y="98" class="d-ts" text-anchor="middle">виправлення</text><rect x="578" y="40" width="126" height="80" rx="10" class="d-acc"/><text x="641" y="76" class="d-tb" text-anchor="middle">Modrinth</text><text x="641" y="98" class="d-ts" text-anchor="middle">публікація</text><rect x="720" y="40" width="126" height="80" rx="10" class="d-acc"/><text x="783" y="76" class="d-tb" text-anchor="middle">Спільнота</text><text x="783" y="98" class="d-ts" text-anchor="middle">питання й відповіді</text><path d="M136 80 H148" class="d-arrow" marker-end="url(#pa)"/><path d="M278 80 H290" class="d-arrow" marker-end="url(#pa)"/><path d="M420 80 H432" class="d-arrow" marker-end="url(#pa)"/><path d="M562 80 H574" class="d-arrow" marker-end="url(#pa)"/><path d="M704 80 H716" class="d-arrow" marker-end="url(#pa)"/></svg></div><figcaption>Шлях релізу.</figcaption></figure>
+
+
+<div class="step"><span class="sn">1</span><h3>Репозиторій на GitHub</h3>
+<p>Зареєструйся на <a href="https://github.com">github.com</a> → <b>New repository</b> → назва, наприклад <code>laba-arena</code> → <b>Public</b> → <b>Create</b>.</p><ul><li><b>Датапак:</b> на сторінці репозиторію <b>Add file</b> → <b>Upload files</b> → перетягни вміст теки <code>laba</code>.</li><li><b>Мод:</b> в IntelliJ <b>Git</b> → <b>GitHub</b> → <b>Share Project on GitHub</b>.</li></ul><p class="result"><b>Має статися:</b> <span>файли видно на сторінці репозиторію.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">2</span><h3>README: обличчя проєкту</h3>
+<p>Файл <code>README.md</code> GitHub показує на головній сторінці репозиторію. Ось шаблон — <b>напиши свій текст сам</b>:</p><p class="fname" style="margin:0 0 4px;font:600 13px var(--mono);color:var(--muted)">📄 README.md</p><pre><code><span class="c"># Laba: арена з хвилями</span>
+
+Датапак для Minecraft: Java Edition 26.4.
+Кожні 30 секунд на арену приходить хвиля мобів, і з кожною хвилею їх більше.
+
+![Скріншот арени](screenshot.png)
+
+## Як встановити
+1. Завантаж zip з розділу Releases.
+2. Поклади zip у теку світу: saves/&lt;світ&gt;/datapacks/
+3. У грі введи /reload
+
+## Команди
+- /function laba:hello — привітання
+- /datapack disable "file/laba" — вимкнути
+
+## Що нового
+- 1.1 — номер хвилі на екрані, виправлено подвійну хвилю
+- 1.0 — перша версія</code></pre>
+<div class="callout ai"><span class="callout-title">Порада: як працювати з Claude</span>Попроси рев'ю, а не переписування:<div class="prompt">Ось мій README. Знайди 3 найважливіші проблеми: що незрозуміло новому гравцеві? Не переписуй — лише назви й поясни.</div></div>
+<p class="result"><b>Має статися:</b> <span>на сторінці репозиторію видно опис, скріншот і інструкцію.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">3</span><h3>Тестування на друзях</h3>
+<p>Дай датапак або мод 2–3 людям. Не пояснюй нічого, крім README, і спостерігай. Кожну проблему запиши окремим пунктом на вкладці <b>Issues</b> репозиторію.</p><p class="result"><b>Має статися:</b> <span>є список із кількох конкретних проблем.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">4</span><h3>Версія 1.1</h3>
+<p>Виправ найважливіше, онови розділ «Що нового» в README. Для мода зміни <code>mod_version</code> у <code>gradle.properties</code> і збери файл:</p><pre><code>.\gradlew build</code></pre>
+<p>Готовий мод — у <code>build/libs/</code> (файл без <code>-sources</code> у назві). Для датапаку зроби zip так, щоб <code>pack.mcmeta</code> лежав <b>у корені архіву</b>, а не в підтеці.</p><p class="result"><b>Має статися:</b> <span>є файл релізу: zip датапаку або jar мода.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">5</span><h3>Публікація на Modrinth</h3>
+<p><a href="https://modrinth.com">modrinth.com</a> → увійди → <b>Create a project</b> → тип <b>Data Pack</b> або <b>Mod</b> → назва, опис (можна взяти з README), іконка → <b>Versions</b> → завантаж файл, вкажи версії гри й завантажувач (для мода — Fabric).</p><div class="callout tip"><span class="callout-title">Модерація</span>Нові проєкти на Modrinth перевіряють люди, тож публікація з'являється не одразу. Якщо попросять щось виправити — це звичайна частина процесу.</div>
+<p class="result"><b>Має статися:</b> <span>проєкт відправлено на перевірку, потім він з'являється в пошуку.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">6</span><h3>Спільнота</h3>
+<p>Знайди людей, які роблять те саме: <b>r/MinecraftCommands</b> — для датапаків і команд, <b>Discord Fabric</b> (посилання на fabricmc.net) — для модів. Постав одне конкретне питання або дай одну відповідь новачкові.</p><p class="result"><b>Має статися:</b> <span>ти отримав відповідь або допоміг комусь.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">7</span><h3>Сам</h3>
+<div class="callout self"><span class="callout-title">Сам</span>Подивись статистику завантажень на Modrinth через тиждень. Прочитай коментарі. Вибери одну ідею гравців і зроби версію 1.2.</div>
+</div>
+
+
+<h2 id="check">Перевірка рівня</h2>
+<ul class="checklist"><li><input type="checkbox" id="l7-1" data-key="l7-1"><label for="l7-1">Репозиторій на GitHub з файлами</label></li><li><input type="checkbox" id="l7-2" data-key="l7-2"><label for="l7-2">README написав сам, Claude лише рецензував</label></li><li><input type="checkbox" id="l7-3" data-key="l7-3"><label for="l7-3">2–3 людини протестували, проблеми записані в Issues</label></li><li><input type="checkbox" id="l7-4" data-key="l7-4"><label for="l7-4">Вийшла версія 1.1</label></li><li><input type="checkbox" id="l7-5" data-key="l7-5"><label for="l7-5">Проєкт опубліковано на Modrinth</label></li><li><input type="checkbox" id="l7-6" data-key="l7-6"><label for="l7-6">Поставив питання або дав відповідь у спільноті</label></li></ul>
+<p class="footer-note">Мануал складено в грудні 2026 року для Minecraft: Java Edition 26.3–26.4. Формати даних змінюються з кожним оновленням гри, тому сумнівні місця звіряйте з minecraft.wiki і docs.fabricmc.net. Частина проєкту <a href="../index.html">Neurovidmin</a>.</p>
+<nav class="pager" id="pager"></nav>
+</main>
+</div>
+</body>
+</html>

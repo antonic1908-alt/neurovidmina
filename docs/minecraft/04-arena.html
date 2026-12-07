@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рівень 4 · Арена · Від гравця до моддера</title>
+<meta name="description" content="Покроковий мануал: від команд Minecraft до власного датапаку й мода на Fabric, з порадами, як працювати з Claude.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><a href="index.html">Зміст</a></aside>
+<main class="main">
+<div class="topbar"><div class="crumbs"><a href="index.html">Головна</a> / Рівень 4</div><button class="btn menu-btn" type="button">☰ Меню</button></div>
+<h1>Рівень 4 · Арена: міні-гра «Хвилі»</h1>
+<p class="lead">Справжня гра має цикл: щось відбувається саме, за таймером. Тут ти зробиш арену, на яку кожні 30 секунд приходить хвиля мобів, і зрозумієш, як гра рахує час.</p>
+<div class="lvl-meta"><div><b>Час</b>≈ 1 тиждень</div><div><b>Потрібно</b>датапак з рівня 3</div><div><b>Результат</b>хвилі за таймером + номер хвилі на екрані</div></div>
+
+
+<h2 id="how">Як це працює</h2>
+<figure class="diagram"><div class="diagram-scroll wide"><svg viewBox="0 0 860 300" role="img" aria-label="Як працює міні-гра: reload запускає load, гра щотіку запускає tick, при 600 тіках tick запускає wave"><defs><marker id="wa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-acc"/></marker><marker id="wb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-muted"/></marker></defs><rect x="20" y="40" width="170" height="70" rx="10" class="d-info"/><text x="105" y="70" class="d-tb" text-anchor="middle">/reload</text><text x="105" y="92" class="d-ts" text-anchor="middle">або вхід у світ</text><rect x="260" y="40" width="200" height="70" rx="10" class="d-box2"/><text x="360" y="70" class="d-tm" text-anchor="middle">load.mcfunction</text><text x="360" y="92" class="d-ts" text-anchor="middle">1 раз: створює лічильник</text><path d="M190 75 H256" class="d-arrow" marker-end="url(#wa)"/><text x="223" y="66" class="d-ts" text-anchor="middle">load.json</text><rect x="20" y="170" width="170" height="70" rx="10" class="d-info"/><text x="105" y="200" class="d-tb" text-anchor="middle">кожен тік</text><text x="105" y="222" class="d-ts" text-anchor="middle">20 разів на секунду</text><rect x="260" y="170" width="200" height="70" rx="10" class="d-box2"/><text x="360" y="200" class="d-tm" text-anchor="middle">tick.mcfunction</text><text x="360" y="222" class="d-ts" text-anchor="middle">#timer + 1</text><path d="M190 205 H256" class="d-arrow" marker-end="url(#wa)"/><text x="223" y="196" class="d-ts" text-anchor="middle">tick.json</text><polygon points="560,165 640,205 560,245 480,205" class="d-warn"/><text x="560" y="202" class="d-tm" text-anchor="middle">#timer</text><text x="560" y="218" class="d-tm" text-anchor="middle">≥ 600?</text><path d="M460 205 H476" class="d-arrow" marker-end="url(#wa)"/><rect x="690" y="170" width="160" height="70" rx="10" class="d-acc"/><text x="770" y="200" class="d-tm" text-anchor="middle">wave.mcfunction</text><text x="770" y="222" class="d-ts" text-anchor="middle">хаски + «Хвиля!»</text><path d="M640 205 H686" class="d-arrow" marker-end="url(#wa)"/><text x="663" y="196" class="d-ta" text-anchor="middle">так</text><path d="M770 240 V280 H360 V244" class="d-line" stroke-dasharray="5 4" marker-end="url(#wb)"/><text x="565" y="274" class="d-ts" text-anchor="middle">wave обнуляє #timer → відлік спочатку</text><text x="560" y="150" class="d-ts" text-anchor="middle">ні → чекаємо далі</text></svg></div><figcaption>Два «гачки» гри: <code>load</code> — після перезавантаження, <code>tick</code> — щотіку. Теги в теці <code>minecraft/tags/function</code> кажуть грі, які функції туди підключити.</figcaption></figure>
+
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 150" role="img" aria-label="Шкала: 600 тіків дорівнює 30 секундам"><path d="M60 70 V86" class="d-line"/><path d="M72 70 V80" class="d-line"/><path d="M84 70 V80" class="d-line"/><path d="M96 70 V80" class="d-line"/><path d="M108 70 V80" class="d-line"/><path d="M120 70 V86" class="d-line"/><path d="M132 70 V80" class="d-line"/><path d="M144 70 V80" class="d-line"/><path d="M156 70 V80" class="d-line"/><path d="M168 70 V80" class="d-line"/><path d="M180 70 V86" class="d-line"/><path d="M192 70 V80" class="d-line"/><path d="M204 70 V80" class="d-line"/><path d="M216 70 V80" class="d-line"/><path d="M228 70 V80" class="d-line"/><path d="M240 70 V86" class="d-line"/><path d="M252 70 V80" class="d-line"/><path d="M264 70 V80" class="d-line"/><path d="M276 70 V80" class="d-line"/><path d="M288 70 V80" class="d-line"/><path d="M300 70 V86" class="d-line"/><path d="M312 70 V80" class="d-line"/><path d="M324 70 V80" class="d-line"/><path d="M336 70 V80" class="d-line"/><path d="M348 70 V80" class="d-line"/><path d="M360 70 V86" class="d-line"/><path d="M372 70 V80" class="d-line"/><path d="M384 70 V80" class="d-line"/><path d="M396 70 V80" class="d-line"/><path d="M408 70 V80" class="d-line"/><path d="M420 70 V86" class="d-line"/><path d="M432 70 V80" class="d-line"/><path d="M444 70 V80" class="d-line"/><path d="M456 70 V80" class="d-line"/><path d="M468 70 V80" class="d-line"/><path d="M480 70 V86" class="d-line"/><path d="M492 70 V80" class="d-line"/><path d="M504 70 V80" class="d-line"/><path d="M516 70 V80" class="d-line"/><path d="M528 70 V80" class="d-line"/><path d="M540 70 V86" class="d-line"/><path d="M552 70 V80" class="d-line"/><path d="M564 70 V80" class="d-line"/><path d="M576 70 V80" class="d-line"/><path d="M588 70 V80" class="d-line"/><path d="M600 70 V86" class="d-line"/><path d="M612 70 V80" class="d-line"/><path d="M624 70 V80" class="d-line"/><path d="M636 70 V80" class="d-line"/><path d="M648 70 V80" class="d-line"/><path d="M660 70 V86" class="d-line"/><path d="M60 70 H660" class="d-line"/><text x="60" y="104" class="d-tm" text-anchor="middle">0</text><text x="360" y="104" class="d-tm" text-anchor="middle">300 тіків = 15 с</text><text x="660" y="104" class="d-tm" text-anchor="middle">600 = 30 с</text><circle cx="660" cy="70" r="9" class="f-acc"/><text x="660" y="52" class="d-ta" text-anchor="middle">хвиля!</text><text x="60" y="40" class="d-tb">20 тіків = 1 секунда</text></svg></div><figcaption>Час у Minecraft рахують у тіках.</figcaption></figure>
+
+<div class="tree"><span class="h">laba/</span>
+├─ <span class="f">pack.mcmeta</span>
+└─ <span class="d">data/</span>
+   ├─ <span class="d">laba/function/</span>
+   │  ├─ <span class="f">hello.mcfunction</span>
+   │  ├─ <span class="f">load.mcfunction</span>      <span class="c">← нове</span>
+   │  ├─ <span class="f">tick.mcfunction</span>      <span class="c">← нове</span>
+   │  └─ <span class="f">wave.mcfunction</span>      <span class="c">← нове</span>
+   └─ <span class="d">minecraft/tags/function/</span> <span class="c">← нова тека</span>
+      ├─ <span class="f">load.json</span>
+      └─ <span class="f">tick.json</span>
+</div>
+
+<div class="step"><span class="sn">1</span><h3>Підключи функції до гри</h3>
+<p class="fname" style="margin:0 0 4px;font:600 13px var(--mono);color:var(--muted)">📄 data/minecraft/tags/function/load.json</p><pre><code>{
+  <span class="k">"values"</span>: [<span class="s">"laba:load"</span>]
+}</code></pre>
+<p class="fname" style="margin:0 0 4px;font:600 13px var(--mono);color:var(--muted)">📄 data/minecraft/tags/function/tick.json</p><pre><code>{
+  <span class="k">"values"</span>: [<span class="s">"laba:tick"</span>]
+}</code></pre>
+<p>Тека <code>minecraft</code> тут — це namespace самої гри. Файли-теги кажуть: «після перезавантаження запусти <code>laba:load</code>, щотіку — <code>laba:tick</code>».</p><p class="result"><b>Має статися:</b> <span>дві нові теки й два файли, як у дереві вище.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">2</span><h3>load: підготовка</h3>
+<p class="fname" style="margin:0 0 4px;font:600 13px var(--mono);color:var(--muted)">📄 data/laba/function/load.mcfunction</p><pre><code><span class="c"># спрацьовує після кожного /reload</span>
+<span class="k">scoreboard</span> objectives add laba_t dummy
+<span class="k">say</span> Арена готова</code></pre>
+<p><code>dummy</code> — лічильник, який гра сама не змінює: значення в ньому міняють лише твої команди.</p>
+</div>
+
+
+<div class="step"><span class="sn">3</span><h3>tick: таймер</h3>
+<p class="fname" style="margin:0 0 4px;font:600 13px var(--mono);color:var(--muted)">📄 data/laba/function/tick.mcfunction</p><pre><code><span class="c"># +1 щотіку, тобто 20 разів на секунду</span>
+<span class="k">scoreboard</span> players add #timer laba_t 1
+<span class="k">execute</span> if score #timer laba_t matches 600.. run function laba:wave</code></pre>
+<p><code>#timer</code> — «уявний гравець»: ім'я, під яким у табло зберігається число. <code>600..</code> означає «600 або більше».</p>
+</div>
+
+
+<div class="step"><span class="sn">4</span><h3>wave: хвиля</h3>
+<p class="fname" style="margin:0 0 4px;font:600 13px var(--mono);color:var(--muted)">📄 data/laba/function/wave.mcfunction</p><pre><code><span class="c"># обнулити таймер і випустити хвилю</span>
+<span class="k">scoreboard</span> players set #timer laba_t 0
+<span class="k">execute</span> at @a run summon minecraft:husk ~5 ~ ~5
+<span class="k">title</span> @a actionbar "Хвиля!"</code></pre>
+<div class="callout tip"><span class="callout-title">Чому хаск, а не зомбі</span>Звичайний зомбі горить на сонці, і вдень хвиля згорить сама. Хаск — пустельний зомбі, сонця не боїться.</div>
+</div>
+
+
+<div class="step"><span class="sn">5</span><h3>Запуск</h3>
+<pre><code>/difficulty easy
+/gamemode survival
+/reload</code></pre>
+<p>На мирній складності моби зникають, а в творчому режимі не нападають.</p><p class="result"><b>Має статися:</b> <span>у чаті «Арена готова», через 30 секунд з'являється перша хвиля і напис «Хвиля!» над панеллю предметів.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">6</span><h3>Експеримент: передбач, потім перевір</h3>
+<p>Заміни в <code>tick.mcfunction</code> <code>600</code> на <code>200</code> і зроби <code>/reload</code>. Спершу порахуй: як часто тепер прийде хвиля?</p><details class="quiz"><summary>Відповідь</summary><div>Кожні 10 секунд: 200 тіків ÷ 20 тіків за секунду = 10 секунд.</div></details>
+<div class="callout tip"><span class="callout-title">Як зупинити арену</span><code>/gamemode creative</code>, потім <code>/kill @e[type=minecraft:husk]</code>. Щоб вимкнути датапак зовсім: <code>/datapack disable "file/laba"</code>.</div>
+</div>
+
+
+<div class="step"><span class="sn">7</span><h3>Сам: номер хвилі і з кожною хвилею — більше мобів</h3>
+<div class="callout self"><span class="callout-title">Сам</span>Додай лічильник <code>#wave</code>: виводь «Хвиля 1», «Хвиля 2»… і з кожною хвилею випускай на одного хаска більше.</div>
+<details class="quiz"><summary>Підказка 1 з 3</summary><div>Номер хвилі зберігай так само, як таймер: <code>scoreboard players add #wave laba_t 1</code> у <code>wave.mcfunction</code>.</div></details>
+<details class="quiz"><summary>Підказка 2 з 3</summary><div>Число в тексті показує компонент <code>score</code>: <code>{"score":{"name":"#wave","objective":"laba_t"}}</code>.</div></details>
+<details class="quiz"><summary>Підказка 3 з 3</summary><div>Щоб випустити N мобів, зроби функцію, яка викликає сама себе, доки лічильник <code>#left</code> більший за 0. Це називається <b>рекурсія</b>.</div></details>
+<details class="quiz"><summary>Покажи рішення (тільки після своєї спроби)</summary><div><p class="fname" style="margin:0 0 4px;font:600 13px var(--mono);color:var(--muted)">📄 data/laba/function/wave.mcfunction</p><pre><code><span class="k">scoreboard</span> players set #timer laba_t 0
+<span class="k">scoreboard</span> players add #wave laba_t 1
+<span class="k">title</span> @a actionbar [{"text":"Хвиля "},{"score":{"name":"#wave","objective":"laba_t"}}]
+<span class="k">scoreboard</span> players operation #left laba_t = #wave laba_t
+<span class="k">function</span> laba:spawn</code></pre>
+<p class="fname" style="margin:0 0 4px;font:600 13px var(--mono);color:var(--muted)">📄 data/laba/function/spawn.mcfunction</p><pre><code><span class="c"># викликає сама себе, поки #left не стане 0</span>
+<span class="k">scoreboard</span> players remove #left laba_t 1
+<span class="k">execute</span> at @a run summon minecraft:husk ~5 ~ ~5
+<span class="k">execute</span> if score #left laba_t matches 1.. run function laba:spawn</code></pre>
+<p>Не забудь обнулити <code>#wave</code> у <code>load.mcfunction</code>, якщо хочеш починати з першої хвилі після кожного <code>/reload</code>: <code>scoreboard players set #wave laba_t 0</code>.</p></div></details>
+</div>
+
+
+<div class="callout ai"><span class="callout-title">Порада: як працювати з Claude</span>Для кроку 7 проси підказки, а не код. А коли рішення запрацює, попроси Claude «прочитати» його як рецензент:<div class="prompt">Ось мої wave.mcfunction і spawn.mcfunction. Вони працюють. Назви 2 речі, які можна зробити простіше або надійніше. Код не переписуй — лише поясни.</div></div>
+
+
+<h2 id="check">Перевірка рівня</h2>
+<ul class="checklist"><li><input type="checkbox" id="l4-1" data-key="l4-1"><label for="l4-1">Розумію, навіщо теги <code>load.json</code> і <code>tick.json</code></label></li><li><input type="checkbox" id="l4-2" data-key="l4-2"><label for="l4-2">Можу пояснити, скільки тіків у секунді і чому 600 = 30 секунд</label></li><li><input type="checkbox" id="l4-3" data-key="l4-3"><label for="l4-3">Хвилі приходять самі</label></li><li><input type="checkbox" id="l4-4" data-key="l4-4"><label for="l4-4">Номер хвилі видно на екрані</label></li><li><input type="checkbox" id="l4-5" data-key="l4-5"><label for="l4-5">З кожною хвилею мобів більше (рекурсія)</label></li></ul>
+<p class="footer-note">Мануал складено в грудні 2026 року для Minecraft: Java Edition 26.3–26.4. Формати даних змінюються з кожним оновленням гри, тому сумнівні місця звіряйте з minecraft.wiki і docs.fabricmc.net. Частина проєкту <a href="../index.html">Neurovidmin</a>.</p>
+<nav class="pager" id="pager"></nav>
+</main>
+</div>
+</body>
+</html>

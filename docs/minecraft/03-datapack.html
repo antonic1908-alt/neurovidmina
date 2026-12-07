@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рівень 3 · Перший датапак · Від гравця до моддера</title>
+<meta name="description" content="Покроковий мануал: від команд Minecraft до власного датапаку й мода на Fabric, з порадами, як працювати з Claude.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><a href="index.html">Зміст</a></aside>
+<main class="main">
+<div class="topbar"><div class="crumbs"><a href="index.html">Головна</a> / Рівень 3</div><button class="btn menu-btn" type="button">☰ Меню</button></div>
+<h1>Рівень 3 · Пакувальник: перший датапак</h1>
+<p class="lead">Датапак — це тека з текстовими файлами, які гра читає як програму. Ті самі команди, але збережені у файлах: їх можна редагувати у VS Code, запускати однією командою і ділитися ними з друзями.</p>
+<div class="lvl-meta"><div><b>Час</b>1 вечір</div><div><b>Потрібно</b>VS Code, світ «Лабораторія»</div><div><b>Результат</b>команда <code>/function laba:hello</code> запускає твій файл</div></div>
+
+
+<h2 id="structure">Як влаштований датапак</h2>
+<div class="tree"><span class="c">…/saves/Лабораторія/</span>
+└─ <span class="d">datapacks/</span>
+   └─ <span class="h">laba/</span>                       <span class="c">← твій датапак</span>
+      ├─ <span class="f">pack.mcmeta</span>              <span class="c">← паспорт датапаку</span>
+      └─ <span class="d">data/</span>
+         └─ <span class="d">laba/</span>                 <span class="c">← namespace (простір імен)</span>
+            └─ <span class="d">function/</span>          <span class="c">← саме так, в однині</span>
+               └─ <span class="f">hello.mcfunction</span>
+</div>
+<p><b>Namespace</b> — твій «підпис», щоб твої функції не плутались із чужими. Ми беремо <code>laba</code>. Функція <code>data/laba/function/hello.mcfunction</code> у грі називається <code>laba:hello</code>.</p>
+
+<div class="step"><span class="sn">1</span><h3>Відкрий теку світу</h3>
+<p>Головне меню → <b>Singleplayer</b> → вибери «Лабораторія» → <b>Edit</b> (Редагувати) → <b>Open World Folder</b>.</p><figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 640 300" role="img" aria-label="Екран редагування світу: кнопка Open World Folder"><rect x="10" y="10" width="620" height="280" rx="10" class="d-box2"/><path d="M10 44 H630" class="d-line"/><circle cx="28" cy="27" r="5" class="f-muted"/><circle cx="44" cy="27" r="5" class="f-muted"/><text x="320.0" y="32" class="d-tb" text-anchor="middle">Edit World / Редагувати світ</text><rect x="150" y="56" width="340" height="30" rx="6" class="d-box"/><text x="320" y="76" class="d-t" text-anchor="middle">Лабораторія</text><rect x="150" y="98" width="340" height="30" rx="6" class="d-box2"/><text x="320" y="118" class="d-t" text-anchor="middle">Reset Icon</text><rect x="150" y="136" width="340" height="30" rx="6" class="d-acc"/><text x="320" y="156" class="d-ta" text-anchor="middle">Open World Folder</text><rect x="150" y="174" width="340" height="30" rx="6" class="d-box2"/><text x="320" y="194" class="d-t" text-anchor="middle">Make Backup</text><rect x="150" y="212" width="340" height="30" rx="6" class="d-box2"/><text x="320" y="232" class="d-t" text-anchor="middle">Optimize World</text><text x="500" y="156" class="d-tb">← ось ця</text></svg></div><figcaption>Провідник відкриється в теці світу.</figcaption></figure>
+<p class="result"><b>Має статися:</b> <span>бачиш теки світу, серед них <code>datapacks</code>.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">2</span><h3>Створи теки</h3>
+<p>У <code>datapacks</code> створи теку <code>laba</code>. У ній — <code>data</code>, у ній — <code>laba</code>, у ній — <code>function</code>. Дивись на дерево вище.</p><div class="callout warn"><span class="callout-title">Однина важлива</span>Тека має називатися <code>function</code>, а не <code>functions</code>. Зі старою назвою датапак завантажиться, але функцій гра не побачить. Те саме з <code>recipe</code> і <code>advancement</code> на рівні 5.</div>
+<p class="result"><b>Має статися:</b> <span>є шлях <code>datapacks/laba/data/laba/function/</code>.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">3</span><h3>Відкрий датапак у VS Code</h3>
+<p>VS Code → <b>File</b> → <b>Open Folder…</b> → вибери теку <code>laba</code>. Тепер нові файли створюй тут: правою кнопкою по теці → <b>New File…</b>.</p><p class="result"><b>Має статися:</b> <span>зліва у VS Code видно дерево теки <code>laba</code>.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">4</span><h3>Паспорт датапаку: pack.mcmeta</h3>
+<p>У корені <code>laba</code> створи файл <code>pack.mcmeta</code>:</p><p class="fname" style="margin:0 0 4px;font:600 13px var(--mono);color:var(--muted)">📄 laba/pack.mcmeta</p><pre><code>{
+  <span class="k">"pack"</span>: {
+    <span class="k">"description"</span>: <span class="s">"Лабораторія"</span>,
+    <span class="k">"min_format"</span>: <span class="n">129</span>,
+    <span class="k">"max_format"</span>: <span class="n">129</span>
+  }
+}</code></pre>
+<p>Число <code>129</code> — формат даних для 26.4 (за даними release candidate). <b>Для іншої версії число інше</b> — знайди своє одним зі способів:</p><div class="table-wrap"><table><tr><th>Спосіб</th><th>Як</th></tr><tr><td>А. Вікі</td><td>Відкрий minecraft.wiki → сторінку своєї версії (наприклад, «Java Edition 26.4») → у табличці праворуч рядок <b>Data pack format</b>.</td></tr><tr><td>Б. Сам файл гри</td><td><code>%appdata%\.minecraft\versions\26.4\26.4.jar</code> відкрий у 7-Zip як архів → файл <code>version.json</code> → блок <code>pack_version</code>, значення для <code>data</code>.</td></tr><tr><td>В. Claude</td><td>«Java 26.4: яке значення min_format для датапаку? Знайди в інтернеті й дай посилання на джерело».</td></tr></table></div>
+<p class="result"><b>Має статися:</b> <span>файл збережено, Data-pack Helper Plus не підкреслює його червоним.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">5</span><h3>Перша функція: hello.mcfunction</h3>
+<p class="fname" style="margin:0 0 4px;font:600 13px var(--mono);color:var(--muted)">📄 laba/data/laba/function/hello.mcfunction</p><pre><code><span class="c"># рядки з # — коментарі, гра їх пропускає</span>
+<span class="k">say</span> Привіт з мого першого датапаку!
+<span class="k">give</span> @s minecraft:diamond 3
+<span class="k">effect</span> give @s minecraft:glowing 10</code></pre>
+<p>У файлах команди пишуться <b>без</b> <code>/</code> на початку. Одна команда — один рядок.</p><p class="result"><b>Має статися:</b> <span>файл <code>hello.mcfunction</code> лежить у теці <code>function</code>.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">6</span><h3>Завантаж датапак у гру</h3>
+<pre><code>/reload
+/datapack list</code></pre>
+<p><code>/reload</code> перечитує всі датапаки. У списку має бути <code>[file/laba (world)]</code>.</p><div class="callout tip"><span class="callout-title">Датапак є, але вимкнений?</span>Якщо <code>file/laba</code> у списку «available», а не «enabled», — найчастіше не те число формату. Виправ <code>pack.mcmeta</code> або ввімкни вручну: <code>/datapack enable "file/laba"</code>.</div>
+<p class="result"><b>Має статися:</b> <span><code>file/laba</code> серед увімкнених.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">7</span><h3>Запусти свою програму</h3>
+<pre><code>/function laba:hello</code></pre>
+<div class="chat"><span class="m">&gt; /datapack list</span><br>There are 3 data packs enabled: [vanilla (built-in)], [file/laba (world)], …<br><span class="m">&gt; /function laba:hello</span><br><span class="y">[Гравець] Привіт з мого першого датапаку!</span><br>Gave 3 [Diamond] to Гравець<span class="in m">так приблизно виглядає чат після кроків 6–7</span></div><p class="result"><b>Має статися:</b> <span>привітання в чаті, 3 алмази в інвентарі й світіння на 10 секунд. Ти щойно запустив власну програму в Minecraft.</span></p>
+</div>
+
+
+<div class="step"><span class="sn">8</span><h3>Сам</h3>
+<div class="callout self"><span class="callout-title">Сам</span>Створи другу функцію <code>laba:base</code>, яка за один запуск будує тобі «базу»: скляну кімнату з рівня 1, факел усередині й скриню. Підказка: команди <code>fill</code> і <code>setblock</code>, координати з <code>~</code>.</div>
+</div>
+
+
+<div class="callout ai"><span class="callout-title">Порада: як працювати з Claude</span>Помилка у файлі? Гра пише її в лог при <code>/reload</code>. Відкрий лог (<a href="stuck.html#logs">де він лежить</a>), скопіюй рядки зі словом <code>laba</code> і надішли Claude разом із файлом.<div class="prompt">Java 26.4, датапак. Після /reload функція laba:hello не з'являється. Ось рядки з логу і мій файл hello.mcfunction: … Поясни, що не так, але виправлення я напишу сам.</div></div>
+
+
+<h2 id="check">Перевірка рівня</h2>
+<ul class="checklist"><li><input type="checkbox" id="l3-1" data-key="l3-1"><label for="l3-1">Знаю, що таке namespace і як шлях файлу стає назвою <code>laba:hello</code></label></li><li><input type="checkbox" id="l3-2" data-key="l3-2"><label for="l3-2"><code>pack.mcmeta</code> з правильним числом для моєї версії</label></li><li><input type="checkbox" id="l3-3" data-key="l3-3"><label for="l3-3"><code>/datapack list</code> показує <code>file/laba</code> серед увімкнених</label></li><li><input type="checkbox" id="l3-4" data-key="l3-4"><label for="l3-4"><code>/function laba:hello</code> працює</label></li><li><input type="checkbox" id="l3-5" data-key="l3-5"><label for="l3-5">Зробив функцію <code>laba:base</code> («Сам»)</label></li></ul>
+
+<details class="quiz"><summary>Що зміниться, якщо перейменувати файл на <code>greet.mcfunction</code>?</summary><div>Функція стане називатися <code>laba:greet</code>. Назва функції в грі — це шлях до файлу без <code>data/…/function/</code> і без <code>.mcfunction</code>. Після перейменування потрібен <code>/reload</code>.</div></details>
+<p class="footer-note">Мануал складено в грудні 2026 року для Minecraft: Java Edition 26.3–26.4. Формати даних змінюються з кожним оновленням гри, тому сумнівні місця звіряйте з minecraft.wiki і docs.fabricmc.net. Частина проєкту <a href="../index.html">Neurovidmin</a>.</p>
+<nav class="pager" id="pager"></nav>
+</main>
+</div>
+</body>
+</html>
